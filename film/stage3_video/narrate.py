@@ -144,6 +144,23 @@ def main(argv) -> int:
             fail += 1
             continue
 
+        # 最后一步精确收尾：duration_factor 只能拉到 3-5%，剩下的用 atempo 补齐
+        # 幅度控制在 ±10% 以内，听不出变速；超过就说明文本长度和目标差太多，不动它
+        if best_path and target and best_d > 0:
+            speed = best_d / target
+            if 0.85 <= speed <= 1.15 and abs(best_d - target) > 0.04:
+                fitted = best_path.replace('.wav', '_fit.wav')
+                try:
+                    subprocess.run(
+                        ['ffmpeg', '-y', '-loglevel', 'error', '-i', best_path,
+                         '-filter:a', f'atempo={speed:.4f}', fitted],
+                        check=True, timeout=300)
+                    new_d = audio_duration(fitted)
+                    if new_d > 0:
+                        best_path, best_d = fitted, new_d
+                except Exception as e:  # noqa: BLE001
+                    print(f'  [WARN] atempo 收尾失败: {str(e)[:80]}')
+
         if not best_path or not to_mp3(best_path, mp3):
             fail += 1
             continue
