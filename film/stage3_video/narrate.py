@@ -25,6 +25,22 @@ MAX_ROUNDS = 3
 FACTOR_MIN, FACTOR_MAX = 0.5, 2.0
 
 
+def h3_quantize(sec: float) -> float:
+    """把目标时长对齐到 H3 的帧网格（17n+5 帧 @24fps）。
+
+    H3 的 length 只能是 17n+5 帧，render.py 会把旁白秒数向上取整到最近的网格，
+    多出来的部分在合成时被 -t 裁掉（每条镜头白丢最多 0.7 秒尾部画面）。
+    让旁白直接长成网格值，视频和音频天然吻合，不用裁。
+    """
+    if not sec:
+        return 0.0
+    frames = max(5, int(round(sec * 24)))
+    rem = frames % 17
+    if rem != 5:
+        frames += (5 - rem) % 17
+    return frames / 24.0
+
+
 def audio_duration(path: str) -> float:
     try:
         out = subprocess.run(
@@ -103,7 +119,7 @@ def main(argv) -> int:
     for n, s in enumerate(todo, 1):
         idx = int(s["idx"])
         text = (s.get("narration") or "").strip()
-        target = float(s.get("duration_sec") or 0)
+        target = h3_quantize(float(s.get("duration_sec") or 0))
         mp3 = paths.shot_temp(a.chapter, idx, ".mp3")
         os.makedirs(os.path.dirname(mp3), exist_ok=True)
 

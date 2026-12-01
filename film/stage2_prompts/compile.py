@@ -40,12 +40,16 @@ CANON_PATH = os.path.join(HERE, "canon.json")
 STYLE_ANCHOR = (
     "Chinese characters with East Asian faces, photorealistic live-action film still, "
     "real human skin texture, natural skin pores, cinematic color grade, "
-    "35mm film look, shallow depth of field, natural motion blur"
+    "35mm film look, shallow depth of field, natural motion blur, "
+    # ⭐ 旧 prompt 一直有 continuous natural motion，编译器丢了它，画面就只剩镜头在动
+    "continuous natural motion, the subject keeps moving"
 )
 NEGATIVE = (
     "no anime, no illustration, no 3d render, no cartoon, no CGI look, "
     "no plastic skin, no extra fingers, no watermark, no text overlay, "
-    "no children, no stylized hair, no extra hands, no extra fingers, no deformed hands"
+    "no children, no stylized hair, no extra hands, no deformed hands, "
+    # ⭐ S10 的手被模型发挥出伤口和血迹（触发平台审核，也毁画面）
+    "no blood, no gore, no open wounds"
 )
 CROWD_RULE = (
     "Crowd discipline: at most FOUR background people, each with a different posture and "

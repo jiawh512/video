@@ -11,7 +11,7 @@ import sys
 import time
 
 from ..common import paths
-from ..stage2_prompts import assets, storyboard
+from ..stage2_prompts import assets, compile as comp, storyboard
 from ..stage4_finish import assemble
 
 sys.path.insert(0, paths.T2V)
@@ -40,6 +40,19 @@ def build_refs(shot, verbose=True):
     if verbose:
         print("  [REF] " + " | ".join(notes))
     return refs
+
+
+_CANON = None
+
+
+def _canon():
+    global _CANON
+    if _CANON is None:
+        try:
+            _CANON = comp.load_canon()
+        except Exception:  # noqa: BLE001
+            _CANON = {}
+    return _CANON
 
 
 def render_shot(client, chapter, shot, steps=0):
@@ -74,10 +87,19 @@ def render_shot(client, chapter, shot, steps=0):
             {"refs": [], "length": max(85, length - 34)},
         ]
         ok = False
+        # ⭐ 2026-12-01：以前这里直接用 shot["visual_prompt"]，编译器的 canon/运动/负向条款全部没生效
+        try:
+            pack = comp.compile_prompt(shot, _canon())
+            prompt = pack["prompt"]
+            if pack.get("gaps"):
+                print(f"  [WARN] 编译缺口: {pack['gaps'][:3]}")
+        except Exception as e:  # noqa: BLE001
+            print(f"  [WARN] 编译失败，回退到分镜表 prompt: {str(e)[:80]}")
+            prompt = shot.get("visual_prompt", "")
         for ai, at in enumerate(attempts, 1):
             try:
                 g.generate_minimax_h3_ref2va_video(
-                    client=client, prompt=shot["visual_prompt"], output_path=raw,
+                    client=client, prompt=prompt, output_path=raw,
                     reference_images=at["refs"], width=paths.WIDTH, height=paths.HEIGHT,
                     length=at["length"], seed=random.randint(1, 10**8), steps=20,
                     scheduler="simple", sampler_name="res_multistep",
