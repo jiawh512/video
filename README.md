@@ -48,6 +48,7 @@ film/
 │   └─ gen_scene_plates.py   场景定场图
 ├─ stage3_video/
 │   ├─ render.py             配音 → 出片
+│   ├─ narrate.py            IndexTTS-2.5 批量旁白（时长可控，替代 edge-tts/SAPI）
 │   └─ run_chapters.ps1      逐章渲染队列（断点续跑）
 ├─ stage4_finish/
 │   ├─ qc.py                 抽帧判黑屏/过暗
@@ -61,6 +62,7 @@ film/
 - ffmpeg（在 PATH 里）
 - ComfyUI（本地，默认 `127.0.0.1:8188`），需要 MiniMax H3 视频模型 + 一个 T2I 模型（Z-Image 或 Qwen-Image）
 - edge-tts（`zh-CN-YunxiNeural`）做配音，需联网；受限网络下 403，SAPI 兜底留在 `t2v_wan21/generate_novel_chapter_video.py`
+- **推荐**：本地 [IndexTTS-2.5](https://github.com/index-tts/index-tts)（零样本克隆 + `duration_factor` 时长可控），装好后用 `narrate.py` 批量出旁白，不再依赖网络。实测 RTF 0.5–0.6，一章 60 镜约 9 分钟
 
 ## 设计笔记
 
