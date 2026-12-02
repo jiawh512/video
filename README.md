@@ -64,6 +64,10 @@ film/
 - edge-tts（`zh-CN-YunxiNeural`）做配音，需联网；受限网络下 403，SAPI 兜底留在 `t2v_wan21/generate_novel_chapter_video.py`
 - **推荐**：本地 [IndexTTS-2.5](https://github.com/index-tts/index-tts)（零样本克隆 + `duration_factor` 时长可控），装好后用 `narrate.py` 批量出旁白，不再依赖网络。实测 RTF 0.5–0.6，一章 60 镜约 9 分钟
 
+## 经验与踩坑
+
+实测数据与踩过的坑都记在 [经验清单_踩坑与结论.md](经验清单_踩坑与结论.md)：提示词编译器长期未生效、人物不动的真实原因、时长对齐的三层机制、显卡功耗与断点续传的工程细节。
+
 ## 设计笔记
 
 三条经验写在 `流水线梳理与重构.md` 里：
