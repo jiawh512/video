@@ -6,6 +6,8 @@
     python -m film refs               # 资产总览
     python -m film durations all      # 时长口径对账（只报告）
     python -m film durations all --write   # 按字数重算并写回分镜表
+    python -m film guides 1 8          # 出引导图候选（锁构图）
+    python -m film guides 1 8 --pick b # 选定某张作为首帧
     python -m film render 3 all       # 渲染整章（断点续跑）
     python -m film render 3 1,8,32    # 只跑指定镜
     python -m film assets             # 列出角色缺图情况
@@ -88,6 +90,9 @@ def main(argv):
         return cmd_assets(rest)
     if cmd == "durations":
         return cmd_durations(rest)
+    if cmd == "guides":
+        from .stage3_video import guides
+        return guides.main(rest)
     if cmd == "render":
         from .stage3_video import render
         return render.main(rest)

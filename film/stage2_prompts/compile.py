@@ -44,6 +44,13 @@ STYLE_ANCHOR = (
     # ⭐ 旧 prompt 一直有 continuous natural motion，编译器丢了它，画面就只剩镜头在动
     "continuous natural motion, the subject keeps moving"
 )
+# 出「引导图（静帧）」时用：没有运动句，否则模型会试图画动作导致构图散
+STILL_ANCHOR = (
+    "Chinese characters with East Asian faces, photorealistic live-action film still, "
+    "real human skin texture, natural skin pores, cinematic color grade, "
+    "35mm film look, shallow depth of field, sharp focus, crisp fine detail"
+)
+
 NEGATIVE = (
     "no anime, no illustration, no 3d render, no cartoon, no CGI look, "
     "no plastic skin, no extra fingers, no watermark, no text overlay, "
@@ -116,7 +123,7 @@ def _dialogue_tag(shot: dict) -> str:
     return " ".join(parts)
 
 
-def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3") -> dict:
+def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bool = False) -> dict:
     """编译单个镜头。返回提示词包；缺料进 `gaps`，不静默糊过去。"""
     gaps: list[str] = []
 
@@ -162,9 +169,10 @@ def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3") -> dict:
         gaps.append("action 为空")
 
     # 5) 组装
-    segs = [STYLE_ANCHOR]
-    if size_en or move_en:
-        segs.append(", ".join(x for x in (size_en, move_en) if x))
+    segs = [STILL_ANCHOR if still else STYLE_ANCHOR]
+    # 静帧不要运镜词（"slow push-in" 这类会让画面像截帧而不是构图）
+    if size_en or (move_en and not still):
+        segs.append(", ".join(x for x in (size_en, "" if still else move_en) if x))
     if loc:
         segs.append(f"scene: {loc}")
     if LAYER_STYLE.get(shot.get("layer") or "outer"):
