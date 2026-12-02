@@ -80,6 +80,23 @@ def render_shot(client, chapter, shot, steps=0):
 
     refs = build_refs(shot)
 
+    # 首帧引导：temp/shot_NNN_guide.png 存在就用它锁构图（不存在则行为不变）
+    guide = None
+    gp = paths.shot_temp(chapter, idx, "_guide.png")
+    if os.path.exists(gp) and not os.environ.get("FILM_NO_GUIDE"):
+        try:
+            import subprocess as _sp
+            comfy_in = os.environ.get("COMFY_INPUT", r"E:\Comfy-Desktop\ComfyUI-Shared\input")
+            os.makedirs(comfy_in, exist_ok=True)
+            guide = f"guide_{chapter}_{idx:03d}.png"
+            _sp.run(["ffmpeg", "-y", "-loglevel", "error", "-i", gp,
+                     "-vf", f"scale={paths.WIDTH}:{paths.HEIGHT}", "-frames:v", "1",
+                     os.path.join(comfy_in, guide)], timeout=120)
+            print(f"  [GUIDE] {os.path.basename(gp)} → 锁第 1 帧")
+        except Exception as e:  # noqa: BLE001
+            print(f"  [WARN] 首帧引导准备失败，忽略: {str(e)[:80]}")
+            guide = None
+
     if not os.path.exists(raw):
         attempts = [
             {"refs": refs, "length": length},
@@ -106,6 +123,7 @@ def render_shot(client, chapter, shot, steps=0):
                     enable_lightning_lora=True,
                     lightning_steps=(steps or (6 if shot.get("layer") == "inner" else 4)),
                     fps=paths.FPS, filename_prefix=f"story_{idx:03d}",
+                    guide_image=guide, guide_frame_idx=1,
                 )
                 ok = True
                 break
