@@ -52,6 +52,10 @@ PLATE_MAP = [
     (("白骨树",), "LOC_WHITE_BONE_TREE"),
     # 鬼域：无光、湿水泥、没有墙的地方，统一用一张近乎全黑的定场图
     (("郑飞线", "无光空间", "光外·黑暗", "鬼域"), "LOC_GHOST_DOMAIN"),
+    # 第 1 章补图：监控室 / 医生家门口 / 医生家客厅
+    (("监控室", "监控"), "LOC_MONITOR_ROOM"),
+    (("医生家门口",), "LOC_DOCTOR_DOOR"),
+    (("客厅",), "LOC_DOCTOR_LIVING"),
 ]
 
 

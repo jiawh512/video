@@ -186,6 +186,9 @@ def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bo
     if cast:
         segs.append(HAND_RULE)
         needs_crowd = _has_crowd(shot) or _action_has_others(shot.get('action') or '')
+        # 特写/大特写装不下人群：即便动作里提到别人，也按单人镜处理
+        if needs_crowd and size_cn in ('特写', '大特写') and not _has_crowd(shot):
+            needs_crowd = False
         segs.append(CROWD_RULE if needs_crowd else SOLO_RULE)
     segs.append(NEGATIVE)
     prompt = ". ".join(s.rstrip(".") for s in segs if s) + "."
@@ -221,7 +224,16 @@ OTHERS = ('医生', '护士', '警察', '医护人员', '急救', '抬', '围观
 
 
 def _action_has_others(action: str) -> bool:
-    return any(k in action for k in OTHERS)
+    """画面里真的会出现别人吗？
+
+    2026-12-10 修：原来看整段 action，于是一句引用的帖子（"我是某省第三中医院的
+    一名坐诊医生"）就被判成人群镜，单人特写被塞进 Crowd discipline，画面乱入路人。
+    现在先剥掉引号里的文本——引用内容是"读到的字"，不是场面调度。
+    """
+    if not action:
+        return False
+    stripped = re.sub(r"[「『“\"][^」』”\"]*[」』”\"]", "", action)
+    return any(k in stripped for k in OTHERS)
 
 
 def _has_crowd(shot: dict) -> bool:

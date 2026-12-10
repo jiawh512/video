@@ -13,6 +13,7 @@ import re
 import shutil
 
 from . import assets
+from . import compile as compile_mod
 from ..common import paths
 
 REQUIRED_FIELDS = ["idx", "narration", "location", "characters", "layer", "visual_prompt"]
@@ -84,6 +85,7 @@ def fix_durations(chapter: int, write: bool = False):
 
 
 def check(chapter: int, verbose=False):
+    canon = compile_mod.load_canon()
     data, story_path = load(chapter)
     shots = data.get("shots", [])
     errors, warnings = [], []
@@ -126,13 +128,23 @@ def check(chapter: int, verbose=False):
         if chars and declared and not duration_ok(declared, expect):
             dur_mismatch.append((idx, declared, expect))
 
-        vp = s.get("visual_prompt") or ""
+        # 注意：检查对象是**编译后的提示词**（送进模型的那份），不是分镜表的 visual_prompt。
+        # 2026-12-10 之前这里误判了 53 镜——compile 一直在加 SOLO_RULE，只是没写在 visual_prompt 里。
+        try:
+            vp = compile_mod.compile_prompt(s, canon).get("prompt") or ""
+        except Exception as exc:  # noqa: BLE001
+            warnings.append(f"S{idx}: 编译失败，退回 visual_prompt（{str(exc)[:60]}）")
+            vp = s.get("visual_prompt") or ""
         if ("no anime" not in vp) and ("photorealistic live-action film still" not in vp):
             warnings.append(f"S{idx}: prompt 缺真人质感锚")
         if chars and "no children" not in vp and any(k in (s.get("characters") or []) for k in ("学生", "同学")):
             warnings.append(f"S{idx}: 学生镜缺年龄锚")
-        if len(s.get("characters") or []) == 1 and "alone in the frame" not in vp and not assets.is_group(s["characters"][0]):
-            warnings.append(f"S{idx}: 单人镜缺 alone in the frame")
+        # 单人镜必须二选一：要么"画面只有他"，要么明确给了人群纪律（动作里确实有别人）
+        if (len(s.get("characters") or []) == 1
+                and "alone in the frame" not in vp
+                and "Crowd discipline" not in vp
+                and not assets.is_group(s["characters"][0])):
+            warnings.append(f"S{idx}: 单人镜既没锁 alone，也没写人群纪律")
 
         total_frames += declared if declared else 0
 
