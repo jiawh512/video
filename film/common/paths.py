@@ -71,6 +71,13 @@ for _n in range(1, 19):
     CHAPTER_OUT[100 + _n] = os.path.join(ASSET_ROOT, f"50_第{_n:02d}集")
 
 
+# ---------- 鬼差篇（完全按视频："我叫杨间 鬼差篇 第 N 集"） ----------
+GUI_CHAI_ROOT = os.path.join(os.path.dirname(EP_ROOT), "鬼差篇")
+for _n in range(1, 51):
+    CHAPTER_STORY[200 + _n] = os.path.join(GUI_CHAI_ROOT, f"第{_n:02d}集", "分镜表.json")
+    CHAPTER_OUT[200 + _n] = os.path.join(ASSET_ROOT, f"60_鬼差篇_第{_n:02d}集")
+
+
 def is_episode(key: int) -> bool:
     return key >= 100
 
