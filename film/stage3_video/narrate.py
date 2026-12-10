@@ -5,11 +5,14 @@
     cd D:\Backup\Documents\deepseek-harness\default-workspace
     "D:\tools\index-tts\index-tts-main\.venv\Scripts\python.exe" -m film.stage3_video.narrate 1
 
-产物写到 <CHAPTER_OUT>/temp/shot_NNN.mp3；render.py 发现 mp3 已存在就跳过 TTS，
-也不会再做 atempo 变速（时长已由 duration_factor 对齐）。
+产物写到 <CHAPTER_OUT>/temp/shot_NNN.mp3；render.py 发现 mp3 已存在就跳过 TTS。
 
-时长对齐用「乘法迭代」：duration_factor 是软约束——实测 factor=0.91 只把
-10.82s 压到 10.45s（约 3%），所以按 目标/实测 连乘修正，最多 3 轮，取最接近的。
+时长对齐用「乘法迭代」：duration_factor 只调韵律，不动语速；实测 factor=0.91
+只把 10.82s 压到 10.45s（约 3%），所以按 目标/实测 连乘修正，最多 3 轮取最接近。
+
+⚠️ 2026-12-03 起不再用 atempo 变速挤压音频：
+   配音超时说明文案长度不对，应当改词或延展画面（video-recap 的规矩）。
+   复核后仍超过 FIX_TOL 的，打印 [改词] 并给出该删/该补多少字，命令返回非 0。
 """
 import argparse
 import os
@@ -20,7 +23,8 @@ import time
 from ..common import paths
 from ..stage2_prompts import storyboard
 
-TOL = 0.30
+TOL = 0.30          # 迭代中认为「够接近」就停手
+FIX_TOL = 0.45      # 最终复核：帧网格向上取整最多 +0.71s（合成时会裁掉），不算错
 MAX_ROUNDS = 3
 FACTOR_MIN, FACTOR_MAX = 0.5, 2.0
 
@@ -115,7 +119,7 @@ def main(argv) -> int:
     tmp = os.path.join(paths.CHAPTER_OUT[a.chapter], "temp", "_tts")
     os.makedirs(tmp, exist_ok=True)
 
-    ok = fail = 0
+    ok, fail, need_fix = 0, 0, 0
     for n, s in enumerate(todo, 1):
         idx = int(s["idx"])
         text = (s.get("narration") or "").strip()
@@ -144,22 +148,14 @@ def main(argv) -> int:
             fail += 1
             continue
 
-        # 最后一步精确收尾：duration_factor 只能拉到 3-5%，剩下的用 atempo 补齐
-        # 幅度控制在 ±10% 以内，听不出变速；超过就说明文本长度和目标差太多，不动它
-        if best_path and target and best_d > 0:
-            speed = best_d / target
-            if 0.85 <= speed <= 1.15 and abs(best_d - target) > 0.04:
-                fitted = best_path.replace('.wav', '_fit.wav')
-                try:
-                    subprocess.run(
-                        ['ffmpeg', '-y', '-loglevel', 'error', '-i', best_path,
-                         '-filter:a', f'atempo={speed:.4f}', fitted],
-                        check=True, timeout=300)
-                    new_d = audio_duration(fitted)
-                    if new_d > 0:
-                        best_path, best_d = fitted, new_d
-                except Exception as e:  # noqa: BLE001
-                    print(f'  [WARN] atempo 收尾失败: {str(e)[:80]}')
+        # 复核：不再变速。差得多就是文案长度不对，报出来让人改。
+        if best_path and target and best_d > 0 and abs(best_d - target) > FIX_TOL:
+            delta = best_d - target
+            words = abs(delta) * paths.CHARS_PER_SEC
+            action = "删" if delta > 0 else "补"
+            print(f"  [改词] S{idx}: {'长' if delta > 0 else '短'}了 {abs(delta):.2f}s "
+                  f"≈ 需{action} {words:.0f} 字（实测 {best_d:.2f}s / 目标 {target:.2f}s）")
+            need_fix += 1
 
         if not best_path or not to_mp3(best_path, mp3):
             fail += 1
@@ -168,8 +164,10 @@ def main(argv) -> int:
         print(f"  [{n}/{len(todo)}] S{idx}  {best_d:5.2f}s / 目标 {target:5.2f}s "
               f"Δ{best_d-target:+.2f}  {len(text)}字  {time.time()-t1:4.1f}s")
 
-    print(f"\n完成：成功 {ok}，失败 {fail}（{time.time()-t0:.0f}s）")
-    return 0 if fail == 0 else 1
+    print(f"\n完成：成功 {ok}，失败 {fail}，需改词 {need_fix}（{time.time()-t0:.0f}s）")
+    if need_fix:
+        print("  ⚠️ 有镜头时长对不上：请改文案（删/补字数）后重跑，不要用变速将就")
+    return 0 if (fail == 0 and need_fix == 0) else 1
 
 
 if __name__ == "__main__":

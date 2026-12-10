@@ -20,9 +20,9 @@ COMFY_HOST = "127.0.0.1:8188"
 
 # ---------- 生成参数 ----------
 WIDTH, HEIGHT, FPS = 1344, 768, 24
-NARRATION_SPEED = 1.3          # SAPI 语速倍率
-CHARS_PER_SEC = 4.8            # 1.3 倍下的大致语速，用于校验时长
-SHOT_MIN_SEC, SHOT_MAX_SEC = 8.0, 12.0
+NARRATION_SPEED = 1.0          # SAPI 语速倍率
+CHARS_PER_SEC = 6.6          # 克隆音色实测：6.5-7.0 汉字/秒
+SHOT_MIN_SEC, SHOT_MAX_SEC = 6.0, 12.0
 
 # ---------- 分镜表位置 ----------
 CHAPTER_STORY = {
