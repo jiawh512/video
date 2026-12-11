@@ -10,7 +10,7 @@ import random
 import sys
 import time
 
-from ..common import paths
+from ..common import paths, records
 from ..stage2_prompts import assets, compile as comp, storyboard
 from ..stage4_finish import assemble
 
@@ -104,6 +104,8 @@ def render_shot(client, chapter, shot, steps=0):
             {"refs": [], "length": max(85, length - 34)},
         ]
         ok = False
+        seed_val = random.randint(1, 10**8)
+        t_start = time.time()
         # ⭐ 2026-12-01：以前这里直接用 shot["visual_prompt"]，编译器的 canon/运动/负向条款全部没生效
         try:
             pack = comp.compile_prompt(shot, _canon())
@@ -113,12 +115,14 @@ def render_shot(client, chapter, shot, steps=0):
         except Exception as e:  # noqa: BLE001
             print(f"  [WARN] 编译失败，回退到分镜表 prompt: {str(e)[:80]}")
             prompt = shot.get("visual_prompt", "")
+        _prompt_used = prompt
+        _gaps_used = (pack.get("gaps") if isinstance(pack, dict) else []) or []
         for ai, at in enumerate(attempts, 1):
             try:
                 g.generate_minimax_h3_ref2va_video(
                     client=client, prompt=prompt, output_path=raw,
                     reference_images=at["refs"], width=paths.WIDTH, height=paths.HEIGHT,
-                    length=at["length"], seed=random.randint(1, 10**8), steps=20,
+                    length=at["length"], seed=seed_val, steps=20,
                     scheduler="simple", sampler_name="res_multistep",
                     enable_lightning_lora=True,
                     lightning_steps=(steps or (6 if shot.get("layer") == "inner" else 4)),
@@ -139,6 +143,34 @@ def render_shot(client, chapter, shot, steps=0):
         if not ok:
             print("  [FAIL] 三次都失败，跳过这一镜")
             return None
+
+    # 留档：把这一镜真正用到的东西写下来（2026-12-10 起）
+    try:
+        records.save_shot(chapter, idx, {
+            "status": "ok",
+            "location": shot.get("location"),
+            "location_id": shot.get("location_id"),
+            "shot_size": shot.get("shot_size"),
+            "camera_move": shot.get("camera_move"),
+            "layer": shot.get("layer"),
+            "characters": shot.get("characters") or [],
+            "narration": shot.get("narration"),
+            "action": shot.get("action"),
+            "prompt": _prompt_used,
+            "prompt_gaps": _gaps_used,
+            "refs": [os.path.basename(r["path"]) for r in refs if r.get("path")],
+            "guide": guide,
+            "frames": length,
+            "fps": paths.FPS,
+            "width": paths.WIDTH,
+            "height": paths.HEIGHT,
+            "seed": locals().get("seed_val"),
+            "audio_sec": round(dur, 3),
+            "gen_sec": round(time.time() - t_start, 1) if "t_start" in locals() else None,
+            "raw": raw,
+        })
+    except Exception as _e:  # noqa: BLE001
+        print(f"  [WARN] 写留档失败: {str(_e)[:80]}")
 
     if not g.combine_video_with_audio(raw, audio, seg):
         print("  [FAIL] 合成失败")

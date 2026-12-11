@@ -20,7 +20,7 @@ import subprocess
 import sys
 import time
 
-from ..common import paths
+from ..common import paths, records
 from ..stage2_prompts import storyboard
 
 TOL = 0.30          # 迭代中认为「够接近」就停手
@@ -161,6 +161,17 @@ def main(argv) -> int:
             fail += 1
             continue
         ok += 1
+        try:
+            records.save_shot(a.chapter, idx, {
+                "audio_sec": round(best_d, 3),
+                "audio_target": round(target, 3),
+                "text": text,
+                "ref_voice": os.path.basename(ref),
+                "lang": a.lang,
+                "mp3": mp3,
+            })
+        except Exception as _e:  # noqa: BLE001
+            print(f"  [WARN] 写配音留档失败: {str(_e)[:60]}")
         print(f"  [{n}/{len(todo)}] S{idx}  {best_d:5.2f}s / 目标 {target:5.2f}s "
               f"Δ{best_d-target:+.2f}  {len(text)}字  {time.time()-t1:4.1f}s")
 

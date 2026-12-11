@@ -90,6 +90,9 @@ def main(argv):
         return cmd_assets(rest)
     if cmd == "durations":
         return cmd_durations(rest)
+    if cmd == "archive":
+        from .stage4_finish import archive
+        return archive.main(rest)
     if cmd == "guides":
         from .stage3_video import guides
         return guides.main(rest)
