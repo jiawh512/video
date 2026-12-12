@@ -128,6 +128,8 @@ def render_shot(client, chapter, shot, steps=0):
                     lightning_steps=(steps or (6 if shot.get("layer") == "inner" else 4)),
                     fps=paths.FPS, filename_prefix=f"story_{idx:03d}",
                     guide_image=guide, guide_frame_idx=1,
+                    # 2026-12-11：max 实测没提升身份、还多画了一道红疤，回到 match
+                    ref_image_size="match",
                 )
                 ok = True
                 break
@@ -189,7 +191,10 @@ def main(argv):
 
     res = storyboard.check(chapter)
     if not storyboard.report(res):
-        print("\n[拒绝开工] 先修上面的阻断问题（参考图/定场图）")
+        print("\n[拒绝开工] 先修上面的阻断问题：\n"
+          f"  建卡清点 → python -m film cast {chapter}\n"
+          f"  补建     → python -m film cast {chapter} --build\n"
+          f"  补构图   → python -m film guides {chapter} <镜号>")
         return 1
 
     data, _ = storyboard.load(chapter)

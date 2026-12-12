@@ -16,6 +16,13 @@ from . import assets
 from . import compile as compile_mod
 from ..common import paths
 
+# action 里出现这些称谓，就认为画面里还有别人
+# 称呼别名：动作里写「胖子」，人物表里写「万德路」
+PERSON_ALIAS = {'胖子': '万德路'}
+
+PERSON_NOUNS = ('胖子', '万德路', '乘客', '邻座', '安检员', '接机', '空姐',
+                '医生', '护士', '记者', '保安', '司机', '病人', '服务员', '地勤')
+
 REQUIRED_FIELDS = ["idx", "narration", "location", "characters", "layer", "visual_prompt"]
 
 
@@ -97,6 +104,8 @@ def check(chapter: int, verbose=False):
     inner_no_plate = []
     dur_mismatch = []
 
+    missing_guide = []
+    uncast = []
     for s in shots:
         idx = s.get("idx")
         for f in REQUIRED_FIELDS:
@@ -140,14 +149,40 @@ def check(chapter: int, verbose=False):
         if chars and "no children" not in vp and any(k in (s.get("characters") or []) for k in ("学生", "同学")):
             warnings.append(f"S{idx}: 学生镜缺年龄锚")
         # 单人镜必须二选一：要么"画面只有他"，要么明确给了人群纪律（动作里确实有别人）
+        has_second = any(n in (s.get("action") or "") for n in PERSON_NOUNS)
         if (len(s.get("characters") or []) == 1
                 and "alone in the frame" not in vp
                 and "Crowd discipline" not in vp
+                and not has_second
                 and not assets.is_group(s["characters"][0])):
             warnings.append(f"S{idx}: 单人镜既没锁 alone，也没写人群纪律")
 
+        # —— 闸门 1：构图引导图存在吗 ——
+        if not s.get("no_guide"):
+            gp = paths.shot_temp(chapter, idx, "_guide.png")
+            if not os.path.exists(gp):
+                missing_guide.append(idx)
+
+        # —— 闸门 2：动作里提到的人，建过卡吗 ——
+        act = s.get("action") or ""
+        named = [c for c in (s.get("characters") or [])]
+        extras = [e for e in (s.get("extras") or [])]
+        for noun in PERSON_NOUNS:
+            key = PERSON_ALIAS.get(noun, noun)
+            if (noun in act
+                    and not any(key in n or noun in n for n in named)
+                    and not any(key in e or noun in e for e in extras)):
+                uncast.append((idx, noun))
+
         total_frames += declared if declared else 0
 
+    if missing_guide and not os.environ.get("FILM_NO_GUIDE"):
+        errors.append(f"缺构图引导图 {len(missing_guide)} 镜（先跑 `python -m film guides` 或标注 no_guide）: "
+                      + str(missing_guide[:8]))
+    if uncast:
+        names = sorted({n for _, n in uncast})
+        errors.append(f"动作里有没归类的人 {names}，先归类（characters=建卡 / extras=路人）"
+                      f"；涉及镜头: " + str([i for i, _ in uncast][:8]))
     if missing_plate:
         errors.append(f"定场图缺失 {len(missing_plate)} 镜: " + ", ".join(missing_plate[:8]) + ("…" if len(missing_plate) > 8 else ""))
     for name, idxs in missing_ref.items():

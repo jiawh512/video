@@ -185,11 +185,16 @@ def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bo
         segs.append(f"dialogue {tag}")
     if cast:
         segs.append(HAND_RULE)
-        needs_crowd = _has_crowd(shot) or _action_has_others(shot.get('action') or '')
+        has_second = _action_has_others(shot.get('action') or '')
+        needs_crowd = _has_crowd(shot)
         # 特写/大特写装不下人群：即便动作里提到别人，也按单人镜处理
         if needs_crowd and size_cn in ('特写', '大特写') and not _has_crowd(shot):
             needs_crowd = False
-        segs.append(CROWD_RULE if needs_crowd else SOLO_RULE)
+        if needs_crowd:
+            segs.append(CROWD_RULE)          # characters 里有群像（急救人员/围观群众…）
+        elif not has_second:
+            segs.append(SOLO_RULE)           # 真的只有他一个人
+        # 双方对话镜：动作里已写明对面是谁，两条都不加，免得自相矛盾
     segs.append(NEGATIVE)
     prompt = ". ".join(s.rstrip(".") for s in segs if s) + "."
 
@@ -220,7 +225,9 @@ def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bo
     }
 
 
-OTHERS = ('医生', '护士', '警察', '医护人员', '急救', '抬', '围观', '同学', '学生', '人群', '两人', '几个人', '众人')
+OTHERS = ('医生', '护士', '警察', '医护人员', '急救', '抬', '围观', '同学', '学生', '人群',
+          '两人', '几个人', '众人', '胖子', '乘客', '邻座', '安检员', '接机', '空姐',
+          '服务员', '检票', '工作人员', '记者', '保姆')
 
 
 def _action_has_others(action: str) -> bool:
