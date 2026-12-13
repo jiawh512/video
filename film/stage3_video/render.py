@@ -97,6 +97,9 @@ def render_shot(client, chapter, shot, steps=0):
             print(f"  [WARN] 首帧引导准备失败，忽略: {str(e)[:80]}")
             guide = None
 
+    # 2026-12-14：生成阶段只钉首帧。双关键帧会把构图钉死、把动作压平，相关代码已移除。
+    move = shot.get("camera_move") or ""
+
     if not os.path.exists(raw):
         attempts = [
             {"refs": refs, "length": length},

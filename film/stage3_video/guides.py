@@ -57,6 +57,7 @@ def main(argv) -> int:
     ap.add_argument("shots", nargs="?", default="all")
     ap.add_argument("--n", type=int, default=3, help="每镜出几张候选")
     ap.add_argument("--pick", default="", help="把哪一张（a/b/c）作为引导图")
+    ap.add_argument("--end", action="store_true", help="出尾帧图（用 action_end 描述）")
     ap.add_argument("--seed", type=int, default=20261210)
     ap.add_argument("--steps", type=int, default=8)
     a = ap.parse_args(argv)
@@ -80,7 +81,13 @@ def main(argv) -> int:
         if not shot:
             print(f"S{idx}: 分镜里没有这一镜，跳过")
             continue
-        pack = comp.compile_prompt(shot, canon, still=True)
+        target = dict(shot)
+        if a.end:
+            if not (shot.get("action_end") or "").strip():
+                print(f"S{idx}: 没有 action_end，跳过尾帧")
+                continue
+            target["action"] = shot["action_end"]
+        pack = comp.compile_prompt(target, canon, still=True)
         prompt = pack["prompt"]
         print(f"\n[S{idx}] {shot.get('shot_size')} / {shot.get('location')} "
               f"{len(prompt)} 字符" + (f"  缺口 {pack['gaps'][:2]}" if pack.get("gaps") else ""))
@@ -88,7 +95,7 @@ def main(argv) -> int:
         best = None
         for i in range(a.n):
             label = LABELS[i]
-            prefix = f"guide_{a.chapter}_{idx:03d}_{label}"
+            prefix = f"guide_{a.chapter}_{idx:03d}{'_end' if a.end else ''}_{label}"
             t0 = time.time()
             try:
                 wf = build_character_workflow(
@@ -115,16 +122,16 @@ def main(argv) -> int:
             if not got:
                 print(f"  [{label}] 没有输出")
                 continue
-            dst = os.path.join(tmpdir, f"shot_{idx:03d}_guide_{label}.png")
+            dst = os.path.join(tmpdir, f"shot_{idx:03d}_guide{'_end' if a.end else ''}_{label}.png")
             shutil.copy2(got, dst)
             print(f"  [{label}] → {os.path.basename(dst)}  {time.time()-t0:.0f}s")
             best = best or dst
 
         if a.pick and best:
             pick_idx = LABELS.index(a.pick)
-            src = os.path.join(tmpdir, f"shot_{idx:03d}_guide_{a.pick}.png")
+            src = os.path.join(tmpdir, f"shot_{idx:03d}_guide{'_end' if a.end else ''}_{a.pick}.png")
             if os.path.exists(src):
-                shutil.copy2(src, paths.shot_temp(a.chapter, idx, "_guide.png"))
+                shutil.copy2(src, paths.shot_temp(a.chapter, idx, "_guide_end.png" if a.end else "_guide.png"))
                 print(f"  [PICK] {a.pick} → shot_{idx:03d}_guide.png")
             else:
                 print(f"  [PICK] 找不到 {pick_idx} 那一张")
