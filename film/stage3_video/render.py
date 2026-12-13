@@ -62,6 +62,7 @@ def render_shot(client, chapter, shot, steps=0):
     seg = paths.shot_temp(chapter, idx, ".mp4")
     os.makedirs(os.path.dirname(audio), exist_ok=True)
 
+    os.environ["FILM_WF_DUMP"] = os.path.join(records.record_dir(chapter), "wf")
     print(f"\n[SHOT {idx}] {shot.get('layer')} / {shot.get('location')} / {shot.get('shot_size')} / {shot.get('camera_move')}")
 
     if not os.path.exists(audio):
