@@ -158,7 +158,7 @@ def check(chapter: int, verbose=False):
             warnings.append(f"S{idx}: 单人镜既没锁 alone，也没写人群纪律")
 
         # —— 闸门 1：构图引导图存在吗 ——
-        if not s.get("no_guide"):
+        if os.environ.get("FILM_USE_GUIDE") == "1" and not s.get("no_guide"):
             gp = paths.shot_temp(chapter, idx, "_guide.png")
             if not os.path.exists(gp):
                 missing_guide.append(idx)

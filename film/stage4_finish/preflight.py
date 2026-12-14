@@ -1,0 +1,94 @@
+"""干跑检查（不碰 GPU）：把每镜将要使用的参数列出来，逐项判定是否合规。
+
+    python -m film preflight 201 default
+    python -m film preflight 201 1,2,3
+
+检查项（任一不合规即 FAIL）：
+    定场图 / 角色参考图 / 提示词长度 / 帧网格 17n+5 / 旁白时长 / 景别与运镜在词表内
+"""
+import os
+import sys
+
+from ..common import paths
+from ..stage2_prompts import assets, compile as comp, storyboard
+
+
+def main(argv) -> int:
+    if not argv:
+        print("用法: python -m film preflight <章节> [all|1-4|1,3]")
+        return 2
+    chapter = int(argv[0])
+    sel = argv[1] if len(argv) > 1 else "all"
+    data, _ = storyboard.load(chapter)
+    canon = comp.load_canon()
+    shots = {int(s["idx"]): s for s in data["shots"]}
+    if sel == "all":
+        idxs = sorted(shots)
+    else:
+        idxs = []
+        for part in sel.split(","):
+            if "-" in part:
+                a, b = part.split("-")
+                idxs.extend(range(int(a), int(b) + 1))
+            else:
+                idxs.append(int(part))
+
+    print(f"\n=== 第 {chapter} 章 · 干跑检查 ===")
+    print(f"{'镜':<4}{'景别':<5}{'运镜':<4}{'字数':>4}{'旁白':>6}{'参考':>4}{'提示':>5}{'帧数':>6}  结果")
+    bad = 0
+    for i in idxs:
+        s = shots.get(i)
+        if not s:
+            print(f"S{i:<3} 分镜表里没有这一镜")
+            bad += 1
+            continue
+        pack = comp.compile_prompt(s, canon)
+        refs = [r for r in (pack.get("references") or []) if r.get("path")]
+        prompt = pack.get("prompt") or ""
+        audio = paths.shot_temp(chapter, i, ".mp3")
+        adur = 0.0
+        if os.path.exists(audio):
+            import subprocess
+            o = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                "-of", "default=nw=1:nk=1", audio],
+                               capture_output=True, text=True)
+            try:
+                adur = float(o.stdout.strip())
+            except ValueError:
+                adur = 0.0
+        length = 0
+        if adur > 0:
+            length = int(round(max(paths.SHOT_MIN_SEC, min(adur, paths.SHOT_MAX_SEC)) * paths.FPS))
+            length += (5 - length % 17) % 17
+
+        problems = []
+        if not any(r.get("role") == "plate" for r in refs):
+            problems.append("缺定场图")
+        need = [c for c in (s.get("characters") or []) if assets.needs_ref(c)]
+        have = " ".join(str(r.get("role")) for r in refs)
+        miss = [c for c in need if assets.normalize(c) not in have]
+        if miss:
+            problems.append("缺角色图:" + ",".join(miss))
+        if not (300 <= len(prompt) <= 2400):
+            problems.append(f"提示词{len(prompt)}字")
+        if not audio:
+            problems.append("无旁白")
+        elif length % 17 != 5:
+            problems.append("帧数不合网格")
+        if not s.get("shot_size"):
+            problems.append("无景别")
+        if not s.get("camera_move"):
+            problems.append("无运镜")
+
+        n_chars = len([c for c in (s.get("narration") or "") if "\u4e00" <= c <= "\u9fa5"])
+        ok = "OK" if not problems else "FAIL " + "；".join(problems)
+        if problems:
+            bad += 1
+        print(f"S{i:<3}{s.get('shot_size',''):<5}{s.get('camera_move',''):<4}{n_chars:>4}"
+              f"{adur:>6.1f}{len(refs):>4}{len(prompt):>5}{(length if length else 0):>6}  {ok}")
+    print(f"\n不合规 {bad} / {len(idxs)} 镜")
+    return 0 if bad == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

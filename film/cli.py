@@ -94,6 +94,15 @@ def main(argv):
     if cmd == "cast":
         from .stage2_prompts import assets_cli
         return assets_cli.main(rest)
+    if cmd == "run":
+        from .stage4_finish import run_all
+        return run_all.main(rest)
+    if cmd == "preflight":
+        from .stage4_finish import preflight
+        return preflight.main(rest)
+    if cmd == "qc":
+        from .stage4_finish import qc_auto
+        return qc_auto.main(rest)
     if cmd == "archive":
         from .stage4_finish import archive
         return archive.main(rest)

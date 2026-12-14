@@ -40,9 +40,7 @@ CANON_PATH = os.path.join(HERE, "canon.json")
 STYLE_ANCHOR = (
     "Chinese characters with East Asian faces, photorealistic live-action film still, "
     "real human skin texture, natural skin pores, cinematic color grade, "
-    "35mm film look, shallow depth of field, natural motion blur, "
-    # ⭐ 旧 prompt 一直有 continuous natural motion，编译器丢了它，画面就只剩镜头在动
-    "continuous natural motion, the subject keeps moving"
+    "35mm film look, shallow depth of field"
 )
 # 出「引导图（静帧）」时用：没有运动句，否则模型会试图画动作导致构图散
 STILL_ANCHOR = (
@@ -74,6 +72,18 @@ SHOT_SIZE_EN = {
     "远景": "wide shot",
     "大远景": "extreme wide shot",
 }
+# 运镜的负向：明确禁止它不该做的事（2026-12-12 加，之前完全没约束）
+CAMERA_NEG = {
+    "固定": "no camera movement, no zoom, no push-in, no pull-back, no pan, "
+            "no reframing, the framing stays exactly the same for the whole shot",
+    "推": "no zoom out, no pull-back, no pan, no handheld shake, the camera only moves forward",
+    "拉": "no push-in, no pan, no handheld shake, the camera only moves backward",
+    "摇": "no zoom, no push-in, no dolly, the camera only rotates in place",
+    "移": "no zoom, no push-in, no rotation, the camera only slides sideways",
+    "跟": "no zoom, no push-in, no rotation, the camera only follows the subject",
+    "手持": "no zoom, no dolly, no smooth gimbal glide, only slight handheld sway",
+}
+
 CAMERA_MOVE_EN = {
     "固定": "static locked-off camera",
     "推": "slow push-in",
@@ -179,7 +189,9 @@ def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bo
         segs.append(LAYER_STYLE[shot["layer"]])
     segs.extend(char_clauses)
     if action:
-        segs.append(f"action: {action}")
+        # 运动提示贴在 action 后面：靠近动作，才不会被"锁定机位"抵消
+        segs.append(f"action: {action}, the subject's body keeps moving naturally, "
+                    f"the camera does not move")
     tag = _dialogue_tag(shot)
     if tag:
         segs.append(f"dialogue {tag}")
@@ -195,7 +207,8 @@ def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bo
         elif not has_second:
             segs.append(SOLO_RULE)           # 真的只有他一个人
         # 双方对话镜：动作里已写明对面是谁，两条都不加，免得自相矛盾
-    segs.append(NEGATIVE)
+    cam_neg = CAMERA_NEG.get(move_cn, "")
+    segs.append((NEGATIVE + ", " + cam_neg) if cam_neg else NEGATIVE)
     prompt = ". ".join(s.rstrip(".") for s in segs if s) + "."
 
     refs = [{"role": "plate", "path": plate}] if plate else []
@@ -204,9 +217,11 @@ def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bo
         if ref:
             refs.append({"role": f"character:{assets.normalize(name)}", "path": ref, "reason": reason})
 
+    # 参数契约：references 是正名，refs 是兼容别名（历史上脚本取错过）
     return {
         "model": model,
         "prompt": prompt,
+        "refs": refs,
         "negative": "",  # H3 把负向写进正文，这里留空以示区别
         "params": {
             "景别": size_cn, "景别_en": size_en,

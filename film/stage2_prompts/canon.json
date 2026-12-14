@@ -1,6 +1,6 @@
 {
   "杨间": {
-    "canon": "二十出头 young man, 瘦长脸 long narrow face with slightly wide cheekbones and tapered jaw, 野生平眉 straight natural brows, 细长单眼皮 narrow single-eyelid eyes with a cold calm gaze, 高挺直鼻 straight high nose, 薄唇轻抿 thin lips with level corners, matte cold pale skin, short messy black hair with a few strands at the temples, eight and a half heads tall, lean straight-backed build with shoulders about two head-widths; wearing a dark grey zip-up school jacket over a white t-shirt, dark slim trousers, white sneakers; photoreal Chinese person in a modern urban setting, matte natural skin, real fabric texture, soft motivated key light"
+    "canon": "二十出头 young man, 瘦长脸 long narrow face with tapered jaw, 野生平眉 straight brows, 细长单眼皮 narrow single-eyelid eyes, cold calm gaze, 高挺直鼻 straight nose, 薄唇 thin lips, matte cold pale skin, 短乱黑发 short messy black hair, 瘦高 lean build; wearing a dark grey zip-up school jacket over a white t-shirt, dark slim trousers, white sneakers"
   },
   "周正": {
     "canon": "三十五岁 man, 方中带圆脸 soft square jaw, 剑眉 straight sword brows, 丹凤眼 long narrow upturned eyes with a sharp resolute gaze, 微驼峰鼻 nose with a slight hump, 厚唇微翘 full lips with one corner habitually lifted, healthy wheat matte skin, an old pale scar on the right cheek, black hair combed back into a short slicked-back style to the ears with the forehead fully clear and no strands over the face, eight and a half heads tall, sturdy straight-backed build with broad shoulders; wearing a dark brown old-style stand-collar tunic over a grey shirt, natural draping tailoring, black cloth shoes; photoreal Chinese person in a modern urban setting, matte natural skin, real fabric texture, soft motivated key light"
@@ -43,5 +43,8 @@
   },
   "万德路": {
     "canon": "三十多岁 Chinese man, 微胖 overweight with a round face and double chin, short flat black hair, thick eyebrows, small narrow eyes, 油光 glossy skin, wearing a dark navy business-casual jacket over a checked shirt, gold watch, smug self-satisfied expression; photoreal Chinese person in a modern urban setting, matte natural skin, real fabric texture, soft motivated key light"
+  },
+  "医生": {
+    "canon": "五十多岁 Chinese man, 国字脸 square face with deep nasolabial folds, 花白短寸 greying short cropped hair, 浓眉 thick brows, 细框眼镜 thin-rimmed glasses, 鼻梁上有压痕, 法令纹明显, 眼神疲惫但平静, wearing a white doctor's coat over a light blue shirt, a pen clipped in the chest pocket"
   }
 }

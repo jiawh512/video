@@ -80,11 +80,20 @@ def render_shot(client, chapter, shot, steps=0):
     print(f"  旁白 {dur:.2f}s → {length} 帧 = {length/24:.2f}s")
 
     refs = build_refs(shot)
+    # —— 参数契约 1：参考图必须齐 ——
+    if not refs:
+        raise RuntimeError(f"S{idx} 参数不合法：一张参考图都没有")
+    if (shot.get("characters") or []) and all((r or {}).get("role", "").startswith("shot") for r in []):
+        pass  # 占位，真正的角色校验在编译后做
+
 
     # 首帧引导：temp/shot_NNN_guide.png 存在就用它锁构图（不存在则行为不变）
     guide = None
     gp = paths.shot_temp(chapter, idx, "_guide.png")
-    if os.path.exists(gp) and not os.environ.get("FILM_NO_GUIDE"):
+    # 2026-12-14：默认不用首帧引导（实测会给画面引入"另一张脸"）
+    if os.environ.get("FILM_USE_GUIDE") != "1":
+        guide = None
+    elif os.path.exists(gp):
         try:
             import subprocess as _sp
             comfy_in = os.environ.get("COMFY_INPUT", r"E:\Comfy-Desktop\ComfyUI-Shared\input")
@@ -120,6 +129,16 @@ def render_shot(client, chapter, shot, steps=0):
             print(f"  [WARN] 编译失败，回退到分镜表 prompt: {str(e)[:80]}")
             prompt = shot.get("visual_prompt", "")
         _prompt_used = prompt
+        # —— 参数契约 2：提示词与角色参考 ——
+        if len(_prompt_used) < 300 or len(_prompt_used) > 2400:
+            raise RuntimeError(f"S{idx} 提示词长度异常：{len(_prompt_used)} 字符")
+        need = [c for c in (shot.get("characters") or [])]
+        have = [x.get("role", "") for x in (pack.get("references") or [])]
+        missing = [c for c in need
+                   if not any(str(h).endswith(c) or c in str(h) for h in have)]
+        if need and missing:
+            raise RuntimeError(
+                f"S{idx} 参数不合法：角色 {missing} 没有进参考图（当前 {have}）")
         _gaps_used = (pack.get("gaps") if isinstance(pack, dict) else []) or []
         for ai, at in enumerate(attempts, 1):
             try:

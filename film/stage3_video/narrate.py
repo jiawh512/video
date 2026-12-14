@@ -20,13 +20,57 @@ import subprocess
 import sys
 import time
 
-from ..common import paths, records
+from ..common import paths, records, voices
 from ..stage2_prompts import storyboard
 
 TOL = 0.30          # 迭代中认为「够接近」就停手
 FIX_TOL = 0.45      # 最终复核：帧网格向上取整最多 +0.71s（合成时会裁掉），不算错
 MAX_ROUNDS = 3
 FACTOR_MIN, FACTOR_MAX = 0.5, 2.0
+
+
+GAP_SEC = 0.12
+
+
+def synth_lines(tts, lines, workdir, tag):
+    """按说话人逐段合成，再拼成一条 wav。返回 wav 路径与时长。"""
+    import subprocess as _sp
+
+    parts = []
+    for i, ln in enumerate(lines):
+        text = (ln.get("text") or "").strip()
+        if not text:
+            continue
+        ref = voices.ref_for(ln.get("speaker") or "")
+        out = os.path.join(workdir, f"{tag}_l{i:02d}.wav")
+        tts.infer(spk_audio_prompt=ref, text=text, output_path=out,
+                  lang="ZH", duration_factor=1.0, verbose=False)
+        # 每段裁掉首尾静音，否则多段拼起来会比整段读长一大截
+        trimmed = out.replace(".wav", "_t.wav")
+        try:
+            _sp.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out,
+                     "-af", "silenceremove=start_periods=1:start_threshold=-45dB:"
+                            "stop_periods=-1:stop_threshold=-45dB", trimmed],
+                    check=True, timeout=180)
+            if os.path.exists(trimmed) and audio_duration(trimmed) > 0.2:
+                out = trimmed
+        except Exception:  # noqa: BLE001
+            pass
+        parts.append(out)
+    if not parts:
+        return None, 0.0
+    sil = os.path.join(workdir, f"{tag}_gap.wav")
+    _sp.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+             "anullsrc=r=24000:cl=mono", "-t", str(GAP_SEC), sil], check=True)
+    lst = os.path.join(workdir, f"{tag}_list.txt")
+    with open(lst, "w", encoding="utf-8") as f:
+        for p in parts:
+            f.write(f"file '{p}'\n")
+            f.write(f"file '{sil}'\n")
+    final = os.path.join(workdir, f"{tag}_joined.wav")
+    _sp.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
+             "-i", lst, final], check=True)
+    return final, audio_duration(final)
 
 
 def h3_quantize(sec: float) -> float:
@@ -128,6 +172,26 @@ def main(argv) -> int:
         os.makedirs(os.path.dirname(mp3), exist_ok=True)
 
         t1 = time.time()
+
+        # —— 分角色路径：shot 里有 lines 就逐段用各自音色 ——
+        lines = s.get("lines") or []
+        if lines:
+            try:
+                joined, jd = synth_lines(tts, lines, tmp, f"s{idx:03d}")
+                if joined and jd > 0 and to_mp3(joined, mp3):
+                    ok += 1
+                    print(f"  [{n}/{len(todo)}] S{idx}  {jd:5.2f}s / 目标 {target:5.2f}s "
+                          f"Δ{jd-target:+.2f}  {len(lines)} 段  {time.time()-t1:4.1f}s")
+                    records.save_shot(a.chapter, idx, {
+                        "audio_sec": round(jd, 3), "audio_target": round(target, 3),
+                        "lines": lines, "multi_speaker": True,
+                        "voices": sorted({voices.ref_for(x.get("speaker") or "") for x in lines}),
+                        "mp3": mp3,
+                    })
+                    continue
+            except Exception as e:  # noqa: BLE001
+                print(f"  [WARN] S{idx} 分角色合成失败，回退整段: {str(e)[:100]}")
+
         best_path, best_d, factor = None, 0.0, 1.0
         try:
             for rnd in range(1 if a.no_fit else MAX_ROUNDS):
