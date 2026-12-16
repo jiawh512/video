@@ -1,0 +1,318 @@
+{
+  "chapter": 201,
+  "title": "鬼差篇 第01集（情节版 前10镜）",
+  "source": "B站「我叫杨间动画」鬼差篇 第一集 BV1Y1yTYhEt1（按情节重切）",
+  "shots": [
+    {
+      "idx": 1,
+      "narration": "你的身体情况很特殊，各项身体机能正在逐渐的衰减，某些身体区域甚至出现了坏死的症状。如果是普通人，这种情况早就躺进急救室了。",
+      "action": "检查室全景。桌子在画面中部；杨间坐在桌子左侧、面朝右，医生坐在右侧、面朝左，两人隔桌相对约一米；镜头在桌子对侧约四米、平视、高度约胸口。医生低头翻过一页报告、抬眼看杨间，手指点在纸面上；杨间身体微微前倾、抬头对视。",
+      "action_end": "医生把报告推到桌子中央，抬眼看杨间",
+      "action_en": "Wide shot of the examination room, camera about four metres away on the far side of the desk, eye level, both people visible from head to knees with space above their heads. Yang Jian sits at the left side of the desk facing right; the doctor sits at the right side facing left, about one metre apart across the desk. The doctor turns a page, looks up at him and taps the paper; Yang Jian leans slightly forward and meets his eyes.",
+      "characters": [
+        "杨间",
+        "医生"
+      ],
+      "location": "医院检查室",
+      "location_id": "LOC_ER_ROOM",
+      "shot_size": "全景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "duration_sec": 8.48,
+      "visual_prompt": "",
+      "lines": [
+        {
+          "speaker": "医生",
+          "text": "你的身体情况很特殊，各项身体机能正在逐渐的衰减，某些身体区域甚至出现了坏死的症状。"
+        },
+        {
+          "speaker": "医生",
+          "text": "如果是普通人，这种情况早就躺进急救室了。"
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "narration": "可是你依然能保持非常健康的活动状态。这已经不能用什么人体奇迹来形容了，只能说你们这类人的特殊性。",
+      "action": "中景，镜头略高于桌面。医生坐在右侧、身体前倾，一只手把报告推到桌子中间，另一只手指着纸上一行字；杨间坐在左侧、双手放在腿上听着。两人头部都在画面内，医生占右三分之一、杨间占左三分之一。",
+      "action_end": "医生收回手，靠回椅背",
+      "action_en": "Medium shot, camera about two metres away slightly above desk height. The doctor sits on the right, leaning forward, pushing the report toward the middle of the desk with one hand and pointing at a line with the other; Yang Jian sits on the left with his hands on his knees, listening. Both heads in frame, doctor right third, Yang Jian left third.",
+      "characters": [
+        "杨间",
+        "医生"
+      ],
+      "location": "医院检查室",
+      "location_id": "LOC_ER_ROOM",
+      "shot_size": "中景",
+      "camera_move": "推",
+      "layer": "outer",
+      "duration_sec": 6.82,
+      "visual_prompt": "",
+      "lines": [
+        {
+          "speaker": "医生",
+          "text": "可是你依然能保持非常健康的活动状态。"
+        },
+        {
+          "speaker": "医生",
+          "text": "这已经不能用什么人体奇迹来形容了，只能说你们这类人的特殊性。"
+        }
+      ]
+    },
+    {
+      "idx": 3,
+      "narration": "我这种情况大概能维持多久？不好说。少则三个月，多则半年，甚至是一年。",
+      "action": "近景，镜头在桌面这一侧、平视。杨间在画面左侧偏前景、面朝右；医生在画面右侧、面朝左，正用双手把细框眼镜从脸上取下来、拿在胸前。两人头部都在画面内，画面里没有其他人。",
+      "action_end": "医生把眼镜戴上，看着杨间",
+      "action_en": "Medium close-up, camera about one and a half metres away on this side of the desk at eye level. Yang Jian sits in the left foreground facing right; the doctor sits on the right facing left, lifting his thin-rimmed glasses off his face with both hands and holding them at chest height. Both heads in frame, nobody else in the room.",
+      "characters": [
+        "杨间",
+        "医生"
+      ],
+      "location": "医院检查室",
+      "location_id": "LOC_ER_ROOM",
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "duration_sec": 4.39,
+      "visual_prompt": "",
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "我这种情况大概能维持多久？"
+        },
+        {
+          "speaker": "医生",
+          "text": "不好说。少则三个月，多则半年，甚至是一年。"
+        }
+      ]
+    },
+    {
+      "idx": 4,
+      "narration": "我知道了。以我手上的资源，根本就不足以支撑我更换一具鬼的身体。这个问题，在大昌市解决不了。",
+      "action": "特写，画面里只有杨间一个人。他坐在桌子左侧、面向右方；镜头在他右前方约一米、平视他的脸；画面只有他的头和肩膀，背景是虚化的检查室。他垂着眼睛，睫毛动了一下，随后抬眼看向画面右侧的医生，喉结滑动，肩膀松下来。",
+      "action_end": "他抬起头，视线移向窗外",
+      "action_en": "Close-up, camera about one metre away in front of his right side at eye level. Yang Jian sits at the left side of the desk facing right; only his head and shoulders in frame, the room blurred behind him. He lowers his eyes, his lashes move, then he lifts his gaze toward the doctor off the right edge of frame, his throat moves and his shoulders relax.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "医生"
+      ],
+      "location": "医院检查室",
+      "location_id": "LOC_ER_ROOM",
+      "shot_size": "特写",
+      "camera_move": "固定",
+      "layer": "outer",
+      "duration_sec": 6.06,
+      "visual_prompt": "",
+      "lines": [
+        {
+          "speaker": "旁白",
+          "text": "我知道了。以我手上的资源，根本就不足以支撑我更换一具鬼的身体。"
+        },
+        {
+          "speaker": "旁白",
+          "text": "这个问题，在大昌市解决不了。"
+        }
+      ]
+    },
+    {
+      "idx": 5,
+      "narration": "那句从王小强手中夺来的骷髅，那件从叶枫手中夺走的寿衣，似乎能把人的身体逐渐转变成为鬼。得尽快去大金市一趟。",
+      "action": "中景：杨间起身，一手拿外套一手已经掏出手机，往检查室门口走",
+      "action_end": "他推开门，走廊的灯落在他侧脸上",
+      "action_en": "Medium shot; Yang Jian stands up, one arm already in his coat sleeve, the other hand holding his phone, walking toward the door of the examination room.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [],
+      "location": "医院走廊",
+      "location_id": "LOC_CORRIDOR_HOSPITAL",
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "duration_sec": 7.42,
+      "visual_prompt": "",
+      "lines": [
+        {
+          "speaker": "旁白",
+          "text": "那句从王小强手中夺来的骷髅，那件从叶枫手中夺走的寿衣，似乎能把人的身体逐渐转变成为鬼。"
+        },
+        {
+          "speaker": "旁白",
+          "text": "得尽快去大金市一趟。"
+        }
+      ]
+    },
+    {
+      "idx": 6,
+      "narration": "我是杨间，准备登机前往大金市。已经查到你的登机信息，会安排人员接机。",
+      "action": "近景：走廊里他一边穿外套一边讲电话，手机贴着耳朵",
+      "action_end": "他挂断电话，把手机塞回口袋",
+      "action_en": "Medium close-up in the corridor: he puts his coat on while talking on the phone held to his ear.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [],
+      "location": "医院走廊",
+      "location_id": "LOC_CORRIDOR_HOSPITAL",
+      "shot_size": "近景",
+      "camera_move": "推",
+      "layer": "outer",
+      "duration_sec": 5.61,
+      "visual_prompt": "",
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "我是杨间，准备登机前往大金市。"
+        },
+        {
+          "speaker": "女声",
+          "text": "已经查到你的登机信息，会安排人员接机。"
+        }
+      ]
+    },
+    {
+      "idx": 7,
+      "narration": "我妈的情况怎么样了？一直很好。你母亲在一家正规企业上班，事少工资高，总部对家属一定会尽可能照顾。",
+      "action": "全景：机场大厅，杨间拖着行李箱站在旅客中间，手机贴在耳边",
+      "action_end": "他放下手机，抬头看航班信息屏",
+      "action_en": "Wide shot of the airport hall: Yang Jian stands among travellers dragging a suitcase, phone held to his ear.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "乘客",
+        "地勤"
+      ],
+      "location": "机场",
+      "location_id": "LOC_AIRPORT",
+      "shot_size": "全景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "duration_sec": 6.52,
+      "visual_prompt": "",
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "我妈的情况怎么样了？"
+        },
+        {
+          "speaker": "女声",
+          "text": "一直很好。你母亲在一家正规企业上班，事少工资高，总部对家属一定会尽可能照顾。"
+        }
+      ]
+    },
+    {
+      "idx": 8,
+      "narration": "那就好。这里面装的是什么，打开来看看。没什么，都是一些瓷器。这里面装着什么，打开看看。里面什么都没有。",
+      "action": "中景：安检台前，行李箱被放上台面打开，几件青花瓷器裹在衣服里",
+      "action_end": "箱子被倒空，瓷器在台面上排成一排",
+      "action_en": "Medium shot at the security desk: the suitcase is opened on the counter, a few blue-and-white porcelain pieces wrapped in clothes inside.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "安检员"
+      ],
+      "location": "机场",
+      "location_id": "LOC_AIRPORT",
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "duration_sec": 6.52,
+      "visual_prompt": "",
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "那就好。"
+        },
+        {
+          "speaker": "女声",
+          "text": "这里面装的是什么，打开来看看。"
+        },
+        {
+          "speaker": "杨间",
+          "text": "没什么，都是一些瓷器。"
+        },
+        {
+          "speaker": "女声",
+          "text": "这里面装着什么，打开看看。"
+        },
+        {
+          "speaker": "旁白",
+          "text": "里面什么都没有。"
+        }
+      ]
+    },
+    {
+      "idx": 9,
+      "narration": "别紧张。我是大昌市的负责人杨间，这是我的证件。真是对不起，刚刚接到上面的通知，请从特殊通道登机。",
+      "action": "近景：杨间把证件递过去，安检员低头核对照片",
+      "action_end": "安检员侧身让开半步，抬手示意旁边的通道",
+      "action_en": "Medium close-up: Yang Jian hands over his ID; the security officer looks down and checks the photo.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "安检员"
+      ],
+      "location": "机场",
+      "location_id": "LOC_AIRPORT",
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "duration_sec": 6.36,
+      "visual_prompt": "",
+      "lines": [
+        {
+          "speaker": "旁白",
+          "text": "别紧张。"
+        },
+        {
+          "speaker": "杨间",
+          "text": "我是大昌市的负责人杨间，这是我的证件。"
+        },
+        {
+          "speaker": "女声",
+          "text": "真是对不起，刚刚接到上面的通知，请从特殊通道登机。"
+        }
+      ]
+    },
+    {
+      "idx": 10,
+      "narration": "给您带来影响是我工作上的失误，还望谅解。没事，例行公事而已。你拿那么多特殊装备做什么？",
+      "action": "特写：安检员盯着箱子侧袋里几件用布包着的东西，抬眼看向杨间",
+      "action_end": "他的手停在半空，脸上露出为难的神色",
+      "action_en": "Close-up: the security officer stares at several cloth-wrapped objects in the side pocket of the case, then lifts his eyes to Yang Jian.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "安检员"
+      ],
+      "location": "机场",
+      "location_id": "LOC_AIRPORT",
+      "shot_size": "特写",
+      "camera_move": "固定",
+      "layer": "outer",
+      "duration_sec": 5.76,
+      "visual_prompt": "",
+      "lines": [
+        {
+          "speaker": "女声",
+          "text": "给您带来影响是我工作上的失误，还望谅解。"
+        },
+        {
+          "speaker": "杨间",
+          "text": "没事，例行公事而已。"
+        },
+        {
+          "speaker": "女声",
+          "text": "你拿那么多特殊装备做什么？"
+        }
+      ]
+    }
+  ]
+}

@@ -55,6 +55,47 @@ def _canon():
     return _CANON
 
 
+def artifact_score(video):
+    """伪影评分（越小越干净）：蓝白块的"分块峰值占比"。
+
+    校准（2026-12-16）：坏帧 blue_peak 0.44-0.50，好帧 0.10-0.31。
+    伪影表现为脸上冒出一块高饱和的蓝白块，是全帧占比算不出来的（太小）。
+    """
+    import subprocess
+    import tempfile
+
+    import numpy as np
+    from PIL import Image
+
+    scores = []
+    for t in (0.8, 1.5, 2.5):
+        p = os.path.join(tempfile.gettempdir(), f"_art_{os.getpid()}_{abs(hash(video)) % 9999}.png")
+        try:
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(t), "-i", video,
+                            "-frames:v", "1", p], timeout=60)
+            if not os.path.exists(p):
+                continue
+            im = Image.open(p).convert("RGB").resize((320, 183))
+            a = np.asarray(im, dtype=np.float32) / 255.0
+            h, w, _ = a.shape
+            c = a[int(h * 0.15):int(h * 0.90), int(w * 0.05):int(w * 0.75)]
+            r, g, b = c[..., 0], c[..., 1], c[..., 2]
+            blue = (b - r > 0.10) & (b > 0.45)
+            hh, ww = blue.shape
+            bh, bw = hh // 8, ww // 8
+            best = 0.0
+            for i in range(8):
+                for j in range(8):
+                    blk = blue[i * bh:(i + 1) * bh, j * bw:(j + 1) * bw]
+                    if blk.size:
+                        best = max(best, float(blk.mean()))
+            scores.append(best)
+        finally:
+            if os.path.exists(p):
+                os.remove(p)
+    return round(sum(scores) / len(scores), 4) if scores else 0.0
+
+
 def render_shot(client, chapter, shot, steps=0):
     idx = int(shot["idx"])
     audio = paths.shot_temp(chapter, idx, ".mp3")
@@ -168,6 +209,35 @@ def render_shot(client, chapter, shot, steps=0):
         if not ok:
             print("  [FAIL] 三次都失败，跳过这一镜")
             return None
+
+    # —— 多出几版挑干净的（伪影是 seed 随机，实测同一提示词约一半概率出现）——
+    try:
+        _reroll = int(os.environ.get("FILM_REROLL") or "1")
+    except ValueError:
+        _reroll = 1
+    if _reroll > 1 and os.path.exists(raw) and "prompt" in locals():
+        best_score = artifact_score(raw)
+        for k in range(2, _reroll + 1):
+            alt = raw.replace(".mp4", f"_alt{k}.mp4")
+            try:
+                g.generate_minimax_h3_ref2va_video(
+                    client=client, prompt=prompt, output_path=alt,
+                    reference_images=at["refs"], width=paths.WIDTH, height=paths.HEIGHT,
+                    length=at["length"], seed=seed_val + k * 7919, steps=20,
+                    scheduler="simple", sampler_name="res_multistep",
+                    enable_lightning_lora=True,
+                    lightning_steps=(steps or (6 if shot.get("layer") == "inner" else 4)),
+                    fps=paths.FPS, filename_prefix=f"story_{idx:03d}_r{k}",
+                    guide_image=guide, guide_frame_idx=1, ref_image_size="match",
+                )
+                sc = artifact_score(alt)
+                print(f"  [REROLL {k}/{_reroll}] 伪影 {sc:.4f}（当前最好 {best_score:.4f}）")
+                if sc < best_score:
+                    import shutil as _sh
+                    _sh.copy2(alt, raw)
+                    best_score = sc
+            except Exception as e:  # noqa: BLE001
+                print(f"  [REROLL {k}] 失败: {str(e)[:80]}")
 
     # 留档：把这一镜真正用到的东西写下来（2026-12-10 起）
     try:

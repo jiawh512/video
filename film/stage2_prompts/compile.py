@@ -63,14 +63,40 @@ CROWD_RULE = (
 SOLO_RULE = "alone in the frame, no other people in view"
 HAND_RULE = ("anatomy lock: the person has exactly two hands and two arms, five fingers per hand; " + "any object is held by two hands at most; no third hand, no extra limbs")
 
+SCENE_EN = {
+    "LOC_ER_ROOM": "a hospital examination room",
+    "LOC_CORRIDOR_HOSPITAL": "a hospital corridor",
+    "LOC_AIRPORT": "an airport terminal hall",
+    "LOC_CABIN": "an airplane cabin",
+    "LOC_CLASSROOM_NIGHT": "a school classroom at night",
+    "LOC_CLASSROOM_OFF": "a dark school classroom",
+    "LOC_BEDROOM": "a small bedroom",
+    "LOC_MORGUE": "a hospital morgue",
+    "LOC_RESTROOM": "a public restroom",
+    "LOC_CORRIDOR_SCHOOL": "a school corridor",
+    "LOC_APARTMENT_BLOCK": "a residential apartment block",
+    "LOC_STAIRCASE": "a stairwell",
+    "LOC_SCHOOL_EXTERIOR": "a school campus exterior",
+    "LOC_NETIZEN_HOME": "a stranger's apartment",
+    "LOC_MONITOR_ROOM": "a security monitor room",
+    "LOC_DOCTOR_DOOR": "a doctor's apartment door",
+    "LOC_DOCTOR_LIVING": "a doctor's living room",
+}
+
 SHOT_SIZE_EN = {
-    "大特写": "extreme close-up",
-    "特写": "close-up",
-    "近景": "medium close-up",
-    "中景": "medium shot",
-    "全景": "full shot",
-    "远景": "wide shot",
-    "大远景": "extreme wide shot",
+    # 每条都写成"机位距离 + 取景范围"，光写 shot size 模型不听（实测）
+    "大远景": "extremely wide shot, camera far away across the building, people tiny in the frame, "
+              "the whole space visible",
+    "远景": "wide shot, camera about six meters away, full bodies visible with space around them, "
+            "the whole room in frame",
+    "全景": "wide shot, camera about four meters away, both people visible from head to knees, "
+            "the whole examination room in frame, plenty of space above their heads",
+    "中景": "medium shot, camera about two meters away, framed from the waist up, "
+            "the upper body fills the lower half of the frame",
+    "近景": "medium close-up, camera about one and a half meters away, head and shoulders in frame, "
+            "the face occupies about a third of the frame height",
+    "特写": "close-up, camera about one meter away, the face fills most of the frame",
+    "大特写": "extreme close-up, a single facial detail or the eyes fill the frame",
 }
 # 运镜的负向：明确禁止它不该做的事（2026-12-12 加，之前完全没约束）
 CAMERA_NEG = {
@@ -158,13 +184,20 @@ def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bo
     # 3) 角色正典（逐字）
     cast = [c for c in (shot.get("characters") or []) if assets.needs_ref(c)]
     char_clauses = []
-    for name in cast[:3]:
+    for i, name in enumerate(cast[:3], start=1):
         key = assets.normalize(name)
         text = canon.get(key) or canon.get(name)
         if not text:
             gaps.append(f"角色「{name}」没有正典外形（canon.json）")
             continue
-        char_clauses.append(f"<{key}> is {text}")
+        if len(text) > 400:
+            gaps.append(f"人设过长 {key}({len(text)})")
+        # 官方标签：<Subject N> 绑定 <Picture N+1>（Picture 1 是定场图）
+        pic = i + 1
+        char_clauses.append(
+            f"<Subject {i}> is the person in <Picture {pic}>, preserving the reference "
+            f"identity and costume exactly: {text}. "
+            f"<Subject {i}> appears in [Shot 1] with fully preserved identity.")
 
     # 4) 动作
     action_en = (shot.get("action_en") or "").strip()
@@ -184,7 +217,7 @@ def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bo
     if size_en or (move_en and not still):
         segs.append(", ".join(x for x in (size_en, "" if still else move_en) if x))
     if loc:
-        segs.append(f"scene: {loc}")
+        segs.append(f"scene: {SCENE_EN.get(shot.get('location_id') or '', loc)}")
     if LAYER_STYLE.get(shot.get("layer") or "outer"):
         segs.append(LAYER_STYLE[shot["layer"]])
     segs.extend(char_clauses)

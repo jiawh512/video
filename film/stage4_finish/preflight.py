@@ -80,6 +80,16 @@ def main(argv) -> int:
         if not s.get("camera_move"):
             problems.append("无运镜")
 
+        # canon 长度约束：角色人设超过 400 字符会压掉动作描述
+        over = [f"{c}:{len(canon.get(assets.normalize(c), ''))}"
+                for c in (s.get("characters") or [])
+                if len(canon.get(assets.normalize(c), "")) > 400]
+        if over:
+            problems.append("人设过长 " + ",".join(over))
+        cn_cnt = len([ch for ch in prompt if "\u4e00" <= ch <= "\u9fa5"])
+        if cn_cnt > 120:
+            problems.append(f"中文{cn_cnt}字")
+
         n_chars = len([c for c in (s.get("narration") or "") if "\u4e00" <= c <= "\u9fa5"])
         ok = "OK" if not problems else "FAIL " + "；".join(problems)
         if problems:

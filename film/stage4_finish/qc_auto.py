@@ -125,7 +125,8 @@ def main(argv) -> int:
         r["motion"] = motion_mean(v)
         if f0 is not None and fl is not None:
             r["zoom"], r["zoom_score"] = zoom_ratio(f0, fl)
-        if f0 is not None and os.path.exists(g):
+        # 首帧引导默认关闭时，构图相似度无意义（对比的是历史图）
+        if f0 is not None and os.path.exists(g) and os.environ.get("FILM_USE_GUIDE") == "1":
             gi = np.asarray(Image.open(g).convert("L").resize((f0.shape[1], f0.shape[0])),
                             dtype=np.float32)
             r["guide"] = round(ncc(f0, gi), 3)
