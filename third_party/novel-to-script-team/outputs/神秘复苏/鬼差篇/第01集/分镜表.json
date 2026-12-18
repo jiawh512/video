@@ -6,9 +6,9 @@
     {
       "idx": 1,
       "narration": "你的身体情况很特殊，各项身体机能正在逐渐的衰减，某些身体区域甚至出现了坏死的症状。如果是普通人，这种情况早就躺进急救室了。",
-      "action": "检查室全景。桌子在画面中部；杨间坐在桌子左侧、面朝右，医生坐在右侧、面朝左，两人隔桌相对约一米；镜头在桌子对侧约四米、平视、高度约胸口。医生低头翻过一页报告、抬眼看杨间，手指点在纸面上；杨间身体微微前倾、抬头对视。",
+      "action": "检查室全景。桌子在画面中部；杨间坐在桌子左侧、面朝右，医生坐在右侧、面朝左，两人隔桌相对约一米；镜头在桌子对侧约四米、平视、高度约胸口。医生把报告翻过一页，身体前倾，手指在纸面上点了两下，随后抬眼看向杨间；杨间在椅子上换了个姿势，挺直背，眨了眨眼，视线先落到纸上、再抬起来跟医生对视。",
       "action_end": "医生把报告推到桌子中央，抬眼看杨间",
-      "action_en": "Wide shot of the examination room, camera about four metres away on the far side of the desk, eye level, both people visible from head to knees with space above their heads. Yang Jian sits at the left side of the desk facing right; the doctor sits at the right side facing left, about one metre apart across the desk. The doctor turns a page, looks up at him and taps the paper; Yang Jian leans slightly forward and meets his eyes.",
+      "action_en": "Wide shot, camera four metres away at eye level, both visible from head to knees. Yang Jian sits left facing right; the doctor sits right facing left, one metre apart. The doctor turns a page, leans in, taps the paper twice, then looks up; the young man shifts in his chair, straightens up, blinks, drops his gaze to the paper then lifts it back to meet the doctor eyes.",
       "characters": [
         "杨间",
         "医生"
@@ -178,7 +178,7 @@
       "narration": "我妈的情况怎么样了？一直很好。你母亲在一家正规企业上班，事少工资高，总部对家属一定会尽可能照顾。",
       "action": "全景：机场大厅，杨间拖着行李箱站在旅客中间，手机贴在耳边",
       "action_end": "他放下手机，抬头看航班信息屏",
-      "action_en": "Wide shot of the airport hall: Yang Jian stands among travellers dragging a suitcase, phone held to his ear.",
+      "action_en": "Wide shot of a modern airport terminal hall, camera at standing eye level about six metres away. Yang Jian stands in the centre of the frame in the foreground, dragging a small suitcase and holding a phone to his ear, looking slightly off to the left; travellers and check-in counters around him, departure screens above. His whole body is visible, clear in the middle of the frame.",
       "characters": [
         "杨间"
       ],
@@ -253,11 +253,10 @@
       "action_end": "安检员侧身让开半步，抬手示意旁边的通道",
       "action_en": "Medium close-up: Yang Jian hands over his ID; the security officer looks down and checks the photo.",
       "characters": [
-        "杨间"
-      ],
-      "extras": [
+        "杨间",
         "安检员"
       ],
+      "extras": [],
       "location": "机场",
       "location_id": "LOC_AIRPORT",
       "shot_size": "近景",
@@ -285,12 +284,12 @@
       "narration": "给您带来影响是我工作上的失误，还望谅解。没事，例行公事而已。你拿那么多特殊装备做什么？",
       "action": "特写：安检员盯着箱子侧袋里几件用布包着的东西，抬眼看向杨间",
       "action_end": "他的手停在半空，脸上露出为难的神色",
-      "action_en": "Close-up: the security officer stares at several cloth-wrapped objects in the side pocket of the case, then lifts his eyes to Yang Jian.",
+      "action_en": "Close-up of the security officer, camera one metre away at eye level: she stares at several cloth-wrapped objects in the side pocket of the case, then lifts her eyes toward Yang Jian off the left edge of frame.",
       "characters": [
-        "杨间"
+        "安检员"
       ],
       "extras": [
-        "安检员"
+        "杨间"
       ],
       "location": "机场",
       "location_id": "LOC_AIRPORT",
@@ -313,6 +312,715 @@
           "text": "你拿那么多特殊装备做什么？"
         }
       ]
+    },
+    {
+      "idx": 11,
+      "location": "机场",
+      "location_id": "LOC_AIRPORT",
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间",
+        "安检员"
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "没什么，有备无患，万一碰到什么事情也得有点防备。"
+        },
+        {
+          "speaker": "杨间",
+          "text": "怎么，不允许吗？"
+        },
+        {
+          "speaker": "安检员",
+          "text": "也不是不允许，只是你能确保你手中的一些特殊东西，不会带来一些失控的隐患吗？"
+        }
+      ],
+      "action": "近景，镜头在安检台一侧约一米半、平视。杨间站在台前、面朝右；安检员在画面右侧、面朝左，伸手按住箱沿。杨间把她递回的包接过去，抬眼反问。",
+      "action_en": "Medium close-up, camera about one and a half metres away at eye level on one side of the security desk. Yang Jian stands at the counter facing right; the security officer stands on the right facing left with her hand on the edge of the case. He takes the bag back, lifts his eyes and answers her.",
+      "narration": "没什么，有备无患，万一碰到什么事情也得有点防备。怎么，不允许吗？也不是不允许，只是你能确保你手中的一些特殊东西，不会带来一些失控的隐患吗？",
+      "layer": "outer",
+      "duration_sec": 9.24,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 12,
+      "location": "机场",
+      "location_id": "LOC_AIRPORT",
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间",
+        "安检员"
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "外面游荡的一些鬼东西，可比我手中的危险多了。你们应该管他们，而不是管我手中的这些东西。"
+        }
+      ],
+      "action": "中景，镜头约两米半、平视。杨间站在台前偏左、面朝右；安检员在右侧低头听着。杨间把包带往肩上一搭，语气平淡地说完，视线扫过她身后的通道。",
+      "action_en": "Medium shot, camera about two and a half metres away at eye level. Yang Jian stands left of the counter facing right; the security officer stands on the right listening with her head lowered. He slings the bag strap onto his shoulder and speaks calmly, his eyes moving past her toward the corridor behind.",
+      "narration": "外面游荡的一些鬼东西，可比我手中的危险多了。你们应该管他们，而不是管我手中的这些东西。",
+      "layer": "outer",
+      "duration_sec": 5.91,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 13,
+      "location": "机场",
+      "location_id": "LOC_AIRPORT",
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间",
+        "安检员"
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "speaker": "安检员",
+          "text": "我会给你做一份报告，不过就这一次。下次绝对不允许，而且千万别乱使用，出了事情要负责的。"
+        }
+      ],
+      "action": "近景，镜头约一米半、平视。安检员在画面左侧、面朝右，低头在记录板上写了两笔，然后抬眼看向杨间；杨间在画面右侧前景、只露侧脸和肩膀。",
+      "action_en": "Medium close-up, camera about one and a half metres away at eye level. The security officer stands on the left facing right, writes two strokes on her clipboard, then looks up at him; Yang Jian is in the right foreground, only his profile and shoulder in frame.",
+      "narration": "我会给你做一份报告，不过就这一次。下次绝对不允许，而且千万别乱使用，出了事情要负责的。",
+      "layer": "outer",
+      "duration_sec": 5.76,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 14,
+      "location": "机场",
+      "location_id": "LOC_AIRPORT",
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "当然。"
+        },
+        {
+          "speaker": "旁白",
+          "text": "错觉吗？"
+        },
+        {
+          "speaker": "女声",
+          "text": "没事，看到一个中年胖子走路有点嚣张，忍不住多看了一眼。"
+        },
+        {
+          "speaker": "女声",
+          "text": "既然没事，那我断开通讯了，有情况立刻联系。"
+        }
+      ],
+      "action": "中景，镜头约两米半。杨间一个人站在安检通道旁，手机贴在耳边，眼神落在通道尽头的人群上，随即收回视线，往登机口方向走。",
+      "action_en": "Medium shot about two and a half metres away. Yang Jian stands alone beside the security lane with a phone at his ear, his eyes on the crowd at the far end of the corridor; then he brings his gaze back and starts walking toward the boarding gate.",
+      "narration": "当然。错觉吗？没事，看到一个中年胖子走路有点嚣张，忍不住多看了一眼。既然没事，那我断开通讯了，有情况立刻联系。",
+      "layer": "outer",
+      "duration_sec": 7.12,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 15,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间",
+        "万德路"
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "speaker": "万德路",
+          "text": "这位朋友是第一次坐飞机吗？"
+        },
+        {
+          "speaker": "杨间",
+          "text": "算是第一次吧。"
+        },
+        {
+          "speaker": "万德路",
+          "text": "你怎么知道那些第一次坐飞机的人都这样好奇，喜欢东张西望，到处摸摸玩玩，图个新鲜感？"
+        }
+      ],
+      "action": "中景，客舱内，镜头约两米、平视。杨间坐在靠窗的座位上，面朝左；万德路坐在他右侧的过道座、身体转过来面朝左。万德路上身前倾，一边说一边用手指点了点舷窗方向；杨间侧过头看他。",
+      "action_en": "Medium shot in the cabin, camera about two metres away at eye level. Yang Jian sits in the window seat facing left; Wan Delu sits in the aisle seat on his right, turned toward him. Wan leans forward, gesturing at the window as he speaks; Yang Jian turns his head to look at him.",
+      "narration": "这位朋友是第一次坐飞机吗？算是第一次吧。你怎么知道那些第一次坐飞机的人都这样好奇，喜欢东张西望，到处摸摸玩玩，图个新鲜感？",
+      "layer": "outer",
+      "duration_sec": 8.33,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 16,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间",
+        "万德路"
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "speaker": "万德路",
+          "text": "等坐多了就和坐公交一样，就和我一样，上来就想睡觉。"
+        },
+        {
+          "speaker": "杨间",
+          "text": "原来是这样，多谢提醒。看来有机会我得多去外地旅旅游，多坐几次飞机。"
+        }
+      ],
+      "action": "近景，镜头约一米半、平视。万德路在画面左侧前景、面朝右，往后靠进椅背，两手枕在脑后；杨间在右侧、面朝左，侧脸对着他说完这句，视线回到舷窗。",
+      "action_en": "Medium close-up, camera about one and a half metres away at eye level. Wan Delu is in the left foreground facing right, leaning back into his seat with both hands behind his head; Yang Jian sits on the right facing left, delivers his line in profile, then turns his eyes back to the window.",
+      "narration": "等坐多了就和坐公交一样，就和我一样，上来就想睡觉。原来是这样，多谢提醒。看来有机会我得多去外地旅旅游，多坐几次飞机。",
+      "layer": "outer",
+      "duration_sec": 7.73,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 17,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间",
+        "万德路"
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "朋友，我不是这个意思。"
+        },
+        {
+          "speaker": "万德路",
+          "text": "我是说我要睡觉了，你能不能保持一下安静。虽然我并不介意你，但希望你能尊重一下别人，可以吗？"
+        }
+      ],
+      "action": "中景，镜头约两米。杨间坐在靠窗座位、面朝左；万德路坐着转向他、面朝左，身体前倾，一只手抬到胸前摆了摆，然后靠回座位闭上眼。",
+      "action_en": "Medium shot about two metres away. Yang Jian sits in the window seat facing left; Wan Delu turns toward him, leans forward, raises one hand and waves it at chest height, then settles back into his seat and closes his eyes.",
+      "narration": "朋友，我不是这个意思。我是说我要睡觉了，你能不能保持一下安静。虽然我并不介意你，但希望你能尊重一下别人，可以吗？",
+      "layer": "outer",
+      "duration_sec": 7.42,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 18,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间",
+        "万德路"
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "现在人说话都喜欢拐弯抹角吗？还以为你是想找我聊天呢。不过我应该没有说话打搅你吧。"
+        }
+      ],
+      "action": "近景，镜头约一米半、平视。杨间在画面左侧、面朝右，手里翻着一本书，说到一半抬眼看向万德路，翻书的手指停在页角。",
+      "action_en": "Medium close-up about one and a half metres away at eye level. Yang Jian sits on the left facing right, a book open in his hands; halfway through his line he lifts his eyes toward Wan Delu, his fingers pausing at the corner of the page.",
+      "narration": "现在人说话都喜欢拐弯抹角吗？还以为你是想找我聊天呢。不过我应该没有说话打搅你吧。",
+      "layer": "outer",
+      "duration_sec": 5.61,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 19,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "如果说我翻几下书、点几下平板都影响到了你休息，那你应该去驾驶舱，让飞行员把发动机给关了。"
+        }
+      ],
+      "action": "近景，镜头约一米半、平视。杨间一个人坐在窗边、面朝左前方，说完低头继续翻书，舷窗的日光落在他侧脸上。",
+      "action_en": "Medium close-up about one and a half metres away at eye level. Yang Jian sits alone in the window seat facing left, a book open in his hands, the seat beside him empty. He finishes his line, looks down at his book again; daylight from the window falls on the side of his face.",
+      "narration": "如果说我翻几下书、点几下平板都影响到了你休息，那你应该去驾驶舱，让飞行员把发动机给关了。",
+      "layer": "outer",
+      "duration_sec": 6.06,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 20,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "特写",
+      "camera_move": "固定",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "万德路"
+      ],
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "因为发动机的声音可比我闹出的动静大多了。"
+        },
+        {
+          "speaker": "万德路",
+          "text": "我觉得你还是去医院查查神经。"
+        }
+      ],
+      "action": "特写，镜头约一米、平视。杨间坐在窗边、面朝左，垂着眼翻页；画面右侧边缘露出万德路的侧脸一角，他说完这句，杨间连眼皮都没抬。",
+      "action_en": "Close-up, camera about one metre away at eye level. Yang Jian sits by the window facing left, turning a page with lowered eyes; at the right edge of the frame the side of Wan Delu's face is visible as he speaks, and Yang Jian does not even lift his eyes.",
+      "narration": "因为发动机的声音可比我闹出的动静大多了。我觉得你还是去医院查查神经。",
+      "layer": "outer",
+      "duration_sec": 4.85,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 21,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间",
+        "万德路"
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "speaker": "万德路",
+          "text": "果然是地主家的傻儿子。你这样年纪轻轻的就混社会，以后没什么前途的。"
+        }
+      ],
+      "action": "近景，镜头约一米半、平视。万德路在画面左侧、面朝右，身体后靠，一只手搭在扶手上，斜眼看着杨间说完，嘴角带着嘲讽。",
+      "action_en": "Medium close-up, camera about one and a half metres away at eye level, both faces fully inside the frame with space above their heads. Wan Delu sits on the left facing right, leaning back with one hand on the armrest, looking at Yang Jian sideways with a mocking curl of his mouth; Yang Jian sits on the right, only his near shoulder and temple visible at the edge of the frame.",
+      "narration": "果然是地主家的傻儿子。你这样年纪轻轻的就混社会，以后没什么前途的。",
+      "layer": "outer",
+      "duration_sec": 4.55,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 22,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "特写",
+      "camera_move": "固定",
+      "characters": [
+        "万德路"
+      ],
+      "extras": [
+        "杨间"
+      ],
+      "lines": [
+        {
+          "speaker": "万德路",
+          "text": "我劝你有空还是多读点书，提高一点自身修养，以后找一家正规单位上班，比什么都强。"
+        }
+      ],
+      "action": "特写，镜头约一米、平视。万德路一个人占满画面，面朝左前方，说到一半抬手指了指杨间的方向，一副说教的口吻，背景是虚化的客舱座椅。",
+      "action_en": "Close-up, camera about one metre away at eye level. Wan Delu fills the frame, facing slightly left; halfway through his line he lifts a finger toward Yang Jian's direction in a lecturing tone, the cabin seats blurred behind him.",
+      "narration": "我劝你有空还是多读点书，提高一点自身修养，以后找一家正规单位上班，比什么都强。",
+      "layer": "outer",
+      "duration_sec": 5.3,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 23,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间",
+        "万德路"
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "走些歪门邪道，早晚要出问题的，到时候可怜的可是自己。"
+        },
+        {
+          "speaker": "万德路",
+          "text": "有点文化的人就是不一样，骂人都骂得这么好听。"
+        }
+      ],
+      "action": "近景，镜头约一米半、平视。杨间在画面左侧、面朝右，头靠着舷窗，语速不快地说完；万德路在右侧前景只露侧脸，听完嗤了一声。",
+      "action_en": "Medium close-up about one and a half metres away at eye level. Yang Jian sits on the left facing right with his head against the window, speaking slowly; at the right foreground only Wan Delu's profile is visible, and he snorts after hearing it.",
+      "narration": "走些歪门邪道，早晚要出问题的，到时候可怜的可是自己。有点文化的人就是不一样，骂人都骂得这么好听。",
+      "layer": "outer",
+      "duration_sec": 6.52,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 24,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间",
+        "万德路"
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "你觉得我是该发脾气呢，还是不该发脾气呢？"
+        },
+        {
+          "speaker": "万德路",
+          "text": "好特别的人。腿哥消消气，消消气，犯不着理会这种有点钱就得意忘形的小人。"
+        }
+      ],
+      "action": "中景，镜头约两米。杨间坐在靠窗座位、面朝左；万德路在右侧转过身子，两手摊开往下压，做出安抚的手势，脸凑近了些。",
+      "action_en": "Medium shot about two metres away. Yang Jian sits in the window seat facing left; Wan Delu turns his body in the aisle seat and presses both palms downward in a soothing gesture, leaning closer.",
+      "narration": "你觉得我是该发脾气呢，还是不该发脾气呢？好特别的人。腿哥消消气，消消气，犯不着理会这种有点钱就得意忘形的小人。",
+      "layer": "outer",
+      "duration_sec": 7.42,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 25,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "万德路"
+      ],
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "刚才这家伙的一番话，我听得都想揍他。"
+        }
+      ],
+      "action": "近景，镜头约一米半。杨间坐在窗边、面朝左，低声说出这句，眼神还看着对面，手指在书页上来回摩挲。",
+      "action_en": "Medium close-up about one and a half metres away. Yang Jian sits by the window facing left and says this under his breath, still looking across at the other man, his fingers rubbing the page back and forth.",
+      "narration": "刚才这家伙的一番话，我听得都想揍他。",
+      "layer": "outer",
+      "duration_sec": 2.42,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 26,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间",
+        "万德路"
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "speaker": "万德路",
+          "text": "这狗东西，一副说教的口吻，听得真让人恶心。平日里肯定是在公司里作威作福习惯了。"
+        }
+      ],
+      "action": "中景，镜头约两米。万德路在右侧、面朝左，上身凑过去压低声音，眉头皱着，一边说一边摆手。",
+      "action_en": "Medium shot about two metres away. Wan Delu on the right leans toward the left and lowers his voice, frowning, waving one hand as he speaks.",
+      "narration": "这狗东西，一副说教的口吻，听得真让人恶心。平日里肯定是在公司里作威作福习惯了。",
+      "layer": "outer",
+      "duration_sec": 5.3,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 27,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间",
+        "万德路"
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "speaker": "万德路",
+          "text": "没有经历社会的毒打，在外面都不知道收敛。你认识我不？"
+        },
+        {
+          "speaker": "杨间",
+          "text": "不认识。"
+        }
+      ],
+      "action": "近景，镜头约一米半。万德路在画面左侧、面朝右，手从胸前收回去，抬眼盯着杨间等回答；杨间在右侧侧面，摇头。",
+      "action_en": "Medium close-up about one and a half metres away. Wan Delu on the left faces right, draws his hand back and stares at Yang Jian waiting for an answer; Yang Jian is at the right in profile and shakes his head.",
+      "narration": "没有经历社会的毒打，在外面都不知道收敛。你认识我不？不认识。",
+      "layer": "outer",
+      "duration_sec": 3.94,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 28,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间",
+        "万德路"
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "speaker": "万德路",
+          "text": "今天应该是第一次见面，我叫万德路。还希望以后能和腿哥你交个朋友。"
+        }
+      ],
+      "action": "中景，镜头约两米。万德路在右侧、面朝左，坐直了身子，理了理外套领口，伸出手递向杨间，脸上堆起笑；杨间在左侧，没有立刻去握。",
+      "action_en": "Medium shot about two metres away. Wan Delu on the right sits up straight, adjusts his jacket collar and offers his hand toward Yang Jian with a broad smile; Yang Jian on the left has not reached out yet.",
+      "narration": "今天应该是第一次见面，我叫万德路。还希望以后能和腿哥你交个朋友。",
+      "layer": "outer",
+      "duration_sec": 4.39,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 29,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间",
+        "万德路"
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "你是做什么的？"
+        },
+        {
+          "speaker": "万德路",
+          "text": "鄙人是做餐饮的，万德餐饮就是我搞的。这可是一家全国连锁饭店，并且已经上市了，市值百亿。"
+        }
+      ],
+      "action": "近景，镜头约一米半。杨间在画面左侧、面朝右，收回手、把书合上放在腿上；万德路在右侧、面朝左，坐直了，抬手比划着解释。",
+      "action_en": "Medium close-up about one and a half metres away. Yang Jian on the left closes his book and rests it on his lap; Wan Delu on the right sits upright and gestures with one hand as he explains.",
+      "narration": "你是做什么的？鄙人是做餐饮的，万德餐饮就是我搞的。这可是一家全国连锁饭店，并且已经上市了，市值百亿。",
+      "layer": "outer",
+      "duration_sec": 6.67,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 30,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "特写",
+      "camera_move": "固定",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "万德路"
+      ],
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "万德餐饮没听说过。肯德基倒是听过，还经常去吃。"
+        }
+      ],
+      "action": "特写，镜头约一米。杨间一个人坐在窗边、面朝左前方，语气平得像在念书，说完把视线移回书页。",
+      "action_en": "Close-up about one metre away. Yang Jian sits alone by the window facing slightly left, delivers the line flatly and moves his eyes back to the page.",
+      "narration": "万德餐饮没听说过。肯德基倒是听过，还经常去吃。",
+      "layer": "outer",
+      "duration_sec": 3.03,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 31,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间",
+        "万德路"
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "speaker": "万德路",
+          "text": "小打小闹而已，不值一提。"
+        },
+        {
+          "speaker": "杨间",
+          "text": "有什么事，待会儿再说。现在我还有点个人恩怨的私事需要处理。"
+        }
+      ],
+      "action": "近景，镜头约一米半。万德路在画面左侧、面朝右，摆摆手，脸上僵了一下；杨间在右侧、面朝左，眼睛没有离开书页。",
+      "action_en": "Medium close-up about one and a half metres away. Wan Delu on the left waves it off, his smile stiffening; Yang Jian on the right keeps his eyes on the book.",
+      "narration": "小打小闹而已，不值一提。有什么事，待会儿再说。现在我还有点个人恩怨的私事需要处理。",
+      "layer": "outer",
+      "duration_sec": 5.45,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 32,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间",
+        "万德路"
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "speaker": "万德路",
+          "text": "这种没脑子的狗东西，干嘛和他一般见识。兄弟，待会儿下了飞机我请你吃顿饭怎么样？"
+        }
+      ],
+      "action": "中景，镜头约两米。万德路在右侧、面朝左，身子又凑过来，一只手搭在椅背上，压低声音说；杨间在左侧收起书，半侧过脸。",
+      "action_en": "Medium shot about two metres away. Wan Delu on the right leans over again with one hand on the back of the seat, speaking quietly; Yang Jian on the left puts the book away and turns half toward him.",
+      "narration": "这种没脑子的狗东西，干嘛和他一般见识。兄弟，待会儿下了飞机我请你吃顿饭怎么样？",
+      "layer": "outer",
+      "duration_sec": 5.3,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 33,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间",
+        "万德路"
+      ],
+      "extras": [],
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "这个只怕是不行，我没有时间，下次有机会一起吧。"
+        },
+        {
+          "speaker": "万德路",
+          "text": "那不介意留个电话？"
+        }
+      ],
+      "action": "近景，镜头约一米半。杨间在画面左侧、面朝右，摇了摇头，把手机递过去；万德路在右侧、面朝左，掏出手机。",
+      "action_en": "Medium close-up about one and a half metres away. Yang Jian on the left shakes his head and hands over his phone; Wan Delu on the right takes out his own phone.",
+      "narration": "这个只怕是不行，我没有时间，下次有机会一起吧。那不介意留个电话？",
+      "layer": "outer",
+      "duration_sec": 4.24,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 34,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "万德路"
+      ],
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "我没有名片，这是我的号码。不过我大多数的时候有点忙，虽然你好心请我吃饭，但我真不一定有空。"
+        },
+        {
+          "speaker": "万德路",
+          "text": "到时候你可别怪我，不给你面子。"
+        }
+      ],
+      "action": "中景，镜头约两米。杨间在左侧、面朝右，报完号码收回手机，靠回座位，视线落在舷窗外；万德路在右侧只露背影和肩膀。",
+      "action_en": "Medium shot about two metres away. Yang Jian on the left finishes reading out the number, puts the phone away and leans back, his eyes going to the window; at the right only Wan Delu's back and shoulder are visible.",
+      "narration": "我没有名片，这是我的号码。不过我大多数的时候有点忙，虽然你好心请我吃饭，但我真不一定有空。到时候你可别怪我，不给你面子。",
+      "layer": "outer",
+      "duration_sec": 8.03,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 35,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "万德路"
+      ],
+      "lines": [
+        {
+          "speaker": "女声",
+          "text": "杨间，你在吗？"
+        },
+        {
+          "speaker": "杨间",
+          "text": "什么事？"
+        },
+        {
+          "speaker": "女声",
+          "text": "十分钟前，你目前所乘坐的这架飞机出了点情况。因为飞机正在空中，很多事情其他部门无法处理。"
+        }
+      ],
+      "action": "近景，镜头约一米半。杨间坐在窗边、面朝左，手机贴到耳边，听了几句后眉头微皱，视线扫过客舱前方的帘子，最后低声说了句什么，挂断电话。",
+      "action_en": "Medium close-up about one and a half metres away. Yang Jian sits by the window facing left, lifts the phone to his ear and listens, his brows tightening as he glances toward the curtain at the front of the cabin.",
+      "narration": "杨间，你在吗？什么事？十分钟前，你目前所乘坐的这架飞机出了点情况。因为飞机正在空中，很多事情其他部门无法处理。",
+      "layer": "outer",
+      "duration_sec": 7.27,
+      "visual_prompt": ""
+    },
+    {
+      "idx": 36,
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "万德路"
+      ],
+      "lines": [
+        {
+          "speaker": "女声",
+          "text": "虽然有点大材小用，但还是希望你能去看看，确认一下情况，有可能是特殊事件。"
+        },
+        {
+          "speaker": "杨间",
+          "text": "真是麻烦，早知道我就不坐飞机了。"
+        }
+      ],
+      "action": "近景，镜头约一米半。杨间坐在窗边、面朝左，听着电话那头的女声说完，低声回了一句，挂断电话。",
+      "action_en": "Medium close-up about one and a half metres away. Yang Jian sits by the window facing left; after the voice on the phone finishes, he mutters his reply and hangs up.",
+      "narration": "虽然有点大材小用，但还是希望你能去看看，确认一下情况，有可能是特殊事件。真是麻烦，早知道我就不坐飞机了。",
+      "layer": "outer",
+      "duration_sec": 6.97,
+      "visual_prompt": ""
     }
   ]
 }
