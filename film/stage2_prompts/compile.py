@@ -61,6 +61,17 @@ CROWD_RULE = (
 )
 HAND_RULE = ("anatomy lock: the person has exactly two hands and two arms, five fingers per hand; " + "any object is held by two hands at most; no third hand, no extra limbs")
 
+# LOCATION_ANCHORS holds environment only. See P7.md for prop confirmation.
+PROP_ANCHORS = {
+    "LOC_ER_ROOM": [{
+        "name": "desk",
+        "appearance": "The same small light-coloured wooden desk with thin metal legs and papers spread across its surface.",
+        "forbidden": "No blue tabletop, no attached drawer pedestal.",
+        "when": "when visible",
+        "confirmed_from": "201/S1",
+    }],
+}
+
 LOCATION_ANCHORS = {
     "LOC_ER_ROOM": "the gray glass-fronted cabinet, stretcher bed, blue stripe on the wall and windowless walls",
     "LOC_CORRIDOR_HOSPITAL": "white walls, blue stripe and wooden doors",
@@ -210,6 +221,10 @@ def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bo
                 f"<Subject {i}> partially_preserved: The exact same {setting} as <Picture {i}>. "
                 f"Preserve {anchors}. Only camera position, framing and perspective may change. "
                 "Do not introduce new furniture, windows or wall decorations.")
+            for prop in PROP_ANCHORS.get(shot.get("location_id"), ()):
+                retention[-1] += (
+                    f" {prop['name'].capitalize()} continuity ({prop['when']} only): "
+                    f"{prop['appearance']} {prop['forbidden']}")
         else:
             retention.append(f"<Subject {i}> partially_preserved: keep architecture, furnishings, palette and lighting. Camera position and composition may change.")
 
