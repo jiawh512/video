@@ -5,10 +5,10 @@
   "shots": [
     {
       "idx": 1,
-      "narration": "你的身体情况很特殊，各项身体机能正在逐渐的衰减，某些身体区域甚至出现了坏死的症状。如果是普通人，这种情况早就躺进急救室了。",
-      "action": "检查室全景。桌子在画面中部；杨间坐在桌子左侧、面朝右，医生坐在右侧、面朝左，两人隔桌相对约一米；镜头在桌子对侧约四米、平视、高度约胸口。医生把报告翻过一页，身体前倾，手指在纸面上点了两下，随后抬眼看向杨间；杨间在椅子上换了个姿势，挺直背，眨了眨眼，视线先落到纸上、再抬起来跟医生对视。",
-      "action_end": "医生把报告推到桌子中央，抬眼看杨间",
-      "action_en": "Wide shot, camera four metres away at eye level, both visible from head to knees. Yang Jian sits left facing right; the doctor sits right facing left, one metre apart. The doctor turns a page, leans in, taps the paper twice, then looks up; the young man shifts in his chair, straightens up, blinks, drops his gaze to the paper then lifts it back to meet the doctor eyes.",
+      "narration": "你的身体情况很特殊，各项身体机能",
+      "action": "医生翻页，俯身靠向桌面",
+      "action_end": "俯身靠向桌面",
+      "action_en": "At eye level across the desk, Yang Jian sits on the left and the doctor on the right. The doctor turns a page and leans toward Yang.",
       "characters": [
         "杨间",
         "医生"
@@ -18,25 +18,115 @@
       "shot_size": "全景",
       "camera_move": "固定",
       "layer": "outer",
-      "duration_sec": 8.48,
+      "duration_sec": 3.380952380952381,
       "visual_prompt": "",
       "lines": [
         {
           "speaker": "医生",
-          "text": "你的身体情况很特殊，各项身体机能正在逐渐的衰减，某些身体区域甚至出现了坏死的症状。"
-        },
-        {
-          "speaker": "医生",
-          "text": "如果是普通人，这种情况早就躺进急救室了。"
+          "text": "你的身体情况很特殊，各项身体机能",
+          "offscreen": false
         }
       ],
       "expected_person_count": 2,
       "allow_background_people": false,
       "require_full_face": true,
-      "composition_en": "A single patient and a single doctor occupy the only two chairs at a small desk. Yang Jian sits left facing right, the doctor sits right facing left. Both faces remain visible in three-quarter view. The doctor reads the report, traces one line with his finger and looks up. Yang Jian blinks, looks down at the paper and meets the doctor's gaze, hands on his lap."
+      "composition_en": "Wide two-shot across the desk, both faces in three-quarter view. Yang sits left, doctor right.",
+      "motion_beats": [
+        {
+          "start": 0,
+          "end": 1.5,
+          "action_en": "The doctor lifts the page."
+        },
+        {
+          "start": 1.5,
+          "end": 3.5,
+          "action_en": "He turns it and leans over the desk."
+        }
+      ]
     },
     {
       "idx": 2,
+      "narration": "正在逐渐的衰减，某些身体区域甚至出现了坏死的症状。",
+      "action": "从杨间左肩后看医生推报告、点两下并抬头",
+      "action_end": "从杨间左肩后看医生推报告、点两下并抬头",
+      "action_en": "From behind Yang’s left shoulder, the doctor slides the report to the centre, taps a line twice and looks up at Yang.",
+      "characters": [
+        "杨间",
+        "医生"
+      ],
+      "location": "医院检查室",
+      "location_id": "LOC_ER_ROOM",
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "duration_sec": 4.682585034013606,
+      "visual_prompt": "",
+      "lines": [
+        {
+          "speaker": "医生",
+          "text": "正在逐渐的衰减，某些身体区域甚至出现了坏死的症状。",
+          "offscreen": false
+        }
+      ],
+      "expected_person_count": 2,
+      "allow_background_people": false,
+      "require_full_face": false,
+      "composition_en": "Medium over-the-shoulder view. Yang sits left with his back to camera, shoulder in foreground. Doctor framed right across the desk.",
+      "motion_beats": [
+        {
+          "start": 0,
+          "end": 2.5,
+          "action_en": "The doctor slides the report forward and points to a line."
+        },
+        {
+          "start": 2.5,
+          "end": 4.5,
+          "action_en": "He taps twice and lifts his head toward Yang."
+        }
+      ]
+    },
+    {
+      "idx": 3,
+      "narration": "如果是普通人，这种情况早就躺进急救室了。",
+      "action": "杨间低头看报告，挺背前倾，抬头点头",
+      "action_end": "抬头点头",
+      "action_en": "Yang looks down at the report, straightens in his chair and leans forward. He meets the doctor’s gaze and answers with a nod.",
+      "characters": [
+        "杨间"
+      ],
+      "location": "医院检查室",
+      "location_id": "LOC_ER_ROOM",
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "duration_sec": 4.505034013605442,
+      "visual_prompt": "",
+      "lines": [
+        {
+          "speaker": "医生",
+          "text": "如果是普通人，这种情况早就躺进急救室了。",
+          "offscreen": true
+        }
+      ],
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "composition_en": "Close-up on Yang Jian alone facing screen right, report at bottom of frame. Only Yang is visible.",
+      "motion_beats": [
+        {
+          "start": 0,
+          "end": 2,
+          "action_en": "Yang looks down and straightens his back."
+        },
+        {
+          "start": 2,
+          "end": 4.57,
+          "action_en": "He leans in, looks up and nods once."
+        }
+      ]
+    },
+    {
+      "idx": 4,
       "narration": "可是你依然能保持非常健康的活动状态。这已经不能用什么人体奇迹来形容了，只能说你们这类人的特殊性。",
       "action": "中景，镜头略高于桌面。医生坐在右侧、身体前倾，一只手把报告推到桌子中间，另一只手指着纸上一行字；杨间坐在左侧、双手放在腿上听着。两人头部都在画面内，医生占右三分之一、杨间占左三分之一。",
       "action_end": "医生收回手，靠回椅背",
@@ -66,7 +156,7 @@
       "allow_background_people": false
     },
     {
-      "idx": 3,
+      "idx": 5,
       "narration": "我这种情况大概能维持多久？不好说。少则三个月，多则半年，甚至是一年。",
       "action": "近景，镜头在桌面这一侧、平视。杨间在画面左侧偏前景、面朝右；医生在画面右侧、面朝左，正用双手把细框眼镜从脸上取下来、拿在胸前。两人头部都在画面内，画面里没有其他人。",
       "action_end": "医生把眼镜戴上，看着杨间",
@@ -96,7 +186,7 @@
       "allow_background_people": false
     },
     {
-      "idx": 4,
+      "idx": 6,
       "narration": "我知道了。以我手上的资源，根本就不足以支撑我更换一具鬼的身体。这个问题，在大昌市解决不了。",
       "action": "特写，画面里只有杨间一个人。他坐在桌子左侧、面向右方；镜头在他右前方约一米、平视他的脸；画面只有他的头和肩膀，背景是虚化的检查室。他垂着眼睛，睫毛动了一下，随后抬眼看向画面右侧的医生，喉结滑动，肩膀松下来。",
       "action_end": "他抬起头，视线移向窗外",
@@ -128,7 +218,7 @@
       "allow_background_people": true
     },
     {
-      "idx": 5,
+      "idx": 7,
       "narration": "那句从王小强手中夺来的骷髅，那件从叶枫手中夺走的寿衣，似乎能把人的身体逐渐转变成为鬼。得尽快去大金市一趟。",
       "action": "中景：杨间起身，一手拿外套一手已经掏出手机，往检查室门口走",
       "action_end": "他推开门，走廊的灯落在他侧脸上",
@@ -158,7 +248,7 @@
       "allow_background_people": false
     },
     {
-      "idx": 6,
+      "idx": 8,
       "narration": "我是杨间，准备登机前往大金市。已经查到你的登机信息，会安排人员接机。",
       "action": "近景：走廊里他一边穿外套一边讲电话，手机贴着耳朵",
       "action_end": "他挂断电话，把手机塞回口袋",
@@ -188,7 +278,7 @@
       "allow_background_people": false
     },
     {
-      "idx": 7,
+      "idx": 9,
       "narration": "我妈的情况怎么样了？一直很好。你母亲在一家正规企业上班，事少工资高，总部对家属一定会尽可能照顾。",
       "action": "全景：机场大厅，杨间拖着行李箱站在旅客中间，手机贴在耳边",
       "action_end": "他放下手机，抬头看航班信息屏",
@@ -218,10 +308,27 @@
         }
       ],
       "expected_person_count": 1,
-      "allow_background_people": true
+      "allow_background_people": true,
+      "motion_beats": [
+        {
+          "start": 0,
+          "end": 2.2,
+          "action_en": "Yang Jian walks two strides among the travellers, pulling his suitcase, phone at his ear."
+        },
+        {
+          "start": 2.2,
+          "end": 4.6,
+          "action_en": "He stops and draws the rolling suitcase alongside his leg."
+        },
+        {
+          "start": 4.6,
+          "end": 6.93,
+          "action_en": "He shifts his weight and turns his shoulders to the left to scan the terminal, phone still at his ear."
+        }
+      ]
     },
     {
-      "idx": 8,
+      "idx": 10,
       "narration": "那就好。这里面装的是什么，打开来看看。没什么，都是一些瓷器。这里面装着什么，打开看看。里面什么都没有。",
       "action": "中景：安检台前，行李箱被放上台面打开，几件青花瓷器裹在衣服里",
       "action_end": "箱子被倒空，瓷器在台面上排成一排",
@@ -265,7 +372,7 @@
       "allow_background_people": true
     },
     {
-      "idx": 9,
+      "idx": 11,
       "narration": "别紧张。我是大昌市的负责人杨间，这是我的证件。真是对不起，刚刚接到上面的通知，请从特殊通道登机。",
       "action": "近景：杨间把证件递过去，安检员低头核对照片",
       "action_end": "安检员侧身让开半步，抬手示意旁边的通道",
@@ -300,7 +407,7 @@
       "allow_background_people": false
     },
     {
-      "idx": 10,
+      "idx": 12,
       "narration": "给您带来影响是我工作上的失误，还望谅解。没事，例行公事而已。你拿那么多特殊装备做什么？",
       "action": "特写：安检员盯着箱子侧袋里几件用布包着的东西，抬眼看向杨间",
       "action_end": "他的手停在半空，脸上露出为难的神色",
@@ -336,7 +443,7 @@
       "allow_background_people": true
     },
     {
-      "idx": 11,
+      "idx": 13,
       "location": "机场",
       "location_id": "LOC_AIRPORT",
       "shot_size": "近景",
@@ -370,7 +477,7 @@
       "allow_background_people": false
     },
     {
-      "idx": 12,
+      "idx": 14,
       "location": "机场",
       "location_id": "LOC_AIRPORT",
       "shot_size": "中景",
@@ -396,7 +503,7 @@
       "allow_background_people": false
     },
     {
-      "idx": 13,
+      "idx": 15,
       "location": "机场",
       "location_id": "LOC_AIRPORT",
       "shot_size": "近景",
@@ -422,7 +529,7 @@
       "allow_background_people": false
     },
     {
-      "idx": 14,
+      "idx": 16,
       "location": "机场",
       "location_id": "LOC_AIRPORT",
       "shot_size": "中景",
@@ -456,10 +563,27 @@
       "duration_sec": 7.12,
       "visual_prompt": "",
       "expected_person_count": 1,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "motion_beats": [
+        {
+          "start": 0,
+          "end": 2.8,
+          "action_en": "Phone at his ear, Yang Jian turns his head toward the far end of the security lane."
+        },
+        {
+          "start": 2.8,
+          "end": 5.6,
+          "action_en": "He draws his chin back and pivots his shoulders toward the departure gate."
+        },
+        {
+          "start": 5.6,
+          "end": 8.78,
+          "action_en": "He steps away from the lane and walks toward the gate, swinging his free arm."
+        }
+      ]
     },
     {
-      "idx": 15,
+      "idx": 17,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "中景",
@@ -493,7 +617,7 @@
       "allow_background_people": false
     },
     {
-      "idx": 16,
+      "idx": 18,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
@@ -523,7 +647,7 @@
       "allow_background_people": false
     },
     {
-      "idx": 17,
+      "idx": 19,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "中景",
@@ -550,10 +674,27 @@
       "duration_sec": 7.42,
       "visual_prompt": "",
       "expected_person_count": 2,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "motion_beats": [
+        {
+          "start": 0,
+          "end": 2,
+          "action_en": "Wan Delu turns his torso toward Yang Jian in the window seat and leans forward."
+        },
+        {
+          "start": 2,
+          "end": 4.3,
+          "action_en": "Wan raises one hand to chest height and waves it from side to side."
+        },
+        {
+          "start": 4.3,
+          "end": 6.35,
+          "action_en": "Wan lowers his arm, sinks back into his seat and tips his head back as his eyes close."
+        }
+      ]
     },
     {
-      "idx": 18,
+      "idx": 20,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
@@ -576,10 +717,27 @@
       "duration_sec": 5.61,
       "visual_prompt": "",
       "expected_person_count": 2,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "motion_beats": [
+        {
+          "start": 0,
+          "end": 1.7,
+          "action_en": "Yang Jian dips his chin toward the open book and lifts a page."
+        },
+        {
+          "start": 1.7,
+          "end": 3.4,
+          "action_en": "He turns the page across the book and raises his head mid-sentence."
+        },
+        {
+          "start": 3.4,
+          "end": 5.05,
+          "action_en": "He turns his face to the right toward Wan Delu, fingertips resting on the page corner."
+        }
+      ]
     },
     {
-      "idx": 19,
+      "idx": 21,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
@@ -603,10 +761,27 @@
       "expected_person_count": 1,
       "allow_background_people": false,
       "require_full_face": true,
-      "composition_en": "Solo portrait of Yang Jian reading his own open book directly beside the airplane window. Only the window, cabin wall and one headrest fill the background. He faces slightly left, finishes speaking and lowers his gaze to the book."
+      "composition_en": "Solo portrait of Yang Jian reading his own open book directly beside the airplane window. Only the window, cabin wall and one headrest fill the background. He faces slightly left, finishes speaking and lowers his gaze to the book.",
+      "motion_beats": [
+        {
+          "start": 0,
+          "end": 2,
+          "action_en": "Facing slightly left by the airplane window, Yang Jian lifts his chin to finish speaking."
+        },
+        {
+          "start": 2,
+          "end": 4,
+          "action_en": "He bows his head and brings the open book up into the bottom of the frame."
+        },
+        {
+          "start": 4,
+          "end": 6.28,
+          "action_en": "He turns a page and dips his head closer to resume reading."
+        }
+      ]
     },
     {
-      "idx": 20,
+      "idx": 22,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "特写",
@@ -637,7 +812,7 @@
       "allow_background_people": true
     },
     {
-      "idx": 21,
+      "idx": 23,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
@@ -665,7 +840,7 @@
       "composition_en": "Balanced chest-up two-shot from across the row. Wan Delu sits on the left facing right, leans against the seat with one hand on the armrest and glances sideways with a mocking smile. Yang Jian sits on the right facing slightly left. Their heads stay centered at one third and two thirds of frame width, with clear space above and beside both heads throughout. Two seat backs fill the background."
     },
     {
-      "idx": 22,
+      "idx": 24,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "特写",
@@ -692,7 +867,7 @@
       "allow_background_people": true
     },
     {
-      "idx": 23,
+      "idx": 25,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
@@ -722,7 +897,7 @@
       "allow_background_people": false
     },
     {
-      "idx": 24,
+      "idx": 26,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "中景",
@@ -752,7 +927,7 @@
       "allow_background_people": false
     },
     {
-      "idx": 25,
+      "idx": 27,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
@@ -779,7 +954,7 @@
       "allow_background_people": true
     },
     {
-      "idx": 26,
+      "idx": 28,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "中景",
@@ -805,7 +980,7 @@
       "allow_background_people": false
     },
     {
-      "idx": 27,
+      "idx": 29,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
@@ -835,7 +1010,7 @@
       "allow_background_people": false
     },
     {
-      "idx": 28,
+      "idx": 30,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "中景",
@@ -861,7 +1036,7 @@
       "allow_background_people": false
     },
     {
-      "idx": 29,
+      "idx": 31,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
@@ -891,7 +1066,7 @@
       "allow_background_people": false
     },
     {
-      "idx": 30,
+      "idx": 32,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "特写",
@@ -918,7 +1093,7 @@
       "allow_background_people": true
     },
     {
-      "idx": 31,
+      "idx": 33,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
@@ -945,10 +1120,27 @@
       "duration_sec": 5.45,
       "visual_prompt": "",
       "expected_person_count": 2,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "motion_beats": [
+        {
+          "start": 0,
+          "end": 1.8,
+          "action_en": "On the left Wan Delu raises one hand beside his shoulder."
+        },
+        {
+          "start": 1.8,
+          "end": 3.6,
+          "action_en": "Wan waves it aside and his smile tightens, while Yang Jian keeps reading on the right."
+        },
+        {
+          "start": 3.6,
+          "end": 5.5,
+          "action_en": "Wan drops his hand and pulls his head back as Yang bends closer over the book."
+        }
+      ]
     },
     {
-      "idx": 32,
+      "idx": 34,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "中景",
@@ -971,10 +1163,27 @@
       "duration_sec": 5.3,
       "visual_prompt": "",
       "expected_person_count": 2,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "motion_beats": [
+        {
+          "start": 0,
+          "end": 1.3,
+          "action_en": "On the right Wan Delu reaches left and rests one hand on the seat back."
+        },
+        {
+          "start": 1.3,
+          "end": 2.8,
+          "action_en": "Wan leans closer to speak softly as Yang Jian closes his book."
+        },
+        {
+          "start": 2.8,
+          "end": 4.21,
+          "action_en": "On the left Yang lowers the book into his lap and turns halfway toward Wan."
+        }
+      ]
     },
     {
-      "idx": 33,
+      "idx": 35,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
@@ -1004,7 +1213,7 @@
       "allow_background_people": false
     },
     {
-      "idx": 34,
+      "idx": 36,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "中景",
@@ -1035,7 +1244,7 @@
       "allow_background_people": true
     },
     {
-      "idx": 35,
+      "idx": 37,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
@@ -1070,7 +1279,7 @@
       "allow_background_people": true
     },
     {
-      "idx": 36,
+      "idx": 38,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",

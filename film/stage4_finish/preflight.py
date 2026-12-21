@@ -7,10 +7,41 @@
     定场图 / 角色参考图 / 提示词长度 / 帧网格 17n+5 / 旁白时长 / 景别与运镜在词表内
 """
 import os
+import re
 import sys
 
 from ..common import paths
 from ..stage2_prompts import assets, compile as comp, storyboard
+
+
+def motion_warnings(shot, prompt, duration):
+    warnings = []
+    beats = shot.get("motion_beats") or []
+    action = (shot.get("action_en") or "").strip()
+    if not action and not beats:
+        warnings.append("视频缺英文动作")
+    if duration > 6 and not beats:
+        warnings.append("超过6秒无 motion_beats")
+    if beats:
+        cursor = duration * 0.8
+        for beat in beats:
+            try:
+                start, end = float(beat["start"]), float(beat["end"])
+            except (KeyError, TypeError, ValueError):
+                continue  # compile_prompt reports malformed beats
+            if start <= cursor + 0.01:
+                cursor = max(cursor, end)
+        if cursor < duration - 0.01:
+            warnings.append("节拍未覆盖最后20%")
+    for term in re.findall(r"\b(?:film still|motionless|frozen)\b", prompt, re.I):
+        warnings.append("静态措辞 " + term)
+    composition = shot.get("composition_en") or ""
+    for pattern in (r"\b(?:wide shot|medium shot|close[- ]up|full shot|long shot|two-shot)\b",
+                    r"\b(?:camera|eye[- ]level|tripod|high angle|low angle|over.the.shoulder)\b"):
+        if all(re.search(pattern, field, re.I) for field in (composition, action)):
+            warnings.append("composition_en 与 action_en 重复描述景别或机位")
+            break
+    return warnings
 
 
 def main(argv) -> int:
@@ -61,6 +92,8 @@ def main(argv) -> int:
             length = int(round(max(paths.SHOT_MIN_SEC, min(adur, paths.SHOT_MAX_SEC)) * paths.FPS))
             length += (5 - length % 17) % 17
 
+        for warning in motion_warnings(s, prompt, adur or s.get("duration_sec") or 0):
+            print(f"S{i} WARN {warning}")
         problems = comp.validate(pack, s)
         if not any(r.get("role") == "plate" for r in refs):
             problems.append("缺定场图")

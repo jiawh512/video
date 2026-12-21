@@ -37,7 +37,7 @@ CANON_PATH = os.path.join(HERE, "canon.json")
 
 # ---------- 固定词表 ----------
 STYLE_ANCHOR = (
-    "Chinese characters with East Asian faces, photorealistic live-action film still, "
+    "Chinese characters with East Asian faces, photorealistic live-action cinematic footage, "
     "real human skin texture, natural skin pores, cinematic color grade, "
     "35mm film look, shallow depth of field"
 )
@@ -116,8 +116,6 @@ SHOT_SIZE_EN = {
 }
 # 运镜的负向：明确禁止它不该做的事（2026-12-12 加，之前完全没约束）
 CAMERA_NEG = {
-    "固定": "no camera movement, no zoom, no push-in, no pull-back, no pan, "
-            "no reframing, the framing stays exactly the same for the whole shot",
     "推": "no zoom out, no pull-back, no pan, no handheld shake, the camera only moves forward",
     "拉": "no push-in, no pan, no handheld shake, the camera only moves backward",
     "摇": "no zoom, no push-in, no dolly, the camera only rotates in place",
@@ -127,7 +125,7 @@ CAMERA_NEG = {
 }
 
 CAMERA_MOVE_EN = {
-    "固定": "static locked-off camera",
+    "固定": "The camera remains on a fixed tripod throughout",
     "推": "slow push-in",
     "拉": "slow pull-back",
     "摇": "slow pan",
@@ -228,14 +226,37 @@ def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bo
         else:
             retention.append(f"<Subject {i}> partially_preserved: keep architecture, furnishings, palette and lighting. Camera position and composition may change.")
 
-    action = (shot.get("composition_en") or shot.get("action_en") or "").strip()
-    source = "composition_en" if shot.get("composition_en") else "action_en"
+    composition = (shot.get("composition_en") or "").strip()
+    beats = [] if still else shot.get("motion_beats") or []
+    action = (shot.get("action_en") or "").strip()
+    source = "action_en"
+    if still and composition:
+        action, source = composition, "composition_en"
+    elif beats:
+        source = "motion_beats"
+        timed = []
+        last = 0
+        for beat in beats:
+            try:
+                start, end = float(beat["start"]), float(beat["end"])
+                body = beat["action_en"].strip()
+                if not (last <= start < end < float("inf") and body and body.isascii()):
+                    raise ValueError
+            except (KeyError, TypeError, AttributeError, ValueError):
+                gaps.append("motion_beats 时间或英文动作无效")
+                continue
+            timed.append(f"[{start:g}-{end:g}s] {body}")
+            last = end
+        action = "\n".join(timed)
     if not action or not action.isascii():
         action = (shot.get("action") or "").strip()
         source = "action"
         if not action or not action.isascii():
             gaps.append("缺英文动作 action_en")
             action, source = "", "缺"
+    if composition and not still:
+        source = "composition_en+" + source
+        action = composition.rstrip(".") + (". " if not beats else ".\n") + action
 
     lines = shot.get("lines") or shot.get("dialogue") or []
     speakers = [assets.normalize(d.get("speaker") or "") for d in lines]
@@ -269,7 +290,7 @@ def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bo
         summary = f"Solo portrait in {scene}."
     elif performance:
         summary = f"{count} in {scene} during a conversation."
-    elif action:
+    elif action and not beats:
         summary = f"{count} in {scene}: " + re.split(r"(?<=[.!?])\s+", action)[-1].rstrip(".") + "."
     detail = [size_en, None if still else move_en, blocking, performance, action,
               STILL_ANCHOR if still else STYLE_ANCHOR, LAYER_STYLE.get(shot.get("layer")),
