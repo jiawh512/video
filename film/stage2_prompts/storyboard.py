@@ -140,9 +140,11 @@ def check(chapter: int, verbose=False):
         # 注意：检查对象是**编译后的提示词**（送进模型的那份），不是分镜表的 visual_prompt。
         # 2026-12-10 之前这里误判了 53 镜——compile 一直在加 SOLO_RULE，只是没写在 visual_prompt 里。
         try:
-            vp = compile_mod.compile_prompt(s, canon).get("prompt") or ""
+            pack = compile_mod.compile_prompt(s, canon)
+            vp = pack["prompt"]
+            errors.extend(f"S{idx}: {issue}" for issue in compile_mod.validate(pack, s))
         except Exception as exc:  # noqa: BLE001
-            warnings.append(f"S{idx}: 编译失败，退回 visual_prompt（{str(exc)[:60]}）")
+            errors.append(f"S{idx}: 编译失败，退回 visual_prompt（{str(exc)[:60]}）")
             vp = s.get("visual_prompt") or ""
         if ("no anime" not in vp) and ("photorealistic live-action film still" not in vp):
             warnings.append(f"S{idx}: prompt 缺真人质感锚")

@@ -61,7 +61,7 @@ def main(argv) -> int:
             length = int(round(max(paths.SHOT_MIN_SEC, min(adur, paths.SHOT_MAX_SEC)) * paths.FPS))
             length += (5 - length % 17) % 17
 
-        problems = []
+        problems = comp.validate(pack, s)
         if not any(r.get("role") == "plate" for r in refs):
             problems.append("缺定场图")
         need = [c for c in (s.get("characters") or []) if assets.needs_ref(c)]
@@ -69,8 +69,6 @@ def main(argv) -> int:
         miss = [c for c in need if assets.normalize(c) not in have]
         if miss:
             problems.append("缺角色图:" + ",".join(miss))
-        if not (300 <= len(prompt) <= 2400):
-            problems.append(f"提示词{len(prompt)}字")
         if not audio:
             problems.append("无旁白")
         elif length % 17 != 5:

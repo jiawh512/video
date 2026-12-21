@@ -11,7 +11,7 @@ import sys
 import time
 
 from ..common import paths, records
-from ..stage2_prompts import assets, compile as comp, storyboard
+from ..stage2_prompts import compile as comp, storyboard
 from ..stage4_finish import assemble
 
 sys.path.insert(0, paths.T2V)
@@ -19,26 +19,12 @@ import generate_novel_chapter_video as g  # noqa: E402
 from comfyui_api import ComfyUIClient  # noqa: E402
 
 
-def build_refs(shot, verbose=True):
-    refs, notes = [], []
-    plate, key = assets.plate_for(shot.get("location", ""), shot.get("location_id") or "")
-    if plate:
-        refs.append({"path": plate})
-        notes.append(f"定场 {os.path.basename(plate)}")
-    else:
-        notes.append(f"定场 ∅（{key}）")
-
-    for name in (shot.get("characters") or [])[:2]:
-        if not assets.needs_ref(name):
-            continue
-        ref, reason = assets.pick_ref(name, shot.get("shot_size", ""), shot.get("camera_move", ""))
-        if ref:
-            refs.append({"path": ref})
-            notes.append(f"{assets.normalize(name)}·{reason}")
-        else:
-            notes.append(f"{assets.normalize(name)}·缺图!")
+def build_refs(shot, verbose=True, *, pack=None):
+    if pack is None:
+        pack = comp.compile_prompt(shot, _canon())
+    refs = pack["references"]
     if verbose:
-        print("  [REF] " + " | ".join(notes))
+        print("  [REF] " + " | ".join(f"{r['role']} {os.path.basename(r['path'])}" for r in refs))
     return refs
 
 
@@ -55,52 +41,83 @@ def _canon():
     return _CANON
 
 
-def artifact_score(video):
-    """伪影评分（越小越干净）：蓝白块的"分块峰值占比"。
-
-    校准（2026-12-16）：坏帧 blue_peak 0.44-0.50，好帧 0.10-0.31。
-    伪影表现为脸上冒出一块高饱和的蓝白块，是全帧占比算不出来的（太小）。
-    """
-    import subprocess
+def choose_seed(raw, seed, generate, shot=None):
+    """Score newly generated footage only. Never retry on motion or zoom."""
+    from ..stage4_finish.artifacts import detect
+    import shutil
     import tempfile
 
-    import numpy as np
-    from PIL import Image
+    automatic = os.getenv("FILM_AUTO_RETRY", "1") != "0"
+    try:
+        manual = min(3, max(1, int(os.getenv("FILM_REROLL", "1"))))
+    except ValueError:
+        manual = 1
+    mode = os.getenv("FILM_PERSON_QC", "shadow")
+    def rejected(item):
+        return mode == "enforce" and item.get("people", {}).get("status") == "WOULD_FAIL"
 
-    scores = []
-    for t in (0.8, 1.5, 2.5):
-        p = os.path.join(tempfile.gettempdir(), f"_art_{os.getpid()}_{abs(hash(video)) % 9999}.png")
-        try:
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(t), "-i", video,
-                            "-frames:v", "1", p], timeout=60)
-            if not os.path.exists(p):
-                continue
-            im = Image.open(p).convert("RGB").resize((320, 183))
-            a = np.asarray(im, dtype=np.float32) / 255.0
-            h, w, _ = a.shape
-            c = a[int(h * 0.15):int(h * 0.90), int(w * 0.05):int(w * 0.75)]
-            r, g, b = c[..., 0], c[..., 1], c[..., 2]
-            blue = (b - r > 0.10) & (b > 0.45)
-            hh, ww = blue.shape
-            bh, bw = hh // 8, ww // 8
-            best = 0.0
-            for i in range(8):
-                for j in range(8):
-                    blk = blue[i * bh:(i + 1) * bh, j * bw:(j + 1) * bw]
-                    if blk.size:
-                        best = max(best, float(blk.mean()))
-            scores.append(best)
-        finally:
-            if os.path.exists(p):
-                os.remove(p)
-    return round(sum(scores) / len(scores), 4) if scores else 0.0
+    def rank(item):
+        return (item["hit"] or rejected(item), rejected(item), item["score"])
+
+    history = []
+    best = None
+    with tempfile.TemporaryDirectory(dir=os.path.dirname(raw)) as folder:
+        for i in range(3):
+            if i >= manual and (not automatic or not (best["hit"] or rejected(best))):
+                break
+            current = seed + i * 7919
+            path = os.path.join(folder, f"{current}.mp4") if i else raw
+            row = {"seed": current, "reason": "initial" if not i else
+                   ("manual" if i < manual else "people" if rejected(best) else "artifact")}
+            history.append(row)
+            started = time.monotonic()
+            try:
+                if i:
+                    generate(path, current)
+                row.update(detect(path))
+                if shot and "expected_person_count" in shot and mode in ("shadow", "enforce"):
+                    try:
+                        from ..stage4_finish.people import inspect_video
+                        result, _ = inspect_video(path, shot)
+                        result.pop("samples")
+                        row["people"] = dict(result, mode=mode)
+                    except Exception as exc:
+                        row["people"] = dict(status="REVIEW", error=str(exc)[:200])
+                        print(f"  [WARN] 人数检测不可用 {exc}")
+                if best is None or rank(row) < rank(best):
+                    if i:
+                        # Keep the previous winner intact on failed copies.
+                        staged = os.path.join(folder, "winner.mp4")
+                        shutil.copyfile(path, staged)
+                        os.replace(staged, raw)
+                    best = row
+                print(f"  [QC] seed={current} 伪影 {row['score']:.4f} "
+                      f"{'警告' if row['hit'] else '通过'}")
+            except Exception as exc:
+                row["error"] = str(exc)[:200]
+                print(f"  [WARN] seed={current} {row['error']}")
+                if not i:
+                    return seed, history
+            finally:
+                if i:
+                    row["seconds"] = round(time.monotonic() - started, 2)
+    return best["seed"], history
 
 
 def render_shot(client, chapter, shot, steps=0):
+    ref_size = os.getenv("FILM_REF_SIZE", "match").strip().lower()
+    lightning = os.getenv("FILM_LIGHTNING", "1").strip()
+    if ref_size not in ("match", "max") or lightning not in ("0", "1"):
+        raise ValueError("Expected FILM_REF_SIZE=match|max and FILM_LIGHTNING=0|1")
     idx = int(shot["idx"])
     audio = paths.shot_temp(chapter, idx, ".mp3")
     raw = paths.shot_temp(chapter, idx, "_raw.mp4")
     seg = paths.shot_temp(chapter, idx, ".mp4")
+    if os.path.isfile(raw) and os.path.isfile(seg) and os.path.getsize(seg):
+        saved = records.load_shot(chapter, idx)
+        if (saved or {}).get("status") == "ok" and os.path.isfile(audio) and os.path.getmtime(seg) >= max(os.path.getmtime(raw), os.path.getmtime(audio)):
+            print(f"[RESUME] S{idx} 已合成")
+            return seg
     os.makedirs(os.path.dirname(audio), exist_ok=True)
 
     os.environ["FILM_WF_DUMP"] = os.path.join(records.record_dir(chapter), "wf")
@@ -120,15 +137,12 @@ def render_shot(client, chapter, shot, steps=0):
     length = g.round_minimax_h3_length(int(target * paths.FPS))
     print(f"  旁白 {dur:.2f}s → {length} 帧 = {length/24:.2f}s")
 
-    refs = build_refs(shot)
-    # —— 参数契约 1：参考图必须齐 ——
-    if not refs:
-        raise RuntimeError(f"S{idx} 参数不合法：一张参考图都没有")
-    if (shot.get("characters") or []) and all((r or {}).get("role", "").startswith("shot") for r in []):
-        pass  # 占位，真正的角色校验在编译后做
+    pack = comp.compile_prompt(shot, _canon())
+    refs = build_refs(shot, pack=pack)
+    if not refs or refs[-1]["role"] != "plate":
+        raise RuntimeError(f"S{idx} 缺定场图")
 
-
-    # 首帧引导：temp/shot_NNN_guide.png 存在就用它锁构图（不存在则行为不变）
+    # FILM_USE_GUIDE=1 时才启用首帧引导，AddGuide 从 0 编号。
     guide = None
     gp = paths.shot_temp(chapter, idx, "_guide.png")
     # 2026-12-14：默认不用首帧引导（实测会给画面引入"另一张脸"）
@@ -143,7 +157,7 @@ def render_shot(client, chapter, shot, steps=0):
             _sp.run(["ffmpeg", "-y", "-loglevel", "error", "-i", gp,
                      "-vf", f"scale={paths.WIDTH}:{paths.HEIGHT}", "-frames:v", "1",
                      os.path.join(comfy_in, guide)], timeout=120)
-            print(f"  [GUIDE] {os.path.basename(gp)} → 锁第 1 帧")
+            print(f"  [GUIDE] {os.path.basename(gp)} → 锁首帧 (index 0)")
         except Exception as e:  # noqa: BLE001
             print(f"  [WARN] 首帧引导准备失败，忽略: {str(e)[:80]}")
             guide = None
@@ -154,47 +168,34 @@ def render_shot(client, chapter, shot, steps=0):
     if not os.path.exists(raw):
         attempts = [
             {"refs": refs, "length": length},
-            {"refs": refs[:1], "length": max(85, length - 17)},
-            {"refs": [], "length": max(85, length - 34)},
+            {"refs": refs, "length": max(85, length - 17)},
+            {"refs": refs, "length": max(85, length - 34)},
         ]
         ok = False
         seed_val = random.randint(1, 10**8)
         t_start = time.time()
-        # ⭐ 2026-12-01：以前这里直接用 shot["visual_prompt"]，编译器的 canon/运动/负向条款全部没生效
-        try:
-            pack = comp.compile_prompt(shot, _canon())
-            prompt = pack["prompt"]
-            if pack.get("gaps"):
-                print(f"  [WARN] 编译缺口: {pack['gaps'][:3]}")
-        except Exception as e:  # noqa: BLE001
-            print(f"  [WARN] 编译失败，回退到分镜表 prompt: {str(e)[:80]}")
-            prompt = shot.get("visual_prompt", "")
-        _prompt_used = prompt
-        # —— 参数契约 2：提示词与角色参考 ——
-        if len(_prompt_used) < 300 or len(_prompt_used) > 2400:
-            raise RuntimeError(f"S{idx} 提示词长度异常：{len(_prompt_used)} 字符")
-        need = [c for c in (shot.get("characters") or [])]
-        have = [x.get("role", "") for x in (pack.get("references") or [])]
-        missing = [c for c in need
-                   if not any(str(h).endswith(c) or c in str(h) for h in have)]
-        if need and missing:
-            raise RuntimeError(
-                f"S{idx} 参数不合法：角色 {missing} 没有进参考图（当前 {have}）")
-        _gaps_used = (pack.get("gaps") if isinstance(pack, dict) else []) or []
+        prompt = _prompt_used = pack["prompt"]
+        issues = comp.validate(pack, shot)
+        if issues:
+            raise RuntimeError(f"S{idx} 参数不合法：{issues}")
+        _gaps_used = pack["gaps"]
+        def generate(output, current):
+            g.generate_minimax_h3_ref2va_video(
+                client=client, prompt=prompt, output_path=output,
+                reference_images=at["refs"], width=paths.WIDTH, height=paths.HEIGHT,
+                length=at["length"], seed=current, steps=20,
+                scheduler="simple", sampler_name="res_multistep",
+                enable_lightning_lora=(lightning == "1"),
+                lightning_steps=(steps or (6 if shot.get("layer") == "inner" else 4)),
+                fps=paths.FPS, filename_prefix=f"story_{idx:03d}_{current}",
+                guide_image=guide, guide_frame_idx=0,
+                # 2026-12-11：max 实测没提升身份、还多画了一道红疤，回到 match
+                ref_image_size=ref_size,
+            )
+
         for ai, at in enumerate(attempts, 1):
             try:
-                g.generate_minimax_h3_ref2va_video(
-                    client=client, prompt=prompt, output_path=raw,
-                    reference_images=at["refs"], width=paths.WIDTH, height=paths.HEIGHT,
-                    length=at["length"], seed=seed_val, steps=20,
-                    scheduler="simple", sampler_name="res_multistep",
-                    enable_lightning_lora=True,
-                    lightning_steps=(steps or (6 if shot.get("layer") == "inner" else 4)),
-                    fps=paths.FPS, filename_prefix=f"story_{idx:03d}",
-                    guide_image=guide, guide_frame_idx=1,
-                    # 2026-12-11：max 实测没提升身份、还多画了一道红疤，回到 match
-                    ref_image_size="match",
-                )
+                generate(raw, seed_val)
                 ok = True
                 break
             except Exception as e:
@@ -210,62 +211,37 @@ def render_shot(client, chapter, shot, steps=0):
             print("  [FAIL] 三次都失败，跳过这一镜")
             return None
 
-    # —— 多出几版挑干净的（伪影是 seed 随机，实测同一提示词约一半概率出现）——
-    try:
-        _reroll = int(os.environ.get("FILM_REROLL") or "1")
-    except ValueError:
-        _reroll = 1
-    if _reroll > 1 and os.path.exists(raw) and "prompt" in locals():
-        best_score = artifact_score(raw)
-        for k in range(2, _reroll + 1):
-            alt = raw.replace(".mp4", f"_alt{k}.mp4")
-            try:
-                g.generate_minimax_h3_ref2va_video(
-                    client=client, prompt=prompt, output_path=alt,
-                    reference_images=at["refs"], width=paths.WIDTH, height=paths.HEIGHT,
-                    length=at["length"], seed=seed_val + k * 7919, steps=20,
-                    scheduler="simple", sampler_name="res_multistep",
-                    enable_lightning_lora=True,
-                    lightning_steps=(steps or (6 if shot.get("layer") == "inner" else 4)),
-                    fps=paths.FPS, filename_prefix=f"story_{idx:03d}_r{k}",
-                    guide_image=guide, guide_frame_idx=1, ref_image_size="match",
-                )
-                sc = artifact_score(alt)
-                print(f"  [REROLL {k}/{_reroll}] 伪影 {sc:.4f}（当前最好 {best_score:.4f}）")
-                if sc < best_score:
-                    import shutil as _sh
-                    _sh.copy2(alt, raw)
-                    best_score = sc
-            except Exception as e:  # noqa: BLE001
-                print(f"  [REROLL {k}] 失败: {str(e)[:80]}")
+        seed_val, history = choose_seed(raw, seed_val, generate, shot)
 
-    # 留档：把这一镜真正用到的东西写下来（2026-12-10 起）
-    try:
-        records.save_shot(chapter, idx, {
-            "status": "ok",
-            "location": shot.get("location"),
-            "location_id": shot.get("location_id"),
-            "shot_size": shot.get("shot_size"),
-            "camera_move": shot.get("camera_move"),
-            "layer": shot.get("layer"),
-            "characters": shot.get("characters") or [],
-            "narration": shot.get("narration"),
-            "action": shot.get("action"),
-            "prompt": _prompt_used,
-            "prompt_gaps": _gaps_used,
-            "refs": [os.path.basename(r["path"]) for r in refs if r.get("path")],
-            "guide": guide,
-            "frames": length,
-            "fps": paths.FPS,
-            "width": paths.WIDTH,
-            "height": paths.HEIGHT,
-            "seed": locals().get("seed_val"),
-            "audio_sec": round(dur, 3),
-            "gen_sec": round(time.time() - t_start, 1) if "t_start" in locals() else None,
-            "raw": raw,
-        })
-    except Exception as _e:  # noqa: BLE001
-        print(f"  [WARN] 写留档失败: {str(_e)[:80]}")
+        # 留档：把这一镜真正用到的东西写下来（2026-12-10 起）
+        try:
+            records.save_shot(chapter, idx, {
+                "status": "ok",
+                "location": shot.get("location"),
+                "location_id": shot.get("location_id"),
+                "shot_size": shot.get("shot_size"),
+                "camera_move": shot.get("camera_move"),
+                "layer": shot.get("layer"),
+                "characters": shot.get("characters") or [],
+                "narration": shot.get("narration"),
+                "action": shot.get("action"),
+                "prompt": _prompt_used,
+                "prompt_gaps": _gaps_used,
+                "refs": [os.path.basename(r["path"]) for r in refs if r.get("path")],
+                "guide": guide,
+                "frames": at["length"],
+                "fps": paths.FPS,
+                "width": paths.WIDTH,
+                "height": paths.HEIGHT,
+                "seed": seed_val,
+                "artifact_attempts": history,
+                "artifact_selected": next(r for r in history if r["seed"] == seed_val),
+                "audio_sec": round(dur, 3),
+                "gen_sec": round(time.time() - t_start, 1),
+                "raw": raw,
+            })
+        except Exception as _e:  # noqa: BLE001
+            print(f"  [WARN] 写留档失败: {str(_e)[:80]}")
 
     if not g.combine_video_with_audio(raw, audio, seg):
         print("  [FAIL] 合成失败")

@@ -13,8 +13,7 @@
   + 镜头语言（shot_size / camera_move → 固定英文词表）
   + 场景（location + location_id）
   + 角色（canon.json 里的正典外形，**逐字**复制，不允许改写）
-  + 动作（action 的中文原文，或分镜里给的 action_en）
-  + 台词口型（<d> 标签）
+  + 英文动作和说听关系（后期配音）
   + 人群纪律（常量）
   + 负向条款（常量）
   同一份分镜 → 永远生成同一段 prompt，可复现、可 diff。
@@ -60,7 +59,6 @@ CROWD_RULE = (
     "Crowd discipline: at most FOUR background people, each with a different posture and "
     "none looking at the camera; background people stay in place across the shot."
 )
-SOLO_RULE = "alone in the frame, no other people in view"
 HAND_RULE = ("anatomy lock: the person has exactly two hands and two arms, five fingers per hand; " + "any object is held by two hands at most; no third hand, no extra limbs")
 
 SCENE_EN = {
@@ -133,30 +131,20 @@ def load_canon(path: str = CANON_PATH) -> dict:
     return {k: (v.get("canon") if isinstance(v, dict) else v) for k, v in raw.items()}
 
 
-TEXT_NOISE = ('片头', '字幕', '黑底白字', '白字', '大字', '字样', '文字', '标题', '浮在画面', '屏幕上的字')
+PROMPT_MIN, PROMPT_MAX = 300, 4000
+CAST_EN = {"杨间": "Yang Jian", "医生": "the doctor", "安检员": "the security officer", "万德路": "Wan Delu"}
 
 
-def _clean_action(text: str) -> str:
-    """去掉会在画面上生成文字的描述（模型会把"片头白字"真的画成乱码）。"""
-    if not text:
-        return ''
-    parts = re.split(r'[，,。；;]', text)
-    kept = [p for p in parts if not any(k in p for k in TEXT_NOISE)]
-    return '，'.join(kept).strip()
-
-
-def _dialogue_tag(shot: dict) -> str:
-    lines = shot.get("dialogue") or []
-    if not lines:
-        return ""
-    parts = []
-    for d in lines[:3]:
-        spk = (d.get("speaker") or "").strip()
-        text = (d.get("text") or "").strip()
-        if not text:
-            continue
-        parts.append(f"<d>{spk}: {text}</d>" if spk and spk not in ("旁白", "内心") else f"<d>{text}</d>")
-    return " ".join(parts)
+def _blocking(names, action):
+    # Picture order stays fixed even when the reverse angle swaps screen sides.
+    for i, name in enumerate(names, 1):
+        label = CAST_EN.get(name)
+        if label:
+            match = re.search(re.escape(label) + r"\s+(?:(?:sits|stands|is) )?(?:(?:on|at|in) the )?(left|right)\b",
+                              action, re.I)
+            if match:
+                return i if match[1].lower() == "left" else 3 - i
+    return 1
 
 
 def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bool = False) -> dict:
@@ -183,72 +171,88 @@ def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bo
 
     # 3) 角色正典（逐字）
     cast = [c for c in (shot.get("characters") or []) if assets.needs_ref(c)]
-    char_clauses = []
-    for i, name in enumerate(cast[:3], start=1):
+    refs, definitions, retention, names = [], [], [], []
+    for name in cast:
         key = assets.normalize(name)
-        text = canon.get(key) or canon.get(name)
-        if not text:
-            gaps.append(f"角色「{name}」没有正典外形（canon.json）")
+        ref, reason = assets.pick_ref(name, size_cn, move_cn)
+        if not ref:
+            gaps.append(f"角色「{name}」缺图")
             continue
+        refs.append({"role": f"character:{key}", "path": ref, "reason": reason})
+        names.append(key)
+        i = len(refs)
+        text = canon.get(key) or canon.get(name)
+        if not text or not text.isascii():
+            gaps.append(f"角色「{name}」缺英文正典外形")
+            text = "the referenced person"
         if len(text) > 400:
             gaps.append(f"人设过长 {key}({len(text)})")
-        # 官方标签：<Subject N> 绑定 <Picture N+1>（Picture 1 是定场图）
-        pic = i + 1
-        char_clauses.append(
-            f"<Subject {i}> is the person in <Picture {pic}>, preserving the reference "
-            f"identity and costume exactly: {text}. "
-            f"<Subject {i}> appears in [Shot 1] with fully preserved identity.")
+        label = CAST_EN.get(key, "the person")
+        definitions.append(f"<Subject {i}> is {label} in <Picture {i}>: {text.rstrip('.')}.")
+        retention.append(f"<Subject {i}> fully_preserved: face, hairstyle, clothing and body type.")
 
-    # 4) 动作
-    action_en = (shot.get("action_en") or "").strip()
-    action_cn = _clean_action(shot.get("action") or "")
-    if action_en:
-        action = action_en
-    elif action_cn:
-        # H3 是中文母语模型，中文动作可以直接用；有英文版则优先英文
-        action = action_cn
-    else:
-        action = ""
-        gaps.append("action 为空")
+    scene = SCENE_EN.get(shot.get("location_id"), loc if loc and loc.isascii() else "the reference setting")
+    if plate:
+        refs.append({"role": "plate", "path": plate})
+        i = len(refs)
+        definitions.append(f"<Subject {i}> is {scene} in <Picture {i}>.")
+        retention.append(f"<Subject {i}> partially_preserved: keep architecture, furnishings, palette and lighting. Camera position and composition may change.")
 
-    # 5) 组装
-    segs = [STILL_ANCHOR if still else STYLE_ANCHOR]
-    # 静帧不要运镜词（"slow push-in" 这类会让画面像截帧而不是构图）
-    if size_en or (move_en and not still):
-        segs.append(", ".join(x for x in (size_en, "" if still else move_en) if x))
-    if loc:
-        segs.append(f"scene: {SCENE_EN.get(shot.get('location_id') or '', loc)}")
-    if LAYER_STYLE.get(shot.get("layer") or "outer"):
-        segs.append(LAYER_STYLE[shot["layer"]])
-    segs.extend(char_clauses)
-    if action:
-        # 运动提示贴在 action 后面：靠近动作，才不会被"锁定机位"抵消
-        segs.append(f"action: {action}, the subject's body keeps moving naturally, "
-                    f"the camera does not move")
-    tag = _dialogue_tag(shot)
-    if tag:
-        segs.append(f"dialogue {tag}")
-    if cast:
-        segs.append(HAND_RULE)
-        has_second = _action_has_others(shot.get('action') or '')
-        needs_crowd = _has_crowd(shot)
-        # 特写/大特写装不下人群：即便动作里提到别人，也按单人镜处理
-        if needs_crowd and size_cn in ('特写', '大特写') and not _has_crowd(shot):
-            needs_crowd = False
-        if needs_crowd:
-            segs.append(CROWD_RULE)          # characters 里有群像（急救人员/围观群众…）
-        elif not has_second:
-            segs.append(SOLO_RULE)           # 真的只有他一个人
-        # 双方对话镜：动作里已写明对面是谁，两条都不加，免得自相矛盾
-    cam_neg = CAMERA_NEG.get(move_cn, "")
-    segs.append((NEGATIVE + ", " + cam_neg) if cam_neg else NEGATIVE)
-    prompt = ". ".join(s.rstrip(".") for s in segs if s) + "."
+    action = (shot.get("composition_en") or shot.get("action_en") or "").strip()
+    source = "composition_en" if shot.get("composition_en") else "action_en"
+    if not action or not action.isascii():
+        action = (shot.get("action") or "").strip()
+        source = "action"
+        if not action or not action.isascii():
+            gaps.append("缺英文动作 action_en")
+            action, source = "", "缺"
 
-    refs = [{"role": "plate", "path": plate}] if plate else []
-    for name in cast[:2]:
-        ref, reason = assets.pick_ref(name, size_cn, move_cn)
-        if ref:
-            refs.append({"role": f"character:{assets.normalize(name)}", "path": ref, "reason": reason})
+    lines = shot.get("lines") or shot.get("dialogue") or []
+    speakers = [assets.normalize(d.get("speaker") or "") for d in lines]
+    turns = list(dict.fromkeys(names.index(k) + 1 for k in speakers if k in names))
+    n = len(names)
+    count = {0: "No people", 1: "One person", 2: "Two people"}.get(n, f"{n} people")
+    blocking = f"Show {count.lower()}, each only once."
+    if _has_crowd(shot):
+        count, blocking = f"{n} principal characters with a crowd", CROWD_RULE
+    elif n == 1:
+        blocking = f"Show exactly one person, <Subject 1> alone in the frame, no other people in view. Nobody in the background."
+    elif n == 2:
+        left = _blocking(names, action)
+        blocking = (f"Exactly two people, <Subject {left}> on the left and <Subject {3-left}> on the right, "
+                    "clearly separated, each appearing only once. Nobody else.")
+    if shot.get("require_full_face"):
+        blocking += " Keep every face fully framed from forehead to chin throughout the shot."
+    performance = ""
+    if len(turns) > 1:
+        order = ", then ".join(f"<Subject {i}>" for i in turns)
+        performance = f"{order} take turns mouthing lines while the others listen."
+    elif turns:
+        performance = f"<Subject {turns[0]}> mouths the lines silently."
+        if n == 2:
+            performance += f" <Subject {3-turns[0]}> listens."
+    elif n and any(k and k not in ("旁白", "内心") for k in speakers):
+        performance = "The visible cast listens silently to an offscreen speaker."
+
+    summary = f"{count} in {scene}."
+    if shot.get("composition_en") and n == 1:
+        summary = f"Solo portrait in {scene}."
+    elif performance:
+        summary = f"{count} in {scene} during a conversation."
+    elif action:
+        summary = f"{count} in {scene}: " + re.split(r"(?<=[.!?])\s+", action)[-1].rstrip(".") + "."
+    detail = [size_en, None if still else move_en, blocking, performance, action,
+              STILL_ANCHOR if still else STYLE_ANCHOR, LAYER_STYLE.get(shot.get("layer")),
+              HAND_RULE if n else None, NEGATIVE, None if still else CAMERA_NEG.get(move_cn)]
+    description = "[Shot 1] " + ". ".join(x.rstrip(".") for x in detail if x) + "."
+    prompt = "\n\n".join([
+        "subject_definitions:\n" + "\n".join(definitions),
+        "summary:\n" + summary,
+        "retention_analysis:\n" + "\n".join(retention),
+        "detailed_description:\n" + description,
+        "overall_soundscape:\nQuiet indoor room tone only. No voices, speech or dialogue.",
+        "non_diegetic_music:\nNone.",
+    ])
 
     # 参数契约：references 是正名，refs 是兼容别名（历史上脚本取错过）
     return {
@@ -266,29 +270,11 @@ def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bo
         "consistency": {"plate": plate_key if plate else None, "characters": list(cast)},
         "provenance": {
             "canon_keys": [assets.normalize(c) for c in cast],
-            "action_source": "action_en" if action_en else ("action(中文)" if action_cn else "缺"),
+            "action_source": source,
         },
         "gaps": gaps,
         "length": len(prompt),
     }
-
-
-OTHERS = ('医生', '护士', '警察', '医护人员', '急救', '抬', '围观', '同学', '学生', '人群',
-          '两人', '几个人', '众人', '胖子', '乘客', '邻座', '安检员', '接机', '空姐',
-          '服务员', '检票', '工作人员', '记者', '保姆')
-
-
-def _action_has_others(action: str) -> bool:
-    """画面里真的会出现别人吗？
-
-    2026-12-10 修：原来看整段 action，于是一句引用的帖子（"我是某省第三中医院的
-    一名坐诊医生"）就被判成人群镜，单人特写被塞进 Crowd discipline，画面乱入路人。
-    现在先剥掉引号里的文本——引用内容是"读到的字"，不是场面调度。
-    """
-    if not action:
-        return False
-    stripped = re.sub(r"[「『“\"][^」』”\"]*[」』”\"]", "", action)
-    return any(k in stripped for k in OTHERS)
 
 
 def _has_crowd(shot: dict) -> bool:
@@ -305,14 +291,12 @@ def validate(pack: dict, shot: dict) -> list[str]:
         issues.append(f"景别词「{params['景别_en']}」没进 prompt")
     if params.get("运镜_en") and params["运镜_en"] not in prompt:
         issues.append(f"运镜词「{params['运镜_en']}」没进 prompt")
-    for name in pack["consistency"]["characters"]:
-        key = assets.normalize(name)
-        if f"<{key}>" not in prompt:
-            issues.append(f"角色「{key}」的正典段没进 prompt")
-    if len(prompt) < 400:
-        issues.append(f"prompt 过短（{len(prompt)} 字符，低于 400）")
-    if len(prompt) > 2000:
-        issues.append(f"prompt 过长（{len(prompt)} 字符，超过 2000）")
+    for i, ref in enumerate(pack["references"], 1):
+        if not any(line.startswith(f"<Subject {i}> is ") and f"<Picture {i}>" in line
+                   for line in prompt.splitlines()):
+            issues.append(f"参考图 {i} 未绑定")
+    if not PROMPT_MIN <= len(prompt) <= PROMPT_MAX:
+        issues.append(f"prompt 长度异常（{len(prompt)} 字符）")
     if "no anime" not in prompt:
         issues.append("缺负向条款")
     return issues

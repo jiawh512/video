@@ -13,6 +13,7 @@ import numpy as np
 from PIL import Image
 
 from ..common import paths
+from .artifacts import detect
 from ..stage2_prompts import storyboard
 
 PROBE = ["ffprobe", "-v", "error", "-show_entries", "format=duration",
@@ -130,6 +131,10 @@ def main(argv) -> int:
             gi = np.asarray(Image.open(g).convert("L").resize((f0.shape[1], f0.shape[0])),
                             dtype=np.float32)
             r["guide"] = round(ncc(f0, gi), 3)
+        try:
+            r["artifact"] = detect(v)
+        except (ValueError, OSError, subprocess.SubprocessError) as exc:
+            print(f"S{i} 伪影检测失败 {exc}")
         rows.append(r)
 
     # 跨镜人像一致性：同场景相邻两镜比中心区直方图
@@ -156,6 +161,14 @@ def main(argv) -> int:
             bad += 1
             continue
         flags = []
+        art = r.get("artifact")
+        detail = "伪影未测"
+        if art:
+            detail = (f"伪影 {art['score']:.4f} 文字 {art['label']:.4f} "
+                      f"彩贴 {art['sticker']:.4f} 发光 {art['glow']:.4f} 蓝块 {art['blue']:.4f} "
+                      f"{'警告' if art['hit'] else '通过'}")
+        if not art or art["hit"]:
+            flags.append("伪影?" if art else "未测")
         if r.get("luma", 99) < 12:
             flags.append("黑屏?")
         if r.get("motion", 99) < 1.0:
@@ -174,10 +187,11 @@ def main(argv) -> int:
         print(f"S{r['idx']:<3}{r['dur']:6.2f}{r['adur']:6.2f}{r['dur']-r['adur']:+7.2f}"
               f"{r.get('luma',0):6.0f}{r.get('motion',0):6.2f}{r.get('guide',0):7.2f}"
               f"{(z if z else 0):7.2f}{(r.get('id_sim') or 0):7.2f}  "
-              f"{'、'.join(flags) if flags else 'OK'}")
+              f"{detail}  {'、'.join(flags) if flags else 'OK'}")
     print(f"\n异常 {bad} / {len(rows)} 镜")
     return 0
 
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
+

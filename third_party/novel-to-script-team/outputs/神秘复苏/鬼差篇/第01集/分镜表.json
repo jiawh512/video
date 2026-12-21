@@ -29,7 +29,11 @@
           "speaker": "医生",
           "text": "如果是普通人，这种情况早就躺进急救室了。"
         }
-      ]
+      ],
+      "expected_person_count": 2,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "composition_en": "A single patient and a single doctor occupy the only two chairs at a small desk. Yang Jian sits left facing right, the doctor sits right facing left. Both faces remain visible in three-quarter view. The doctor reads the report, traces one line with his finger and looks up. Yang Jian blinks, looks down at the paper and meets the doctor's gaze, hands on his lap."
     },
     {
       "idx": 2,
@@ -57,7 +61,9 @@
           "speaker": "医生",
           "text": "这已经不能用什么人体奇迹来形容了，只能说你们这类人的特殊性。"
         }
-      ]
+      ],
+      "expected_person_count": 2,
+      "allow_background_people": false
     },
     {
       "idx": 3,
@@ -85,7 +91,9 @@
           "speaker": "医生",
           "text": "不好说。少则三个月，多则半年，甚至是一年。"
         }
-      ]
+      ],
+      "expected_person_count": 2,
+      "allow_background_people": false
     },
     {
       "idx": 4,
@@ -115,7 +123,9 @@
           "speaker": "旁白",
           "text": "这个问题，在大昌市解决不了。"
         }
-      ]
+      ],
+      "expected_person_count": 1,
+      "allow_background_people": true
     },
     {
       "idx": 5,
@@ -143,7 +153,9 @@
           "speaker": "旁白",
           "text": "得尽快去大金市一趟。"
         }
-      ]
+      ],
+      "expected_person_count": 1,
+      "allow_background_people": false
     },
     {
       "idx": 6,
@@ -171,7 +183,9 @@
           "speaker": "女声",
           "text": "已经查到你的登机信息，会安排人员接机。"
         }
-      ]
+      ],
+      "expected_person_count": 1,
+      "allow_background_people": false
     },
     {
       "idx": 7,
@@ -202,7 +216,9 @@
           "speaker": "女声",
           "text": "一直很好。你母亲在一家正规企业上班，事少工资高，总部对家属一定会尽可能照顾。"
         }
-      ]
+      ],
+      "expected_person_count": 1,
+      "allow_background_people": true
     },
     {
       "idx": 8,
@@ -244,7 +260,9 @@
           "speaker": "旁白",
           "text": "里面什么都没有。"
         }
-      ]
+      ],
+      "expected_person_count": 1,
+      "allow_background_people": true
     },
     {
       "idx": 9,
@@ -277,7 +295,9 @@
           "speaker": "女声",
           "text": "真是对不起，刚刚接到上面的通知，请从特殊通道登机。"
         }
-      ]
+      ],
+      "expected_person_count": 2,
+      "allow_background_people": false
     },
     {
       "idx": 10,
@@ -311,7 +331,9 @@
           "speaker": "女声",
           "text": "你拿那么多特殊装备做什么？"
         }
-      ]
+      ],
+      "expected_person_count": 1,
+      "allow_background_people": true
     },
     {
       "idx": 11,
@@ -343,7 +365,9 @@
       "narration": "没什么，有备无患，万一碰到什么事情也得有点防备。怎么，不允许吗？也不是不允许，只是你能确保你手中的一些特殊东西，不会带来一些失控的隐患吗？",
       "layer": "outer",
       "duration_sec": 9.24,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false
     },
     {
       "idx": 12,
@@ -367,7 +391,9 @@
       "narration": "外面游荡的一些鬼东西，可比我手中的危险多了。你们应该管他们，而不是管我手中的这些东西。",
       "layer": "outer",
       "duration_sec": 5.91,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false
     },
     {
       "idx": 13,
@@ -391,7 +417,9 @@
       "narration": "我会给你做一份报告，不过就这一次。下次绝对不允许，而且千万别乱使用，出了事情要负责的。",
       "layer": "outer",
       "duration_sec": 5.76,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false
     },
     {
       "idx": 14,
@@ -426,7 +454,9 @@
       "narration": "当然。错觉吗？没事，看到一个中年胖子走路有点嚣张，忍不住多看了一眼。既然没事，那我断开通讯了，有情况立刻联系。",
       "layer": "outer",
       "duration_sec": 7.12,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false
     },
     {
       "idx": 15,
@@ -458,7 +488,9 @@
       "narration": "这位朋友是第一次坐飞机吗？算是第一次吧。你怎么知道那些第一次坐飞机的人都这样好奇，喜欢东张西望，到处摸摸玩玩，图个新鲜感？",
       "layer": "outer",
       "duration_sec": 8.33,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false
     },
     {
       "idx": 16,
@@ -486,7 +518,9 @@
       "narration": "等坐多了就和坐公交一样，就和我一样，上来就想睡觉。原来是这样，多谢提醒。看来有机会我得多去外地旅旅游，多坐几次飞机。",
       "layer": "outer",
       "duration_sec": 7.73,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false
     },
     {
       "idx": 17,
@@ -514,7 +548,9 @@
       "narration": "朋友，我不是这个意思。我是说我要睡觉了，你能不能保持一下安静。虽然我并不介意你，但希望你能尊重一下别人，可以吗？",
       "layer": "outer",
       "duration_sec": 7.42,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false
     },
     {
       "idx": 18,
@@ -538,7 +574,9 @@
       "narration": "现在人说话都喜欢拐弯抹角吗？还以为你是想找我聊天呢。不过我应该没有说话打搅你吧。",
       "layer": "outer",
       "duration_sec": 5.61,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false
     },
     {
       "idx": 19,
@@ -561,7 +599,11 @@
       "narration": "如果说我翻几下书、点几下平板都影响到了你休息，那你应该去驾驶舱，让飞行员把发动机给关了。",
       "layer": "outer",
       "duration_sec": 6.06,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "composition_en": "Solo portrait of Yang Jian reading his own open book directly beside the airplane window. Only the window, cabin wall and one headrest fill the background. He faces slightly left, finishes speaking and lowers his gaze to the book."
     },
     {
       "idx": 20,
@@ -590,7 +632,9 @@
       "narration": "因为发动机的声音可比我闹出的动静大多了。我觉得你还是去医院查查神经。",
       "layer": "outer",
       "duration_sec": 4.85,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": true
     },
     {
       "idx": 21,
@@ -614,7 +658,11 @@
       "narration": "果然是地主家的傻儿子。你这样年纪轻轻的就混社会，以后没什么前途的。",
       "layer": "outer",
       "duration_sec": 4.55,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "composition_en": "Balanced chest-up two-shot from across the row. Wan Delu sits on the left facing right, leans against the seat with one hand on the armrest and glances sideways with a mocking smile. Yang Jian sits on the right facing slightly left. Their heads stay centered at one third and two thirds of frame width, with clear space above and beside both heads throughout. Two seat backs fill the background."
     },
     {
       "idx": 22,
@@ -639,7 +687,9 @@
       "narration": "我劝你有空还是多读点书，提高一点自身修养，以后找一家正规单位上班，比什么都强。",
       "layer": "outer",
       "duration_sec": 5.3,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": true
     },
     {
       "idx": 23,
@@ -667,7 +717,9 @@
       "narration": "走些歪门邪道，早晚要出问题的，到时候可怜的可是自己。有点文化的人就是不一样，骂人都骂得这么好听。",
       "layer": "outer",
       "duration_sec": 6.52,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false
     },
     {
       "idx": 24,
@@ -695,7 +747,9 @@
       "narration": "你觉得我是该发脾气呢，还是不该发脾气呢？好特别的人。腿哥消消气，消消气，犯不着理会这种有点钱就得意忘形的小人。",
       "layer": "outer",
       "duration_sec": 7.42,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false
     },
     {
       "idx": 25,
@@ -720,7 +774,9 @@
       "narration": "刚才这家伙的一番话，我听得都想揍他。",
       "layer": "outer",
       "duration_sec": 2.42,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": true
     },
     {
       "idx": 26,
@@ -744,7 +800,9 @@
       "narration": "这狗东西，一副说教的口吻，听得真让人恶心。平日里肯定是在公司里作威作福习惯了。",
       "layer": "outer",
       "duration_sec": 5.3,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false
     },
     {
       "idx": 27,
@@ -772,7 +830,9 @@
       "narration": "没有经历社会的毒打，在外面都不知道收敛。你认识我不？不认识。",
       "layer": "outer",
       "duration_sec": 3.94,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false
     },
     {
       "idx": 28,
@@ -796,7 +856,9 @@
       "narration": "今天应该是第一次见面，我叫万德路。还希望以后能和腿哥你交个朋友。",
       "layer": "outer",
       "duration_sec": 4.39,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false
     },
     {
       "idx": 29,
@@ -824,7 +886,9 @@
       "narration": "你是做什么的？鄙人是做餐饮的，万德餐饮就是我搞的。这可是一家全国连锁饭店，并且已经上市了，市值百亿。",
       "layer": "outer",
       "duration_sec": 6.67,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false
     },
     {
       "idx": 30,
@@ -849,7 +913,9 @@
       "narration": "万德餐饮没听说过。肯德基倒是听过，还经常去吃。",
       "layer": "outer",
       "duration_sec": 3.03,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": true
     },
     {
       "idx": 31,
@@ -877,7 +943,9 @@
       "narration": "小打小闹而已，不值一提。有什么事，待会儿再说。现在我还有点个人恩怨的私事需要处理。",
       "layer": "outer",
       "duration_sec": 5.45,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false
     },
     {
       "idx": 32,
@@ -901,7 +969,9 @@
       "narration": "这种没脑子的狗东西，干嘛和他一般见识。兄弟，待会儿下了飞机我请你吃顿饭怎么样？",
       "layer": "outer",
       "duration_sec": 5.3,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false
     },
     {
       "idx": 33,
@@ -929,7 +999,9 @@
       "narration": "这个只怕是不行，我没有时间，下次有机会一起吧。那不介意留个电话？",
       "layer": "outer",
       "duration_sec": 4.24,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false
     },
     {
       "idx": 34,
@@ -958,7 +1030,9 @@
       "narration": "我没有名片，这是我的号码。不过我大多数的时候有点忙，虽然你好心请我吃饭，但我真不一定有空。到时候你可别怪我，不给你面子。",
       "layer": "outer",
       "duration_sec": 8.03,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": true
     },
     {
       "idx": 35,
@@ -991,7 +1065,9 @@
       "narration": "杨间，你在吗？什么事？十分钟前，你目前所乘坐的这架飞机出了点情况。因为飞机正在空中，很多事情其他部门无法处理。",
       "layer": "outer",
       "duration_sec": 7.27,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": true
     },
     {
       "idx": 36,
@@ -1020,7 +1096,9 @@
       "narration": "虽然有点大材小用，但还是希望你能去看看，确认一下情况，有可能是特殊事件。真是麻烦，早知道我就不坐飞机了。",
       "layer": "outer",
       "duration_sec": 6.97,
-      "visual_prompt": ""
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": true
     }
   ]
 }
