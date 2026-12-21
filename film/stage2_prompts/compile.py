@@ -61,6 +61,13 @@ CROWD_RULE = (
 )
 HAND_RULE = ("anatomy lock: the person has exactly two hands and two arms, five fingers per hand; " + "any object is held by two hands at most; no third hand, no extra limbs")
 
+LOCATION_ANCHORS = {
+    "LOC_ER_ROOM": "the gray glass-fronted cabinet, stretcher bed, blue stripe on the wall and windowless walls",
+    "LOC_CORRIDOR_HOSPITAL": "white walls, blue stripe and wooden doors",
+    "LOC_AIRPORT": "the departures hall, electronic information screens, check-in counters and glass curtain wall",
+    "LOC_CABIN": "airplane seats, cabin windows and overhead luggage bins",
+}
+
 SCENE_EN = {
     "LOC_ER_ROOM": "a hospital examination room",
     "LOC_CORRIDOR_HOSPITAL": "a hospital corridor",
@@ -196,7 +203,15 @@ def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bo
         refs.append({"role": "plate", "path": plate})
         i = len(refs)
         definitions.append(f"<Subject {i}> is {scene} in <Picture {i}>.")
-        retention.append(f"<Subject {i}> partially_preserved: keep architecture, furnishings, palette and lighting. Camera position and composition may change.")
+        anchors = LOCATION_ANCHORS.get(shot.get("location_id"))
+        if anchors:
+            setting = re.sub(r"^(a|an|the) ", "", scene)
+            retention.append(
+                f"<Subject {i}> partially_preserved: The exact same {setting} as <Picture {i}>. "
+                f"Preserve {anchors}. Only camera position, framing and perspective may change. "
+                "Do not introduce new furniture, windows or wall decorations.")
+        else:
+            retention.append(f"<Subject {i}> partially_preserved: keep architecture, furnishings, palette and lighting. Camera position and composition may change.")
 
     action = (shot.get("composition_en") or shot.get("action_en") or "").strip()
     source = "composition_en" if shot.get("composition_en") else "action_en"

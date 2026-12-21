@@ -135,6 +135,19 @@ def main(argv) -> int:
             r["artifact"] = detect(v)
         except (ValueError, OSError, subprocess.SubprocessError) as exc:
             print(f"S{i} 伪影检测失败 {exc}")
+        try:
+            from .background import compare
+            shot = shots[i]
+            key = shot.get("location_id") or shot["location"]
+            base = min(j for j, item in shots.items()
+                       if (item.get("location_id") or item.get("location")) == key)
+            result = compare(v, shot, paths.shot_temp(chapter, base, ".mp4"))
+            if isinstance(result, str):
+                print(f"S{i} 背景 {result}")
+            else:
+                print(f"S{i} 背景 {result[2]} 定场 {result[0]:.3f} 基准 S{base} {result[1]:.3f}")
+        except Exception as exc:
+            print(f"S{i} 背景 SKIP {exc}")
         rows.append(r)
 
     # 跨镜人像一致性：同场景相邻两镜比中心区直方图
