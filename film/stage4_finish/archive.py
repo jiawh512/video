@@ -191,6 +191,8 @@ def main(argv) -> int:
     for f in sorted(os.listdir(d)):
         p = os.path.join(d, f)
         print(f"     {f}  {os.path.getsize(p)/1024:.1f} KB")
+    from .gate import main as gate
+    gate([str(ch)])
     return 0
 
 

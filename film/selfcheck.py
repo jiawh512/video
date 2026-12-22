@@ -92,4 +92,19 @@ def main():
         probe = dict(shots[idx-1], **{field: action})
         check(f"S{idx} 冲突告警", any("冲突" in x for x in comp.compile_prompt(probe, canon)["gaps"]))
     each("生成记录与工作流", lambda s, p: trace(s["idx"]))
+    from .stage4_finish.preflight import motion_warnings
+    from .stage4_finish.gate import approvals
+    from tempfile import TemporaryDirectory
+    def split(s, d):
+        return any("建议拆镜" in x for x in motion_warnings(s, "", d))
+    probe = dict(characters=["甲","乙"], lines=[dict(speaker=x,text="问答") for x in "甲乙甲"],
+                 motion_beats=[dict(start=i,end=i+1,action_en="moves") for i in range(2)])
+    check("拆镜严格边界", not split({},6) and split({},6.1) and not split(probe,8) and split(probe,8.1))
+    check("两集运镜映射", all(s["expected_zoom"] == {"推":"push_in","拉":"pull_out","固定":"none"}.get(s["camera_move"],"any")
+          for ch in (201,202) for s in storyboard.load(ch)[0]["shots"]))
+    with TemporaryDirectory() as tmp:
+        f = Path(tmp)/"review.md"
+        f.write_text("|S1|1|2|人数REVIEW|背景行人|2026-12-22|甲|人工豁免|\n"
+                     "|S2|1|2|人数REVIEW|待复核|2026-12-22|甲|人工豁免|",encoding="utf8")
+        check("逐项豁免拒绝占位", approvals(f) == {("S1","1","2","人数REVIEW")})
     return int(bool(failures))

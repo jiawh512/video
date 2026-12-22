@@ -26,3 +26,8 @@
 书变色 | 逐镜独立描述 | 共用书 ID | continuity_bible.json | 对比 S20、31
 胸牌复现 | 卡片带字 | 标记复核 | asset_check.py | asset-check 三张新卡
 无法复盘 | 选种与工作流分离 | 镜号和 seed 联查 | common/records.py、渲染器 | 静 38 份记录
+阈值虚高可信度 | 校准集重复 | 按版本隔离并列分母 | QC_VALIDATION.md | _diag 排除、P9 修前后
+漏检静默放行 | 缺记录或未签署 | gate 非零并逐项列单 | stage4_finish/gate.py | 202 S18、32 和背景 SKIP
+长镜僵住 | 多轮或节拍不足 | preflight 建议拆镜 | stage4_finish/preflight.py | 201 S4、6/8 秒边界
+设计推镜误警 | 越界裁图和统一阈值 | 分向裁剪并按 expected_zoom 验收 | stage4_finish/qc_auto.py | 201 S4
+发顶裁切 | 脸框不含头发 | 3% 警告及 10% 复核 | stage4_finish/people.py、qc_auto.py | 201 S3、202 S11

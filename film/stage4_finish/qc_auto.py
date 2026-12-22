@@ -3,9 +3,10 @@
     python -m film qc 201 1-4
     python -m film qc 1 all
 
-不依赖 cv2（本机 opencv 与 numpy 2.x 不兼容），只用 PIL + numpy。
+YuNet 使用 CPU。
 """
-import os
+import os, json
+from pathlib import Path
 import subprocess
 import sys
 
@@ -50,12 +51,12 @@ def zoom_ratio(first, last):
     """估推拉：把末帧按不同比例裁中心再放大，找与首帧最像的那个比例。"""
     h, w = first.shape
     best, best_r = -1.0, 1.0
-    for r in np.arange(0.80, 1.26, 0.05):
-        ch, cw = int(h * r), int(w * r)
+    for r in [i/100 for i in range(65, 146, 5)]:
+        ch, cw = int(h * min(r,1/r)), int(w * min(r,1/r))
         y0, x0 = (h - ch) // 2, (w - cw) // 2
-        crop = last[y0:y0 + ch, x0:x0 + cw]
+        crop = (last if r <= 1 else first)[y0:y0 + ch, x0:x0 + cw]
         crop = np.asarray(Image.fromarray(crop.astype(np.uint8)).resize((w, h)), dtype=np.float32)
-        s = ncc(first, crop)
+        s = ncc(first if r <= 1 else last, crop)
         if s > best:
             best, best_r = s, float(r)
     # r<1 说明末帧内容更"远"（拉），r>1 说明更"近"（推）
@@ -109,6 +110,9 @@ def main(argv) -> int:
             else:
                 idxs.append(int(part))
 
+    report = Path(paths.CHAPTER_OUT[chapter]) / "qc_latest.json"
+    if sel == "all":
+        report.unlink(missing_ok=True)
     rows = []
     for i in idxs:
         v = paths.shot_temp(chapter, i, ".mp4")
@@ -126,6 +130,18 @@ def main(argv) -> int:
         r["motion"] = motion_mean(v)
         if f0 is not None and fl is not None:
             r["zoom"], r["zoom_score"] = zoom_ratio(f0, fl)
+        try:
+            from .people import inspect_video
+            people, _ = inspect_video(v, shots[i])
+            r["people"] = people["status"]
+            r["counts"] = people["counts"]
+            r["head"] = people["head"]
+        except Exception as exc:
+            print(f"S{i} 人数检测失败 {exc}")
+        r["stamp"] = Path(v).stat().st_mtime_ns
+        r["audio_stamp"] = Path(a).stat().st_mtime_ns if Path(a).exists() else None
+        r["shot"] = shots[i]
+        r["expected"] = shots[i].get("expected_zoom")
         # 首帧引导默认关闭时，构图相似度无意义（对比的是历史图）
         if f0 is not None and os.path.exists(g) and os.environ.get("FILM_USE_GUIDE") == "1":
             gi = np.asarray(Image.open(g).convert("L").resize((f0.shape[1], f0.shape[0])),
@@ -142,6 +158,7 @@ def main(argv) -> int:
             base = min(j for j, item in shots.items()
                        if (item.get("location_id") or item.get("location")) == key)
             result = compare(v, shot, paths.shot_temp(chapter, base, ".mp4"))
+            r["background"] = result if isinstance(result,str) else result[2]
             if isinstance(result, str):
                 print(f"S{i} 背景 {result}")
             else:
@@ -160,7 +177,9 @@ def main(argv) -> int:
             v_cur = paths.shot_temp(chapter, r["idx"], ".mp4")
             a0 = grab(v_prev, 0.6)
             b0 = grab(v_cur, 0.6)
-            if a0 is not None and b0 is not None:
+            if a0 is None or b0 is None:
+                r["id_error"] = True
+            else:
                 r["id_sim"] = round(hist_corr(center_hist(a0), center_hist(b0)), 3)
         prev = (loc, r["idx"])
 
@@ -189,12 +208,31 @@ def main(argv) -> int:
         if r.get("guide") is not None and r["guide"] < 0.55:
             flags.append("构图偏")
         z = r.get("zoom")
-        if z is not None and (z < 0.90 or z > 1.15):
+        exp = r["expected"]
+        ranges = {"push_in": (.95,1.35), "pull_out": (.74,1.05), "none": (.92,1.08), "any": (0, float("inf"))}
+        if r.get("head") is not None and r["head"] < .03:
+            flags.append("发顶贴边/裁切")
+        elif r.get("head") is not None and r["head"] < .10:
+            flags.append("发顶留白复核")
+        if z is not None and exp in ranges:
+            lo, hi = ranges[exp]
+            if lo <= z <= hi:
+                detail += f" {exp}符合预期"
+            else:
+                flags.append(f"意外推拉{z:.2f}")
+        elif z is not None and (z < 0.90 or z > 1.15):
             flags.append(f"推拉{z:.2f}")
         if r["adur"] and abs(r["dur"] - r["adur"]) > 0.06:
             flags.append("音画差")
         if r.get("id_sim") is not None and r["id_sim"] < 0.75:
             flags.append(f"人像变{r['id_sim']:.2f}")
+        if r.get("people") != "PASS":
+            flags.append("人数" + r.get("people","缺记录"))
+        if r.get("background") != "PASS":
+            flags.append("背景" + r.get("background","缺记录"))
+        if r.get("id_error") or not r["adur"] or z is None or not r["motion"]:
+            flags.append("硬失败")
+        r["flags"] = flags
         if flags:
             bad += 1
         print(f"S{r['idx']:<3}{r['dur']:6.2f}{r['adur']:6.2f}{r['dur']-r['adur']:+7.2f}"
@@ -202,6 +240,8 @@ def main(argv) -> int:
               f"{(z if z else 0):7.2f}{(r.get('id_sim') or 0):7.2f}  "
               f"{detail}  {'、'.join(flags) if flags else 'OK'}")
     print(f"\n异常 {bad} / {len(rows)} 镜")
+    if sel == "all":
+        report.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf8")
     return 0
 
 

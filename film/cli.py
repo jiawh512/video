@@ -106,6 +106,9 @@ def main(argv):
     if cmd == "preflight":
         from .stage4_finish import preflight
         return preflight.main(rest)
+    if cmd == "gate":
+        from .stage4_finish import gate
+        return gate.main(rest)
     if cmd == "qc":
         from .stage4_finish import qc_auto
         return qc_auto.main(rest)

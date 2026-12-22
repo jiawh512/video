@@ -49,6 +49,7 @@ def inspect_video(video, shot):
         principal.append(sum(h >= cutoff for h in heights))
     if not bg and sum(n > expected for n in principal) >= 5:
         status = 'WOULD_FAIL'
-    return dict(expected=expected,background=bg,counts=counts,principal=principal,edge_frames=clipped,
+    head = min((f["xywh"][1]/h for s in samples for f in s["faces"]), default=None)
+    return dict(head=head,expected=expected,background=bg,counts=counts,principal=principal,edge_frames=clipped,
                 status=status,samples=samples), np.vstack([np.hstack(tiles[i:i+3]) for i in (0,3,6)])
 

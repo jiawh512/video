@@ -16,7 +16,7 @@
       "location": "医院检查室",
       "location_id": "LOC_ER_ROOM",
       "shot_size": "全景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "layer": "outer",
       "duration_sec": 3.380952380952381,
       "visual_prompt": "",
@@ -42,6 +42,31 @@
           "end": 3.5,
           "action_en": "He turns it and leans over the desk."
         }
+      ],
+      "scene_id": "LOC_ER_ROOM",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "医生"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "desk",
+          "state": "fixed",
+          "position": "between seats",
+          "holder": null,
+          "hand": null,
+          "visibility": true
+        },
+        {
+          "id": "report",
+          "state": "flat",
+          "position": "on desk",
+          "holder": null,
+          "hand": null,
+          "visibility": true
+        }
       ]
     },
     {
@@ -57,7 +82,7 @@
       "location": "医院检查室",
       "location_id": "LOC_ER_ROOM",
       "shot_size": "中景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "layer": "outer",
       "duration_sec": 4.682585034013606,
       "visual_prompt": "",
@@ -83,6 +108,31 @@
           "end": 4.5,
           "action_en": "He taps twice and lifts his head toward Yang."
         }
+      ],
+      "scene_id": "LOC_ER_ROOM",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "医生"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "desk",
+          "state": "fixed",
+          "position": "between seats",
+          "holder": null,
+          "hand": null,
+          "visibility": true
+        },
+        {
+          "id": "report",
+          "state": "flat",
+          "position": "on desk",
+          "holder": null,
+          "hand": null,
+          "visibility": true
+        }
       ]
     },
     {
@@ -97,7 +147,7 @@
       "location": "医院检查室",
       "location_id": "LOC_ER_ROOM",
       "shot_size": "近景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "layer": "outer",
       "duration_sec": 4.505034013605442,
       "visual_prompt": "",
@@ -123,6 +173,30 @@
           "end": 4.57,
           "action_en": "He leans in, looks up and nods once."
         }
+      ],
+      "scene_id": "LOC_ER_ROOM",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "desk",
+          "state": "fixed",
+          "position": "between seats",
+          "holder": null,
+          "hand": null,
+          "visibility": false
+        },
+        {
+          "id": "report",
+          "state": "flat",
+          "position": "lower frame",
+          "holder": null,
+          "hand": null,
+          "visibility": true
+        }
       ]
     },
     {
@@ -138,7 +212,7 @@
       "location": "医院检查室",
       "location_id": "LOC_ER_ROOM",
       "shot_size": "中景",
-      "camera_move": "推",
+      "camera_move": "推", "expected_zoom": "push_in",
       "layer": "outer",
       "duration_sec": 6.82,
       "visual_prompt": "",
@@ -153,7 +227,32 @@
         }
       ],
       "expected_person_count": 2,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "scene_id": "LOC_ER_ROOM",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "医生"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "desk",
+          "state": "fixed",
+          "position": "between seats",
+          "holder": null,
+          "hand": null,
+          "visibility": true
+        },
+        {
+          "id": "report",
+          "state": "flat",
+          "position": "on desk",
+          "holder": null,
+          "hand": null,
+          "visibility": true
+        }
+      ]
     },
     {
       "idx": 5,
@@ -168,7 +267,7 @@
       "location": "医院检查室",
       "location_id": "LOC_ER_ROOM",
       "shot_size": "近景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "layer": "outer",
       "duration_sec": 4.39,
       "visual_prompt": "",
@@ -183,7 +282,24 @@
         }
       ],
       "expected_person_count": 2,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "scene_id": "LOC_ER_ROOM",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "医生"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "desk",
+          "state": "fixed",
+          "position": "between seats",
+          "holder": null,
+          "hand": null,
+          "visibility": false
+        }
+      ]
     },
     {
       "idx": 6,
@@ -200,7 +316,7 @@
       "location": "医院检查室",
       "location_id": "LOC_ER_ROOM",
       "shot_size": "特写",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "layer": "outer",
       "duration_sec": 6.06,
       "visual_prompt": "",
@@ -215,7 +331,31 @@
         }
       ],
       "expected_person_count": 1,
-      "allow_background_people": true
+      "allow_background_people": true,
+      "scene_id": "LOC_ER_ROOM",
+      "scene_visible": false,
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "desk",
+          "state": "fixed",
+          "position": "between seats",
+          "holder": null,
+          "hand": null,
+          "visibility": false
+        },
+        {
+          "id": "phone",
+          "state": "held",
+          "position": "in hand",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": false
+        }
+      ]
     },
     {
       "idx": 7,
@@ -230,7 +370,7 @@
       "location": "医院走廊",
       "location_id": "LOC_CORRIDOR_HOSPITAL",
       "shot_size": "中景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "layer": "outer",
       "duration_sec": 7.42,
       "visual_prompt": "",
@@ -245,7 +385,39 @@
         }
       ],
       "expected_person_count": 1,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "scene_id": "LOC_CORRIDOR_HOSPITAL",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "phone",
+          "state": "held",
+          "position": "in hand",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        },
+        {
+          "id": "case",
+          "state": "closed",
+          "position": "floor",
+          "holder": null,
+          "hand": null,
+          "visibility": false
+        },
+        {
+          "id": "bag",
+          "state": "on shoulder",
+          "position": "shoulder",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": false
+        }
+      ]
     },
     {
       "idx": 8,
@@ -260,7 +432,7 @@
       "location": "医院走廊",
       "location_id": "LOC_CORRIDOR_HOSPITAL",
       "shot_size": "近景",
-      "camera_move": "推",
+      "camera_move": "推", "expected_zoom": "push_in",
       "layer": "outer",
       "duration_sec": 5.61,
       "visual_prompt": "",
@@ -275,7 +447,39 @@
         }
       ],
       "expected_person_count": 1,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "scene_id": "LOC_CORRIDOR_HOSPITAL",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "phone",
+          "state": "calling",
+          "position": "right ear",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        },
+        {
+          "id": "case",
+          "state": "closed",
+          "position": "floor",
+          "holder": null,
+          "hand": null,
+          "visibility": false
+        },
+        {
+          "id": "bag",
+          "state": "on shoulder",
+          "position": "shoulder",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": false
+        }
+      ]
     },
     {
       "idx": 9,
@@ -293,7 +497,7 @@
       "location": "机场",
       "location_id": "LOC_AIRPORT",
       "shot_size": "全景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "layer": "outer",
       "duration_sec": 6.52,
       "visual_prompt": "",
@@ -325,6 +529,40 @@
           "end": 6.93,
           "action_en": "He shifts his weight and turns his shoulders to the left to scan the terminal, phone still at his ear."
         }
+      ],
+      "scene_id": "LOC_AIRPORT",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "shoes_visible": [
+        "杨间"
+      ],
+      "prop_refs": [
+        {
+          "id": "phone",
+          "state": "calling",
+          "position": "right ear",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        },
+        {
+          "id": "case",
+          "state": "closed",
+          "position": "floor",
+          "holder": "Yang Jian",
+          "hand": "left",
+          "visibility": true
+        },
+        {
+          "id": "bag",
+          "state": "on shoulder",
+          "position": "shoulder",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": true
+        }
       ]
     },
     {
@@ -342,7 +580,7 @@
       "location": "机场",
       "location_id": "LOC_AIRPORT",
       "shot_size": "中景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "layer": "outer",
       "duration_sec": 6.52,
       "visual_prompt": "",
@@ -369,7 +607,47 @@
         }
       ],
       "expected_person_count": 1,
-      "allow_background_people": true
+      "allow_background_people": true,
+      "scene_id": "LOC_AIRPORT",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "case",
+          "state": "opening",
+          "position": "on counter",
+          "holder": null,
+          "hand": null,
+          "visibility": true
+        },
+        {
+          "id": "bag",
+          "state": "on shoulder",
+          "position": "shoulder",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": false
+        },
+        {
+          "id": "counter",
+          "state": "fixed",
+          "position": "checkpoint",
+          "holder": null,
+          "hand": null,
+          "visibility": true
+        },
+        {
+          "id": "china",
+          "state": "wrapped",
+          "position": "inside suitcase",
+          "holder": null,
+          "hand": null,
+          "visibility": true
+        }
+      ]
     },
     {
       "idx": 11,
@@ -385,7 +663,7 @@
       "location": "机场",
       "location_id": "LOC_AIRPORT",
       "shot_size": "近景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "layer": "outer",
       "duration_sec": 6.36,
       "visual_prompt": "",
@@ -404,7 +682,48 @@
         }
       ],
       "expected_person_count": 2,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "scene_id": "LOC_AIRPORT",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "安检员"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "case",
+          "state": "open",
+          "position": "on counter",
+          "holder": null,
+          "hand": null,
+          "visibility": false
+        },
+        {
+          "id": "bag",
+          "state": "on shoulder",
+          "position": "shoulder",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": false
+        },
+        {
+          "id": "counter",
+          "state": "fixed",
+          "position": "checkpoint",
+          "holder": null,
+          "hand": null,
+          "visibility": true
+        },
+        {
+          "id": "id",
+          "state": "handing over",
+          "position": "between people",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": true
+        }
+      ]
     },
     {
       "idx": 12,
@@ -421,7 +740,7 @@
       "location": "机场",
       "location_id": "LOC_AIRPORT",
       "shot_size": "特写",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "layer": "outer",
       "duration_sec": 5.76,
       "visual_prompt": "",
@@ -440,14 +759,54 @@
         }
       ],
       "expected_person_count": 1,
-      "allow_background_people": true
+      "allow_background_people": true,
+      "scene_id": "LOC_AIRPORT",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "安检员"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "case",
+          "state": "open",
+          "position": "on counter",
+          "holder": null,
+          "hand": null,
+          "visibility": true
+        },
+        {
+          "id": "bag",
+          "state": "on shoulder",
+          "position": "shoulder",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": false
+        },
+        {
+          "id": "counter",
+          "state": "fixed",
+          "position": "checkpoint",
+          "holder": null,
+          "hand": null,
+          "visibility": false
+        },
+        {
+          "id": "china",
+          "state": "wrapped",
+          "position": "inside suitcase",
+          "holder": null,
+          "hand": null,
+          "visibility": true
+        }
+      ]
     },
     {
       "idx": 13,
       "location": "机场",
       "location_id": "LOC_AIRPORT",
       "shot_size": "近景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间",
         "安检员"
@@ -474,14 +833,47 @@
       "duration_sec": 9.24,
       "visual_prompt": "",
       "expected_person_count": 2,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "scene_id": "LOC_AIRPORT",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "安检员"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "case",
+          "state": "open",
+          "position": "on counter",
+          "holder": null,
+          "hand": null,
+          "visibility": true
+        },
+        {
+          "id": "bag",
+          "state": "returned",
+          "position": "at chest",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": true
+        },
+        {
+          "id": "counter",
+          "state": "fixed",
+          "position": "checkpoint",
+          "holder": null,
+          "hand": null,
+          "visibility": true
+        }
+      ]
     },
     {
       "idx": 14,
       "location": "机场",
       "location_id": "LOC_AIRPORT",
       "shot_size": "中景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间",
         "安检员"
@@ -500,14 +892,47 @@
       "duration_sec": 5.91,
       "visual_prompt": "",
       "expected_person_count": 2,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "scene_id": "LOC_AIRPORT",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "安检员"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "case",
+          "state": "open",
+          "position": "on counter",
+          "holder": null,
+          "hand": null,
+          "visibility": false
+        },
+        {
+          "id": "bag",
+          "state": "on shoulder",
+          "position": "shoulder",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": true
+        },
+        {
+          "id": "counter",
+          "state": "fixed",
+          "position": "checkpoint",
+          "holder": null,
+          "hand": null,
+          "visibility": true
+        }
+      ]
     },
     {
       "idx": 15,
       "location": "机场",
       "location_id": "LOC_AIRPORT",
       "shot_size": "近景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间",
         "安检员"
@@ -526,14 +951,39 @@
       "duration_sec": 5.76,
       "visual_prompt": "",
       "expected_person_count": 2,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "scene_id": "LOC_AIRPORT",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "安检员"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "counter",
+          "state": "fixed",
+          "position": "checkpoint",
+          "holder": null,
+          "hand": null,
+          "visibility": false
+        },
+        {
+          "id": "pad",
+          "state": "writing",
+          "position": "at chest",
+          "holder": "security officer",
+          "hand": null,
+          "visibility": true
+        }
+      ]
     },
     {
       "idx": 16,
       "location": "机场",
       "location_id": "LOC_AIRPORT",
       "shot_size": "中景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间"
       ],
@@ -580,6 +1030,22 @@
           "end": 8.78,
           "action_en": "He steps away from the lane and walks toward the gate, swinging his free arm."
         }
+      ],
+      "scene_id": "LOC_AIRPORT",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "phone",
+          "state": "calling",
+          "position": "right ear",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        }
       ]
     },
     {
@@ -587,7 +1053,7 @@
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "中景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间",
         "万德路"
@@ -614,14 +1080,22 @@
       "duration_sec": 8.33,
       "visual_prompt": "",
       "expected_person_count": 2,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "万德路"
+      ],
+      "shoes_visible": [],
+      "prop_refs": []
     },
     {
       "idx": 18,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间",
         "万德路"
@@ -644,14 +1118,31 @@
       "duration_sec": 7.73,
       "visual_prompt": "",
       "expected_person_count": 2,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "万德路"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "book",
+          "state": "open",
+          "position": "lap",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": false
+        }
+      ]
     },
     {
       "idx": 19,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "中景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间",
         "万德路"
@@ -691,6 +1182,23 @@
           "end": 6.35,
           "action_en": "Wan lowers his arm, sinks back into his seat and tips his head back as his eyes close."
         }
+      ],
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "万德路"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "book",
+          "state": "open",
+          "position": "lap",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": false
+        }
       ]
     },
     {
@@ -698,7 +1206,7 @@
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间",
         "万德路"
@@ -734,6 +1242,23 @@
           "end": 5.05,
           "action_en": "He turns his face to the right toward Wan Delu, fingertips resting on the page corner."
         }
+      ],
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "万德路"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "book",
+          "state": "open",
+          "position": "in hands at lower frame",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": true
+        }
       ]
     },
     {
@@ -741,7 +1266,7 @@
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间"
       ],
@@ -778,6 +1303,22 @@
           "end": 6.28,
           "action_en": "He turns a page and dips his head closer to resume reading."
         }
+      ],
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "book",
+          "state": "open",
+          "position": "in hands at lower frame",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": true
+        }
       ]
     },
     {
@@ -785,7 +1326,7 @@
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "特写",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间"
       ],
@@ -809,14 +1350,30 @@
       "duration_sec": 4.85,
       "visual_prompt": "",
       "expected_person_count": 1,
-      "allow_background_people": true
+      "allow_background_people": true,
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "book",
+          "state": "open",
+          "position": "in hands at lower frame",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": true
+        }
+      ]
     },
     {
       "idx": 23,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间",
         "万德路"
@@ -837,14 +1394,31 @@
       "expected_person_count": 2,
       "allow_background_people": false,
       "require_full_face": true,
-      "composition_en": "Balanced chest-up two-shot from across the row. Wan Delu sits on the left facing right, leans against the seat with one hand on the armrest and glances sideways with a mocking smile. Yang Jian sits on the right facing slightly left. Their heads stay centered at one third and two thirds of frame width, with clear space above and beside both heads throughout. Two seat backs fill the background."
+      "composition_en": "Balanced chest-up two-shot from across the row. Wan Delu sits on the left facing right, leans against the seat with one hand on the armrest and glances sideways with a mocking smile. Yang Jian sits on the right facing slightly left. Their heads stay centered at one third and two thirds of frame width, with clear space above and beside both heads throughout. Two seat backs fill the background.",
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "万德路"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "book",
+          "state": "open",
+          "position": "lap",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": false
+        }
+      ]
     },
     {
       "idx": 24,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "特写",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "万德路"
       ],
@@ -864,14 +1438,30 @@
       "duration_sec": 5.3,
       "visual_prompt": "",
       "expected_person_count": 1,
-      "allow_background_people": true
+      "allow_background_people": true,
+      "scene_id": "LOC_CABIN",
+      "scene_visible": false,
+      "wardrobe_ids": [
+        "万德路"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "book",
+          "state": "open",
+          "position": "lap",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": false
+        }
+      ]
     },
     {
       "idx": 25,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间",
         "万德路"
@@ -894,14 +1484,31 @@
       "duration_sec": 6.52,
       "visual_prompt": "",
       "expected_person_count": 2,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "万德路"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "book",
+          "state": "open",
+          "position": "lap",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": false
+        }
+      ]
     },
     {
       "idx": 26,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "中景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间",
         "万德路"
@@ -924,14 +1531,31 @@
       "duration_sec": 7.42,
       "visual_prompt": "",
       "expected_person_count": 2,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "万德路"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "book",
+          "state": "open",
+          "position": "lap",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": false
+        }
+      ]
     },
     {
       "idx": 27,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间"
       ],
@@ -951,14 +1575,30 @@
       "duration_sec": 2.42,
       "visual_prompt": "",
       "expected_person_count": 1,
-      "allow_background_people": true
+      "allow_background_people": true,
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "book",
+          "state": "open",
+          "position": "in hands at lower frame",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": true
+        }
+      ]
     },
     {
       "idx": 28,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "中景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间",
         "万德路"
@@ -977,14 +1617,31 @@
       "duration_sec": 5.3,
       "visual_prompt": "",
       "expected_person_count": 2,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "万德路"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "book",
+          "state": "open",
+          "position": "lap",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": false
+        }
+      ]
     },
     {
       "idx": 29,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间",
         "万德路"
@@ -1007,14 +1664,31 @@
       "duration_sec": 3.94,
       "visual_prompt": "",
       "expected_person_count": 2,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "万德路"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "book",
+          "state": "open",
+          "position": "lap",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": false
+        }
+      ]
     },
     {
       "idx": 30,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "中景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间",
         "万德路"
@@ -1033,14 +1707,31 @@
       "duration_sec": 4.39,
       "visual_prompt": "",
       "expected_person_count": 2,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "万德路"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "book",
+          "state": "open",
+          "position": "lap",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": false
+        }
+      ]
     },
     {
       "idx": 31,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间",
         "万德路"
@@ -1063,14 +1754,31 @@
       "duration_sec": 6.67,
       "visual_prompt": "",
       "expected_person_count": 2,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "万德路"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "book",
+          "state": "closing",
+          "position": "lap",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": true
+        }
+      ]
     },
     {
       "idx": 32,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "特写",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间"
       ],
@@ -1090,14 +1798,30 @@
       "duration_sec": 3.03,
       "visual_prompt": "",
       "expected_person_count": 1,
-      "allow_background_people": true
+      "allow_background_people": true,
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "book",
+          "state": "reopened",
+          "position": "lap",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": true
+        }
+      ]
     },
     {
       "idx": 33,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间",
         "万德路"
@@ -1137,6 +1861,23 @@
           "end": 5.5,
           "action_en": "Wan drops his hand and pulls his head back as Yang bends closer over the book."
         }
+      ],
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "万德路"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "book",
+          "state": "open",
+          "position": "lap",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": true
+        }
       ]
     },
     {
@@ -1144,7 +1885,7 @@
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "中景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间",
         "万德路"
@@ -1180,6 +1921,23 @@
           "end": 4.21,
           "action_en": "On the left Yang lowers the book into his lap and turns halfway toward Wan."
         }
+      ],
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "万德路"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "book",
+          "state": "stowing",
+          "position": "lap",
+          "holder": "Yang Jian",
+          "hand": null,
+          "visibility": true
+        }
       ]
     },
     {
@@ -1187,7 +1945,7 @@
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间",
         "万德路"
@@ -1210,14 +1968,39 @@
       "duration_sec": 4.24,
       "visual_prompt": "",
       "expected_person_count": 2,
-      "allow_background_people": false
+      "allow_background_people": false,
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间",
+        "万德路"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "phone",
+          "state": "showing",
+          "position": "in hand",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        },
+        {
+          "id": "wan_phone",
+          "state": "drawing",
+          "position": "beside seat",
+          "holder": "Wan Delu",
+          "hand": null,
+          "visibility": true
+        }
+      ]
     },
     {
       "idx": 36,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "中景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间"
       ],
@@ -1241,14 +2024,30 @@
       "duration_sec": 8.03,
       "visual_prompt": "",
       "expected_person_count": 1,
-      "allow_background_people": true
+      "allow_background_people": true,
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "phone",
+          "state": "stowing",
+          "position": "in hand",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        }
+      ]
     },
     {
       "idx": 37,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间"
       ],
@@ -1276,14 +2075,30 @@
       "duration_sec": 7.27,
       "visual_prompt": "",
       "expected_person_count": 1,
-      "allow_background_people": true
+      "allow_background_people": true,
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "phone",
+          "state": "calling",
+          "position": "right ear",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        }
+      ]
     },
     {
       "idx": 38,
       "location": "飞机客舱",
       "location_id": "LOC_CABIN",
       "shot_size": "近景",
-      "camera_move": "固定",
+      "camera_move": "固定", "expected_zoom": "none",
       "characters": [
         "杨间"
       ],
@@ -1307,7 +2122,23 @@
       "duration_sec": 6.97,
       "visual_prompt": "",
       "expected_person_count": 1,
-      "allow_background_people": true
+      "allow_background_people": true,
+      "scene_id": "LOC_CABIN",
+      "scene_visible": true,
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "shoes_visible": [],
+      "prop_refs": [
+        {
+          "id": "phone",
+          "state": "calling",
+          "position": "right ear",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        }
+      ]
     }
   ]
 }

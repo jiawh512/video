@@ -17,6 +17,25 @@ from ..stage2_prompts import assets, compile as comp, storyboard
 def motion_warnings(shot, prompt, duration):
     warnings = []
     beats = shot.get("motion_beats") or []
+    turns = []
+    for line in shot.get("lines") or []:
+        who = line.get("speaker") if isinstance(line, dict) else None
+        if who and who != "旁白" and line.get("text") and (not turns or turns[-1] != who):
+            turns.append(who)
+    valid = set()
+    for b in beats:
+        try:
+            a, e = float(b["start"]), float(b["end"])
+            if 0 <= a < e and a < duration and str(b.get("action_en") or "").strip():
+                valid.add((a,e))
+        except (KeyError, TypeError, ValueError):
+            continue
+    dialogue = duration > 8 and len(set(shot.get("characters") or [])) >= 2 and len(turns) >= 3
+    if dialogue or (duration > 6 and len(valid) < 2):
+        sizes = ["全景","中景/过肩","近景"] if duration > 8 else ["中景/过肩","近景"]
+        step = duration / len(sizes)
+        warnings.append("建议拆镜 " + ("多人多轮" if dialogue else "节拍不足") + " " +
+                        " → ".join(f"{i*step:.1f}–{(i+1)*step:.1f}s {size}" for i,size in enumerate(sizes)))
     action = (shot.get("action_en") or "").strip()
     if not action and not beats:
         warnings.append("视频缺英文动作")
