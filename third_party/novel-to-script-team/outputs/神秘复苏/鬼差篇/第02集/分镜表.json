@@ -1,0 +1,2586 @@
+{
+  "chapter": 202,
+  "title": "鬼差篇 第02集 · 鬼掐人",
+  "source": "BV1FJCSYxE44 字幕3至225情节改编",
+  "shots": [
+    {
+      "idx": 1,
+      "lines": [
+        {
+          "speaker": "空姐",
+          "text": "哪位是杨间？",
+          "offscreen": true
+        },
+        {
+          "speaker": "杨间",
+          "text": "是我。",
+          "offscreen": false
+        },
+        {
+          "speaker": "空姐",
+          "text": "接到通知，请您过去一趟。",
+          "offscreen": true
+        },
+        {
+          "speaker": "杨间",
+          "text": "不用说了，我都知道了。",
+          "offscreen": false
+        }
+      ],
+      "narration": "哪位是杨间？是我。接到通知，请您过去一趟。不用说了，我都知道了。",
+      "duration_sec": 4,
+      "action": "抬头应声，举手示意，撑座起身",
+      "action_end": "撑座起身",
+      "action_en": "Medium shot. Yang Jian looks up and raises ONE hand, palm facing forward. He pushes off the armrest and stands up.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "空姐（画外）"
+      ],
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "scene_id": "LOC_CABIN",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 5.487846,
+      "planned_sec": 5.5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Yang Jian looks up and raises ONE hand, palm facing forward."
+        },
+        {
+          "start": 2.5,
+          "end": 5.5,
+          "action_en": "He pushes off the armrest and stands up."
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "带我过去看看情况吧。让人看好我的行李，如果丢了，我可是要问你们公司要赔偿的。",
+          "offscreen": false
+        }
+      ],
+      "narration": "带我过去看看情况吧。让人看好我的行李，如果丢了，我可是要问你们公司要赔偿的。",
+      "duration_sec": 5.2,
+      "action": "压下箱杆，指向行李，侧身让道",
+      "action_end": "侧身让道",
+      "action_en": "Medium shot. Yang Jian presses the suitcase handle down and points at the case with one finger. He steps sideways into the aisle, making room.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [],
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "scene_id": "LOC_CABIN",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [
+        {
+          "id": "case",
+          "state": "closed",
+          "position": "beside aisle seat",
+          "holder": "",
+          "hand": "",
+          "visibility": true
+        }
+      ],
+      "shot_size": "中景",
+      "camera_move": "移",
+      "layer": "outer",
+      "audio_sec": 4.806122,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.2,
+          "action_en": "Yang Jian presses the suitcase handle down and points at the case with one finger."
+        },
+        {
+          "start": 2.2,
+          "end": 5.0,
+          "action_en": "He steps sideways into the aisle, making room."
+        }
+      ]
+    },
+    {
+      "idx": 3,
+      "lines": [
+        {
+          "speaker": "万德路",
+          "text": "这，这发生什么事情了？",
+          "offscreen": false
+        },
+        {
+          "speaker": "杨间",
+          "text": "你问我，我问谁去？老板下了任务，打工的还能不去？你们小心点。",
+          "offscreen": false
+        }
+      ],
+      "narration": "这，这发生什么事情了？你问我，我问谁去？老板下了任务，打工的还能不去？你们小心点。",
+      "duration_sec": 5.2,
+      "action": "万德路探身，杨间摊手，转向机尾",
+      "action_end": "转向机尾",
+      "action_en": "Medium shot. At eye level from the aisle side, Wan Delu leans out on the right. Yang Jian shrugs on the left. Yang Jian turns aft.",
+      "composition_en": "Yang Jian on the left, Wan Delu on the right.",
+      "characters": [
+        "杨间",
+        "万德路"
+      ],
+      "extras": [],
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "scene_id": "LOC_CABIN",
+      "wardrobe_ids": [
+        "杨间",
+        "万德路"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 5.208027,
+      "planned_sec": 5.22,
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.74,
+          "action_en": "At eye level from the aisle side, Wan Delu leans out on the right."
+        },
+        {
+          "start": 1.74,
+          "end": 3.48,
+          "action_en": "Yang Jian shrugs on the left."
+        },
+        {
+          "start": 3.48,
+          "end": 5.22,
+          "action_en": "Yang Jian turns aft."
+        }
+      ]
+    },
+    {
+      "idx": 4,
+      "lines": [
+        {
+          "speaker": "女乘客",
+          "text": "他是谁啊？不会是便衣吧？",
+          "offscreen": true
+        },
+        {
+          "speaker": "万德路",
+          "text": "便衣？刚才他打电话我可听着呢，上面派任务都得跟他商量。",
+          "offscreen": false
+        }
+      ],
+      "narration": "他是谁啊？不会是便衣吧？便衣？刚才他打电话我可听着呢，上面派任务都得跟他商量。",
+      "duration_sec": 5.2,
+      "action": "望着过道，侧耳，朝左压低身子",
+      "action_end": "朝左压低身子",
+      "action_en": "Medium close-up. Wan Delu sits upright in his seat and peers down the aisle, lifting one hand to his ear. He leans toward the left side of the frame, keeping one hand at his ear.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "万德路"
+      ],
+      "extras": [
+        "女乘客（画外）"
+      ],
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "scene_id": "LOC_CABIN",
+      "wardrobe_ids": [
+        "万德路"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "推",
+      "layer": "outer",
+      "audio_sec": 5.193333,
+      "planned_sec": 5.2,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.3,
+          "action_en": "Wan Delu sits upright in his seat and peers down the aisle, lifting one hand to his ear."
+        },
+        {
+          "start": 2.3,
+          "end": 5.2,
+          "action_en": "He leans toward the left side of the frame, keeping one hand at his ear."
+        }
+      ]
+    },
+    {
+      "idx": 5,
+      "lines": [
+        {
+          "speaker": "万德路",
+          "text": "要不是飞机上出了事，又正好缺人，能请得动他？两把枪说掏就掏，路子不正的敢吗？",
+          "offscreen": false
+        }
+      ],
+      "narration": "要不是飞机上出了事，又正好缺人，能请得动他？两把枪说掏就掏，路子不正的敢吗？",
+      "duration_sec": 5.0,
+      "action": "比出两指，拍腰侧，摊开手",
+      "action_end": "摊开手",
+      "action_en": "Medium shot. At eye level from the right, Wan Delu raises two fingers. Taps his belt. Spreads both palms.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "万德路"
+      ],
+      "extras": [],
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "scene_id": "LOC_CABIN",
+      "wardrobe_ids": [
+        "万德路"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 4.645215,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.67,
+          "action_en": "At eye level from the right, Wan Delu raises two fingers."
+        },
+        {
+          "start": 1.67,
+          "end": 3.33,
+          "action_en": "Taps his belt."
+        },
+        {
+          "start": 3.33,
+          "end": 5.0,
+          "action_en": "Spreads both palms."
+        }
+      ]
+    },
+    {
+      "idx": 6,
+      "lines": [
+        {
+          "speaker": "女乘客",
+          "text": "万总，我现在去道歉还来得及吗？",
+          "offscreen": true
+        },
+        {
+          "speaker": "万德路",
+          "text": "关我屁事！我担心的是腿哥拿着枪走了，飞机上出大事了吧？",
+          "offscreen": false
+        }
+      ],
+      "narration": "万总，我现在去道歉还来得及吗？关我屁事！我担心的是腿哥拿着枪走了，飞机上出大事了吧？",
+      "duration_sec": 5.6,
+      "action": "摆手打断，收回笑容，抓紧扶手",
+      "action_end": "抓紧扶手",
+      "action_en": "Medium close-up. At eye level from the aisle side, Wan Delu waves the question away. His smile fades. He grips the armrest.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "万德路"
+      ],
+      "extras": [
+        "女乘客（画外）"
+      ],
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "scene_id": "LOC_CABIN",
+      "wardrobe_ids": [
+        "万德路"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 5.705442,
+      "planned_sec": 5.72,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.91,
+          "action_en": "At eye level from the aisle side, Wan Delu waves the question away."
+        },
+        {
+          "start": 1.91,
+          "end": 3.81,
+          "action_en": "His smile fades."
+        },
+        {
+          "start": 3.81,
+          "end": 5.72,
+          "action_en": "He grips the armrest."
+        }
+      ]
+    },
+    {
+      "idx": 7,
+      "lines": [
+        {
+          "speaker": "女乘客",
+          "text": "难不成有人劫机？",
+          "offscreen": true
+        },
+        {
+          "speaker": "万德路",
+          "text": "劫个屁机！安检连指甲剪都不让带。飞机出了事，弄不好全得死。我得去看看。",
+          "offscreen": false
+        }
+      ],
+      "narration": "难不成有人劫机？劫个屁机！安检连指甲剪都不让带。飞机出了事，弄不好全得死。我得去看看。",
+      "duration_sec": 5.6,
+      "action": "摇头，解安全带，撑起半身",
+      "action_end": "撑起半身",
+      "action_en": "Medium shot. From a low angle facing aft, Wan Delu shakes his head. Unclips his seat belt. Rises halfway.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "万德路"
+      ],
+      "extras": [
+        "女乘客（画外）"
+      ],
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "scene_id": "LOC_CABIN",
+      "wardrobe_ids": [
+        "万德路"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "拉",
+      "layer": "outer",
+      "audio_sec": 5.862222,
+      "planned_sec": 5.87,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.96,
+          "action_en": "From a low angle facing aft, Wan Delu shakes his head."
+        },
+        {
+          "start": 1.96,
+          "end": 3.91,
+          "action_en": "Unclips his seat belt."
+        },
+        {
+          "start": 3.91,
+          "end": 5.87,
+          "action_en": "Rises halfway."
+        }
+      ]
+    },
+    {
+      "idx": 8,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "说说看，到底出了什么事？",
+          "offscreen": false
+        },
+        {
+          "speaker": "空姐",
+          "text": "听同事说，有位女乘客死在了洗手间。死状很诡异，我没亲眼看见。",
+          "offscreen": true
+        }
+      ],
+      "narration": "说说看，到底出了什么事？听同事说，有位女乘客死在了洗手间。死状很诡异，我没亲眼看见。",
+      "duration_sec": 5.5,
+      "action": "沿过道快走，扭头听，骤然停步",
+      "action_end": "骤然停步",
+      "action_en": "Medium shot. At eye level from the right, Yang Jian strides aft. Turns toward the voice. Stops short.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "空姐（画外）"
+      ],
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "scene_id": "LOC_CABIN",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "跟",
+      "layer": "outer",
+      "audio_sec": 6.568481,
+      "planned_sec": 6.58,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.19,
+          "action_en": "At eye level from the right, Yang Jian strides aft."
+        },
+        {
+          "start": 2.19,
+          "end": 4.39,
+          "action_en": "Turns toward the voice."
+        },
+        {
+          "start": 4.39,
+          "end": 6.58,
+          "action_en": "Stops short."
+        }
+      ]
+    },
+    {
+      "idx": 9,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "秦媚柔，情报都没收集好，就让我来处理？贸然卷进灵异事件，再厉害的驭鬼者都可能栽。",
+          "offscreen": false
+        }
+      ],
+      "narration": "秦媚柔，情报都没收集好，就让我来处理？贸然卷进灵异事件，再厉害的驭鬼者都可能栽。",
+      "duration_sec": 5.3,
+      "action": "抬手机贴右耳，皱眉，抬掌追问",
+      "action_end": "抬掌追问",
+      "action_en": "Medium close-up. At eye level from the aisle side, Yang Jian lifts the phone to his right ear. Frowns. Raises his free palm.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [],
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "scene_id": "LOC_CABIN",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [
+        {
+          "id": "phone",
+          "state": "calling",
+          "position": "right ear",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        }
+      ],
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 5.168571,
+      "planned_sec": 5.18,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.73,
+          "action_en": "At eye level from the aisle side, Yang Jian lifts the phone to his right ear."
+        },
+        {
+          "start": 1.73,
+          "end": 3.45,
+          "action_en": "Frowns."
+        },
+        {
+          "start": 3.45,
+          "end": 5.18,
+          "action_en": "Raises his free palm."
+        }
+      ]
+    },
+    {
+      "idx": 10,
+      "lines": [
+        {
+          "speaker": "总部女声",
+          "text": "抱歉，事发突然，总部来不及收集情报。",
+          "offscreen": true
+        },
+        {
+          "speaker": "杨间",
+          "text": "现在说这个晚了。等我确认是不是特殊事件再说。",
+          "offscreen": false
+        }
+      ],
+      "narration": "抱歉，事发突然，总部来不及收集情报。现在说这个晚了。等我确认是不是特殊事件再说。",
+      "duration_sec": 5.3,
+      "action": "抵达门前，打断解释，放低手机",
+      "action_end": "放低手机",
+      "action_en": "Medium shot. From a low angle beside the wall, Yang Jian approaches the door. Cuts the reply short with a gesture. Lowers his phone.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "总部女声（画外）"
+      ],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [
+        {
+          "id": "aft_door",
+          "state": "shut",
+          "position": "behind subject",
+          "holder": "",
+          "hand": "",
+          "visibility": true
+        },
+        {
+          "id": "phone",
+          "state": "held",
+          "position": "right side",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        }
+      ],
+      "shot_size": "中景",
+      "camera_move": "移",
+      "layer": "outer",
+      "audio_sec": 5.94449,
+      "planned_sec": 5.95,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.98,
+          "action_en": "From a low angle beside the wall, Yang Jian approaches the door."
+        },
+        {
+          "start": 1.98,
+          "end": 3.97,
+          "action_en": "Cuts the reply short with a gesture."
+        },
+        {
+          "start": 3.97,
+          "end": 5.95,
+          "action_en": "Lowers his phone."
+        }
+      ]
+    },
+    {
+      "idx": 11,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "尸臭。",
+          "offscreen": false
+        },
+        {
+          "speaker": "旁白",
+          "text": "隔着洗手间的门，我就闻到了那股味道。凭感觉我就能断定，这架飞机上有鬼。",
+          "offscreen": true
+        }
+      ],
+      "narration": "尸臭。隔着洗手间的门，我就闻到了那股味道。凭感觉我就能断定，这架飞机上有鬼。",
+      "duration_sec": 5.0,
+      "action": "俯身嗅闻，掩鼻，猛抬眼",
+      "action_end": "猛抬眼",
+      "action_en": "Close-up. At eye level facing aft, Yang Jian dips his head. Covers his nose. Looks sharply up.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "旁白（画外）"
+      ],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "特写",
+      "camera_move": "推",
+      "layer": "outer",
+      "audio_sec": 5.370295,
+      "planned_sec": 5.38,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.79,
+          "action_en": "At eye level facing aft, Yang Jian dips his head."
+        },
+        {
+          "start": 1.79,
+          "end": 3.59,
+          "action_en": "Covers his nose."
+        },
+        {
+          "start": 3.59,
+          "end": 5.38,
+          "action_en": "Looks sharply up."
+        }
+      ]
+    },
+    {
+      "idx": 12,
+      "lines": [
+        {
+          "speaker": "王东",
+          "text": "你好，我是这次航班上负责执勤的乘警王东。事发突然，希望我们能合作，尽快抓住凶手。",
+          "offscreen": false
+        }
+      ],
+      "narration": "你好，我是这次航班上负责执勤的乘警王东。事发突然，希望我们能合作，尽快抓住凶手。",
+      "duration_sec": 5.3,
+      "action": "王东上前，点头自报身份，伸手",
+      "action_end": "伸手",
+      "action_en": "Medium shot. At eye level facing the bulkhead, Wang Dong steps forward. Nods in greeting. Offers his hand.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "王东"
+      ],
+      "extras": [],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "王东"
+      ],
+      "prop_refs": [
+        {
+          "id": "aft_door",
+          "state": "shut",
+          "position": "behind subject",
+          "holder": "",
+          "hand": "",
+          "visibility": true
+        }
+      ],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 7.081315,
+      "planned_sec": 7.09,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.36,
+          "action_en": "At eye level facing the bulkhead, Wang Dong steps forward."
+        },
+        {
+          "start": 2.36,
+          "end": 4.73,
+          "action_en": "Nods in greeting."
+        },
+        {
+          "start": 4.73,
+          "end": 7.09,
+          "action_en": "Offers his hand."
+        }
+      ]
+    },
+    {
+      "idx": 13,
+      "lines": [
+        {
+          "speaker": "王东",
+          "text": "不能给凶手再次作案的机会。",
+          "offscreen": false
+        },
+        {
+          "speaker": "杨间",
+          "text": "大昌市，杨间。案子我接了。从现在开始，这飞机上的一切由我接管。",
+          "offscreen": false
+        }
+      ],
+      "narration": "不能给凶手再次作案的机会。大昌市，杨间。案子我接了。从现在开始，这飞机上的一切由我接管。",
+      "duration_sec": 5.8,
+      "action": "王东收手，杨间跨前半步，挡住门",
+      "action_end": "挡住门",
+      "action_en": "Medium shot. From a low angle beside the wall, Wang Dong withdraws his hand on the right. Yang Jian steps in from the left. Yang Jian blocks the door.",
+      "composition_en": "Yang Jian on the left, Wang Dong on the right.",
+      "characters": [
+        "杨间",
+        "王东"
+      ],
+      "extras": [],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "杨间",
+        "王东"
+      ],
+      "prop_refs": [
+        {
+          "id": "aft_door",
+          "state": "shut",
+          "position": "behind subject",
+          "holder": "",
+          "hand": "",
+          "visibility": true
+        }
+      ],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 7.612789,
+      "planned_sec": 7.62,
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.54,
+          "action_en": "From a low angle beside the wall, Wang Dong withdraws his hand on the right."
+        },
+        {
+          "start": 2.54,
+          "end": 5.08,
+          "action_en": "Yang Jian steps in from the left."
+        },
+        {
+          "start": 5.08,
+          "end": 7.62,
+          "action_en": "Yang Jian blocks the door."
+        }
+      ]
+    },
+    {
+      "idx": 14,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "任何人，包括飞行员，都要服从我的安排。这是命令。有人不听，我有权当场击毙。",
+          "offscreen": false
+        }
+      ],
+      "narration": "任何人，包括飞行员，都要服从我的安排。这是命令。有人不听，我有权当场击毙。",
+      "duration_sec": 4.7,
+      "action": "抬眼，指向驾驶舱方向，落掌下令",
+      "action_end": "落掌下令",
+      "action_en": "Medium close-up. At eye level facing aft, Yang Jian lifts his gaze. Points forward. Chops his palm down.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "推",
+      "layer": "outer",
+      "audio_sec": 4.238821,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.67,
+          "action_en": "At eye level facing aft, Yang Jian lifts his gaze."
+        },
+        {
+          "start": 1.67,
+          "end": 3.33,
+          "action_en": "Points forward."
+        },
+        {
+          "start": 3.33,
+          "end": 5.0,
+          "action_en": "Chops his palm down."
+        }
+      ]
+    },
+    {
+      "idx": 15,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "王东，你从旁协助，别让事态恶化。",
+          "offscreen": true
+        },
+        {
+          "speaker": "王东",
+          "text": "杨间，这不符合规定吧？就算是执法部门也得先请示。",
+          "offscreen": false
+        }
+      ],
+      "narration": "王东，你从旁协助，别让事态恶化。杨间，这不符合规定吧？就算是执法部门也得先请示。",
+      "duration_sec": 5.2,
+      "action": "王东蹙眉，抬手制止，指向自己",
+      "action_end": "指向自己",
+      "action_en": "Medium close-up. At eye level facing the bulkhead, Wang Dong knits his brows. Raises a palm. Points to his chest.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "王东"
+      ],
+      "extras": [
+        "杨间（画外）"
+      ],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "王东"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 7.734376,
+      "planned_sec": 7.74,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.58,
+          "action_en": "At eye level facing the bulkhead, Wang Dong knits his brows."
+        },
+        {
+          "start": 2.58,
+          "end": 5.16,
+          "action_en": "Raises a palm."
+        },
+        {
+          "start": 5.16,
+          "end": 7.74,
+          "action_en": "Points to his chest."
+        }
+      ]
+    },
+    {
+      "idx": 16,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "我不是执法部门。你有意见，可以问你的上级。秦媚柔，我这边基本可以确认，是灵异事件。",
+          "offscreen": false
+        }
+      ],
+      "narration": "我不是执法部门。你有意见，可以问你的上级。秦媚柔，我这边基本可以确认，是灵异事件。",
+      "duration_sec": 5.3,
+      "action": "指向外侧，侧身，重举手机",
+      "action_end": "重举手机",
+      "action_en": "Medium shot. From a low angle beside the wall, Yang Jian gestures aside. Turns away. Returns the phone to his right ear.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [
+        {
+          "id": "aft_door",
+          "state": "shut",
+          "position": "behind subject",
+          "holder": "",
+          "hand": "",
+          "visibility": true
+        },
+        {
+          "id": "phone",
+          "state": "calling",
+          "position": "right ear",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        }
+      ],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 5.254603,
+      "planned_sec": 5.26,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.75,
+          "action_en": "From a low angle beside the wall, Yang Jian gestures aside."
+        },
+        {
+          "start": 1.75,
+          "end": 3.51,
+          "action_en": "Turns away."
+        },
+        {
+          "start": 3.51,
+          "end": 5.26,
+          "action_en": "Returns the phone to his right ear."
+        }
+      ]
+    },
+    {
+      "idx": 17,
+      "lines": [
+        {
+          "speaker": "总部女声",
+          "text": "能解决吗？",
+          "offscreen": true
+        },
+        {
+          "speaker": "杨间",
+          "text": "不知道，得试过才知道。目前只死了一个人，恐怖级别应该不会太高。",
+          "offscreen": false
+        }
+      ],
+      "narration": "能解决吗？不知道，得试过才知道。目前只死了一个人，恐怖级别应该不会太高。",
+      "duration_sec": 4.7,
+      "action": "歪头听，摇头，竖起一指",
+      "action_end": "竖起一指",
+      "action_en": "Medium close-up. At eye level facing aft, Yang Jian tilts his head. Shakes it once. Raises one finger.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "总部女声（画外）"
+      ],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [
+        {
+          "id": "phone",
+          "state": "calling",
+          "position": "right ear",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        }
+      ],
+      "shot_size": "近景",
+      "camera_move": "推",
+      "layer": "outer",
+      "audio_sec": 5.219637,
+      "planned_sec": 5.23,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.74,
+          "action_en": "At eye level facing aft, Yang Jian tilts his head."
+        },
+        {
+          "start": 1.74,
+          "end": 3.49,
+          "action_en": "Shakes it once."
+        },
+        {
+          "start": 3.49,
+          "end": 5.23,
+          "action_en": "Raises one finger."
+        }
+      ]
+    },
+    {
+      "idx": 18,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "查一下这架飞机以前死没死过人，最近一次是什么时候。再通知机组配合我行动。",
+          "offscreen": false
+        }
+      ],
+      "narration": "查一下这架飞机以前死没死过人，最近一次是什么时候。再通知机组配合我行动。",
+      "duration_sec": 5.0,
+      "action": "转向门锁，比出两指，收拢手掌",
+      "action_end": "收拢手掌",
+      "action_en": "Medium shot. At eye level facing the bulkhead, Yang Jian turns to the latch. Holds up two fingers. Closes his fist.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [
+        {
+          "id": "aft_door",
+          "state": "shut",
+          "position": "behind subject",
+          "holder": "",
+          "hand": "",
+          "visibility": true
+        },
+        {
+          "id": "phone",
+          "state": "calling",
+          "position": "right ear",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        }
+      ],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 4.693741,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.67,
+          "action_en": "At eye level facing the bulkhead, Yang Jian turns to the latch."
+        },
+        {
+          "start": 1.67,
+          "end": 3.33,
+          "action_en": "Holds up two fingers."
+        },
+        {
+          "start": 3.33,
+          "end": 5.0,
+          "action_en": "Closes his fist."
+        }
+      ]
+    },
+    {
+      "idx": 19,
+      "lines": [
+        {
+          "speaker": "总部女声",
+          "text": "好，我立刻就办。保持通讯。",
+          "offscreen": true
+        },
+        {
+          "speaker": "王东",
+          "text": "杨间，上面让我服从你的命令和安排，请你下达任务吧。",
+          "offscreen": false
+        }
+      ],
+      "narration": "好，我立刻就办。保持通讯。杨间，上面让我服从你的命令和安排，请你下达任务吧。",
+      "duration_sec": 4.8,
+      "action": "王东折返，站直，点头请示",
+      "action_end": "点头请示",
+      "action_en": "Medium shot. From a low angle beside the wall, Wang Dong returns from the aisle. Squares his shoulders. Nods firmly.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "王东"
+      ],
+      "extras": [
+        "总部女声（画外）"
+      ],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "王东"
+      ],
+      "prop_refs": [
+        {
+          "id": "aft_door",
+          "state": "shut",
+          "position": "behind subject",
+          "holder": "",
+          "hand": "",
+          "visibility": true
+        }
+      ],
+      "shot_size": "中景",
+      "camera_move": "移",
+      "layer": "outer",
+      "audio_sec": 7.351202,
+      "planned_sec": 7.36,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.45,
+          "action_en": "From a low angle beside the wall, Wang Dong returns from the aisle."
+        },
+        {
+          "start": 2.45,
+          "end": 4.91,
+          "action_en": "Squares his shoulders."
+        },
+        {
+          "start": 4.91,
+          "end": 7.36,
+          "action_en": "Nods firmly."
+        }
+      ]
+    },
+    {
+      "idx": 20,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "总部办事还挺快。你只要稳住其他乘客，别让他们乱起来。",
+          "offscreen": false
+        },
+        {
+          "speaker": "王东",
+          "text": "放心，保证完成任务！",
+          "offscreen": false
+        }
+      ],
+      "narration": "总部办事还挺快。你只要稳住其他乘客，别让他们乱起来。放心，保证完成任务！",
+      "duration_sec": 4.7,
+      "action": "杨间收手机指向前舱，王东转身",
+      "action_end": "王东转身",
+      "action_en": "Medium shot. At eye level facing aft, Yang Jian pockets his phone on the left. Points forward. Wang Dong turns right.",
+      "composition_en": "Yang Jian on the left, Wang Dong on the right.",
+      "characters": [
+        "杨间",
+        "王东"
+      ],
+      "extras": [],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "杨间",
+        "王东"
+      ],
+      "prop_refs": [
+        {
+          "id": "aft_door",
+          "state": "shut",
+          "position": "behind subject",
+          "holder": "",
+          "hand": "",
+          "visibility": true
+        },
+        {
+          "id": "phone",
+          "state": "stowing",
+          "position": "right side",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        }
+      ],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 5.805669,
+      "planned_sec": 5.82,
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.94,
+          "action_en": "At eye level facing aft, Yang Jian pockets his phone on the left."
+        },
+        {
+          "start": 1.94,
+          "end": 3.88,
+          "action_en": "Points forward."
+        },
+        {
+          "start": 3.88,
+          "end": 5.82,
+          "action_en": "Wang Dong turns right."
+        }
+      ]
+    },
+    {
+      "idx": 21,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "等等。",
+          "offscreen": true
+        },
+        {
+          "speaker": "王东",
+          "text": "还有什么安排吗？",
+          "offscreen": false
+        },
+        {
+          "speaker": "杨间",
+          "text": "配枪了吗？",
+          "offscreen": true
+        },
+        {
+          "speaker": "王东",
+          "text": "没，没有。",
+          "offscreen": false
+        },
+        {
+          "speaker": "杨间",
+          "text": "这么多人一旦慌了，光靠你和几个空姐，压得住吗？",
+          "offscreen": true
+        }
+      ],
+      "narration": "等等。还有什么安排吗？配枪了吗？没，没有。这么多人一旦慌了，光靠你和几个空姐，压得住吗？",
+      "duration_sec": 5.5,
+      "action": "闻声回头，低头看腰间，摇头",
+      "action_end": "摇头",
+      "action_en": "Medium close-up. At eye level facing the bulkhead, Wang Dong looks back. Glances down at his belt. Shakes his head.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "王东"
+      ],
+      "extras": [
+        "杨间（画外）"
+      ],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "王东"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 7.656009,
+      "planned_sec": 7.67,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.56,
+          "action_en": "At eye level facing the bulkhead, Wang Dong looks back."
+        },
+        {
+          "start": 2.56,
+          "end": 5.11,
+          "action_en": "Glances down at his belt."
+        },
+        {
+          "start": 5.11,
+          "end": 7.67,
+          "action_en": "Shakes his head."
+        }
+      ]
+    },
+    {
+      "idx": 22,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "恐惧面前，靠嘴是镇不住人的。这把枪借你用一下，下飞机之后记得还给我。",
+          "offscreen": false
+        }
+      ],
+      "narration": "恐惧面前，靠嘴是镇不住人的。这把枪借你用一下，下飞机之后记得还给我。",
+      "duration_sec": 4.5,
+      "action": "杨间递出枪柄，王东接稳，杨间松手",
+      "action_end": "杨间松手",
+      "action_en": "Medium shot. From a low angle beside the wall, Yang Jian offers the grip from the left with muzzle down. Wang Dong takes it on the right. Yang Jian lets go.",
+      "composition_en": "Yang Jian on the left, Wang Dong on the right.",
+      "characters": [
+        "杨间",
+        "王东"
+      ],
+      "extras": [],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "杨间",
+        "王东"
+      ],
+      "prop_refs": [
+        {
+          "id": "aft_door",
+          "state": "shut",
+          "position": "behind subject",
+          "holder": "",
+          "hand": "",
+          "visibility": true
+        },
+        {
+          "id": "sidearm",
+          "state": "handover",
+          "position": "between both men",
+          "holder": "",
+          "hand": "",
+          "visibility": true
+        }
+      ],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 4.111066,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.67,
+          "action_en": "From a low angle beside the wall, Yang Jian offers the grip from the left with muzzle down."
+        },
+        {
+          "start": 1.67,
+          "end": 3.33,
+          "action_en": "Wang Dong takes it on the right."
+        },
+        {
+          "start": 3.33,
+          "end": 5.0,
+          "action_en": "Yang Jian lets go."
+        }
+      ]
+    },
+    {
+      "idx": 23,
+      "lines": [
+        {
+          "speaker": "旁白",
+          "text": "脖子上的淤青，是一双女人的手印。难道她自己掐死了自己，还把脑袋在脖子上转了好几圈？",
+          "offscreen": true
+        }
+      ],
+      "narration": "脖子上的淤青，是一双女人的手印。难道她自己掐死了自己，还把脑袋在脖子上转了好几圈？",
+      "duration_sec": 5.6,
+      "action": "从门缝低看，张手比对，偏头思索",
+      "action_end": "偏头思索",
+      "action_en": "Medium close-up. At eye level facing aft, Yang Jian peers down through the door gap. Spreads his fingers. Tilts his head.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "旁白（画外）"
+      ],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [
+        {
+          "id": "aft_door",
+          "state": "ajar",
+          "position": "behind subject",
+          "holder": "",
+          "hand": "",
+          "visibility": true
+        }
+      ],
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 5.378776,
+      "planned_sec": 5.39,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.8,
+          "action_en": "At eye level facing aft, Yang Jian peers down through the door gap."
+        },
+        {
+          "start": 1.8,
+          "end": 3.59,
+          "action_en": "Spreads his fingers."
+        },
+        {
+          "start": 3.59,
+          "end": 5.39,
+          "action_en": "Tilts his head."
+        }
+      ]
+    },
+    {
+      "idx": 24,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "建立新的灵异档案。恐怖级别，C级。代号，鬼掐人。",
+          "offscreen": false
+        },
+        {
+          "speaker": "总部女声",
+          "text": "档案已经建立，航班记录也查清楚了。",
+          "offscreen": true
+        }
+      ],
+      "narration": "建立新的灵异档案。恐怖级别，C级。代号，鬼掐人。档案已经建立，航班记录也查清楚了。",
+      "duration_sec": 5.0,
+      "action": "带上门，抬手机，举指示意建档",
+      "action_end": "举指示意建档",
+      "action_en": "Medium shot. At eye level facing the bulkhead, Yang Jian pulls the door shut. Raises his phone to his right ear. Lifts a finger.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "总部女声（画外）"
+      ],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [
+        {
+          "id": "aft_door",
+          "state": "closing",
+          "position": "behind subject",
+          "holder": "",
+          "hand": "",
+          "visibility": true
+        },
+        {
+          "id": "phone",
+          "state": "calling",
+          "position": "right ear",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        }
+      ],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 6.257551,
+      "planned_sec": 6.27,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.09,
+          "action_en": "At eye level facing the bulkhead, Yang Jian pulls the door shut."
+        },
+        {
+          "start": 2.09,
+          "end": 4.18,
+          "action_en": "Raises his phone to his right ear."
+        },
+        {
+          "start": 4.18,
+          "end": 6.27,
+          "action_en": "Lifts a finger."
+        }
+      ]
+    },
+    {
+      "idx": 25,
+      "lines": [
+        {
+          "speaker": "总部女声",
+          "text": "近半年，这架飞机上没有发生过类似事件。有几次乘客突发疾病，但没有一个人死亡。",
+          "offscreen": true
+        }
+      ],
+      "narration": "近半年，这架飞机上没有发生过类似事件。有几次乘客突发疾病，但没有一个人死亡。",
+      "duration_sec": 5.2,
+      "action": "侧耳听，缓缓垂眼，抿唇",
+      "action_end": "抿唇",
+      "action_en": "Medium close-up. From a low angle beside the wall, Yang Jian listens closely. Drops his gaze. Presses his lips together.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "总部女声（画外）"
+      ],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [
+        {
+          "id": "phone",
+          "state": "calling",
+          "position": "right ear",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        }
+      ],
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 5.545079,
+      "planned_sec": 5.56,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.85,
+          "action_en": "From a low angle beside the wall, Yang Jian listens closely."
+        },
+        {
+          "start": 1.85,
+          "end": 3.71,
+          "action_en": "Drops his gaze."
+        },
+        {
+          "start": 3.71,
+          "end": 5.56,
+          "action_en": "Presses his lips together."
+        }
+      ]
+    },
+    {
+      "idx": 26,
+      "lines": [
+        {
+          "speaker": "旁白",
+          "text": "鬼已经开始杀人，说明它在活动。要是它一直徘徊在飞机上，怎么可能趟趟都平安无事？",
+          "offscreen": true
+        }
+      ],
+      "narration": "鬼已经开始杀人，说明它在活动。要是它一直徘徊在飞机上，怎么可能趟趟都平安无事？",
+      "duration_sec": 5.3,
+      "action": "贴门回望，沿门框划手，摇头",
+      "action_end": "摇头",
+      "action_en": "Medium shot. At eye level facing aft, Yang Jian looks back. Traces the door frame. Shakes his head.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "旁白（画外）"
+      ],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [
+        {
+          "id": "aft_door",
+          "state": "shut",
+          "position": "behind subject",
+          "holder": "",
+          "hand": "",
+          "visibility": true
+        },
+        {
+          "id": "phone",
+          "state": "calling",
+          "position": "right ear",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        }
+      ],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 5.302222,
+      "planned_sec": 5.31,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.77,
+          "action_en": "At eye level facing aft, Yang Jian looks back."
+        },
+        {
+          "start": 1.77,
+          "end": 3.54,
+          "action_en": "Traces the door frame."
+        },
+        {
+          "start": 3.54,
+          "end": 5.31,
+          "action_en": "Shakes his head."
+        }
+      ]
+    },
+    {
+      "idx": 27,
+      "lines": [
+        {
+          "speaker": "旁白",
+          "text": "鬼是被某个乘客带上来的。也许他是个驭鬼者，登机后失了手，弄死了一个人。",
+          "offscreen": true
+        }
+      ],
+      "narration": "鬼是被某个乘客带上来的。也许他是个驭鬼者，登机后失了手，弄死了一个人。",
+      "duration_sec": 4.7,
+      "action": "离开门框，朝过道探身，指向前方",
+      "action_end": "指向前方",
+      "action_en": "Medium shot. At eye level facing the bulkhead, Yang Jian leaves the jamb. Leans toward the aisle. Points ahead.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "旁白（画外）"
+      ],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [
+        {
+          "id": "aft_door",
+          "state": "shut",
+          "position": "behind subject",
+          "holder": "",
+          "hand": "",
+          "visibility": true
+        },
+        {
+          "id": "phone",
+          "state": "calling",
+          "position": "right ear",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        }
+      ],
+      "shot_size": "中景",
+      "camera_move": "移",
+      "layer": "outer",
+      "audio_sec": 4.71941,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.67,
+          "action_en": "At eye level facing the bulkhead, Yang Jian leaves the jamb."
+        },
+        {
+          "start": 1.67,
+          "end": 3.33,
+          "action_en": "Leans toward the aisle."
+        },
+        {
+          "start": 3.33,
+          "end": 5.0,
+          "action_en": "Points ahead."
+        }
+      ]
+    },
+    {
+      "idx": 28,
+      "lines": [
+        {
+          "speaker": "旁白",
+          "text": "又或者，那个驭鬼者已经死在了飞机上，厉鬼复苏了。无论哪种情况，都跟人脱不了干系。",
+          "offscreen": true
+        }
+      ],
+      "narration": "又或者，那个驭鬼者已经死在了飞机上，厉鬼复苏了。无论哪种情况，都跟人脱不了干系。",
+      "duration_sec": 5.3,
+      "action": "低头，闭眼推想，猛睁眼",
+      "action_end": "猛睁眼",
+      "action_en": "Close-up. From a low angle beside the wall, Yang Jian lowers his chin. Shuts his eyes. Opens them abruptly.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "旁白（画外）"
+      ],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [
+        {
+          "id": "phone",
+          "state": "calling",
+          "position": "right ear",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        }
+      ],
+      "shot_size": "特写",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 4.747392,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.67,
+          "action_en": "From a low angle beside the wall, Yang Jian lowers his chin."
+        },
+        {
+          "start": 1.67,
+          "end": 3.33,
+          "action_en": "Shuts his eyes."
+        },
+        {
+          "start": 3.33,
+          "end": 5.0,
+          "action_en": "Opens them abruptly."
+        }
+      ]
+    },
+    {
+      "idx": 29,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "我有两个办法，让总部考虑一下。",
+          "offscreen": false
+        },
+        {
+          "speaker": "总部女声",
+          "text": "你说。",
+          "offscreen": true
+        },
+        {
+          "speaker": "杨间",
+          "text": "第一，用鬼域把所有人带到地面，再逐一排查驭鬼者。",
+          "offscreen": false
+        }
+      ],
+      "narration": "我有两个办法，让总部考虑一下。你说。第一，用鬼域把所有人带到地面，再逐一排查驭鬼者。",
+      "duration_sec": 5.5,
+      "action": "举两指，收起一指，掌心向下压",
+      "action_end": "掌心向下压",
+      "action_en": "Medium shot. At eye level facing aft, Yang Jian shows two fingers. Folds one down. Presses his palm downward.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "总部女声（画外）"
+      ],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [
+        {
+          "id": "aft_door",
+          "state": "shut",
+          "position": "behind subject",
+          "holder": "",
+          "hand": "",
+          "visibility": true
+        },
+        {
+          "id": "phone",
+          "state": "calling",
+          "position": "right ear",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        }
+      ],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 6.31932,
+      "planned_sec": 6.33,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.11,
+          "action_en": "At eye level facing aft, Yang Jian shows two fingers."
+        },
+        {
+          "start": 2.11,
+          "end": 4.22,
+          "action_en": "Folds one down."
+        },
+        {
+          "start": 4.22,
+          "end": 6.33,
+          "action_en": "Presses his palm downward."
+        }
+      ]
+    },
+    {
+      "idx": 30,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "这么做最稳妥。可万一鬼还留在飞机上呢？飞机一坠毁，它就会出现在另一个地方。",
+          "offscreen": false
+        }
+      ],
+      "narration": "这么做最稳妥。可万一鬼还留在飞机上呢？飞机一坠毁，它就会出现在另一个地方。",
+      "duration_sec": 5.0,
+      "action": "抬起手掌，模拟下坠，抬眼",
+      "action_end": "抬眼",
+      "action_en": "Medium close-up. At eye level facing the bulkhead, Yang Jian levels his palm. Sweeps it down. Looks up.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [
+        {
+          "id": "phone",
+          "state": "calling",
+          "position": "right ear",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        }
+      ],
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 4.738776,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.67,
+          "action_en": "At eye level facing the bulkhead, Yang Jian levels his palm."
+        },
+        {
+          "start": 1.67,
+          "end": 3.33,
+          "action_en": "Sweeps it down."
+        },
+        {
+          "start": 3.33,
+          "end": 5.0,
+          "action_en": "Looks up."
+        }
+      ]
+    },
+    {
+      "idx": 31,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "第二，让飞机继续飞，我在飞机上解决它。乘客可能会有伤亡，甚至全部死在这里。",
+          "offscreen": false
+        }
+      ],
+      "narration": "第二，让飞机继续飞，我在飞机上解决它。乘客可能会有伤亡，甚至全部死在这里。",
+      "duration_sec": 4.8,
+      "action": "伸出第二指，手掌平移，握拳",
+      "action_end": "握拳",
+      "action_en": "Medium shot. From a low angle beside the wall, Yang Jian extends a second finger. Glides his palm level. Clenches it.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [
+        {
+          "id": "aft_door",
+          "state": "shut",
+          "position": "behind subject",
+          "holder": "",
+          "hand": "",
+          "visibility": true
+        },
+        {
+          "id": "phone",
+          "state": "calling",
+          "position": "right ear",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        }
+      ],
+      "shot_size": "中景",
+      "camera_move": "推",
+      "layer": "outer",
+      "audio_sec": 4.619138,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.67,
+          "action_en": "From a low angle beside the wall, Yang Jian extends a second finger."
+        },
+        {
+          "start": 1.67,
+          "end": 3.33,
+          "action_en": "Glides his palm level."
+        },
+        {
+          "start": 3.33,
+          "end": 5.0,
+          "action_en": "Clenches it."
+        }
+      ]
+    },
+    {
+      "idx": 32,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "好处是有机会解决这只鬼。还没出现第二个死者，你们有时间考虑。同样的，五分钟给我答复。",
+          "offscreen": false
+        }
+      ],
+      "narration": "好处是有机会解决这只鬼。还没出现第二个死者，你们有时间考虑。同样的，五分钟给我答复。",
+      "duration_sec": 5.6,
+      "action": "五指张开，垂手，侧身等待",
+      "action_end": "侧身等待",
+      "action_en": "Medium close-up. At eye level facing aft, Yang Jian fans five fingers. Lowers his hand. Turns aside to wait.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [
+        {
+          "id": "phone",
+          "state": "calling",
+          "position": "right ear",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        }
+      ],
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 5.340272,
+      "planned_sec": 5.35,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.78,
+          "action_en": "At eye level facing aft, Yang Jian fans five fingers."
+        },
+        {
+          "start": 1.78,
+          "end": 3.57,
+          "action_en": "Lowers his hand."
+        },
+        {
+          "start": 3.57,
+          "end": 5.35,
+          "action_en": "Turns aside to wait."
+        }
+      ]
+    },
+    {
+      "idx": 33,
+      "lines": [
+        {
+          "speaker": "总部女声",
+          "text": "总部决定，在飞机上解决这起灵异事件。",
+          "offscreen": true
+        },
+        {
+          "speaker": "杨间",
+          "text": "就地解决吗？我知道了。尽力吧。",
+          "offscreen": false
+        }
+      ],
+      "narration": "总部决定，在飞机上解决这起灵异事件。就地解决吗？我知道了。尽力吧。",
+      "duration_sec": 4.2,
+      "action": "接听回音，点头，收起手机",
+      "action_end": "收起手机",
+      "action_en": "Medium shot. At eye level facing the bulkhead, Yang Jian listens to the reply. Nods slowly. Pockets his phone.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "总部女声（画外）"
+      ],
+      "location": "机尾洗手间门口",
+      "location_id": "LOC_AFT_LAV",
+      "scene_id": "LOC_AFT_LAV",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [
+        {
+          "id": "aft_door",
+          "state": "shut",
+          "position": "behind subject",
+          "holder": "",
+          "hand": "",
+          "visibility": true
+        },
+        {
+          "id": "phone",
+          "state": "stowing",
+          "position": "right side",
+          "holder": "Yang Jian",
+          "hand": "right",
+          "visibility": true
+        }
+      ],
+      "shot_size": "中景",
+      "camera_move": "拉",
+      "layer": "outer",
+      "audio_sec": 5.037914,
+      "planned_sec": 5.05,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.68,
+          "action_en": "At eye level facing the bulkhead, Yang Jian listens to the reply."
+        },
+        {
+          "start": 1.68,
+          "end": 3.37,
+          "action_en": "Nods slowly."
+        },
+        {
+          "start": 3.37,
+          "end": 5.05,
+          "action_en": "Pockets his phone."
+        }
+      ]
+    },
+    {
+      "idx": 34,
+      "lines": [
+        {
+          "speaker": "旁白",
+          "text": "偏偏是这趟航班出事。要么某个乘客本身就是鬼，要么，鬼就附在某个乘客身上，跟着上了飞机。",
+          "offscreen": true
+        }
+      ],
+      "narration": "偏偏是这趟航班出事。要么某个乘客本身就是鬼，要么，鬼就附在某个乘客身上，跟着上了飞机。",
+      "duration_sec": 5.8,
+      "action": "走回客舱，扫视左排，再看右排",
+      "action_end": "再看右排",
+      "action_en": "Medium shot. From a low angle facing aft, Yang Jian enters the aisle. Scans left. Turns to the right row.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "旁白（画外）"
+      ],
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "scene_id": "LOC_CABIN",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "跟",
+      "layer": "outer",
+      "audio_sec": 5.766395,
+      "planned_sec": 5.78,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.93,
+          "action_en": "From a low angle facing aft, Yang Jian enters the aisle."
+        },
+        {
+          "start": 1.93,
+          "end": 3.85,
+          "action_en": "Scans left."
+        },
+        {
+          "start": 3.85,
+          "end": 5.78,
+          "action_en": "Turns to the right row."
+        }
+      ]
+    },
+    {
+      "idx": 35,
+      "lines": [
+        {
+          "speaker": "旁白",
+          "text": "如果只是跟着乘客，为什么在机场不动手，非要等到现在？更可能的是，乘客里就有一只鬼。",
+          "offscreen": true
+        }
+      ],
+      "narration": "如果只是跟着乘客，为什么在机场不动手，非要等到现在？更可能的是，乘客里就有一只鬼。",
+      "duration_sec": 5.5,
+      "action": "扶住椅背，逐排看去，目光停住",
+      "action_end": "目光停住",
+      "action_en": "Medium close-up. At eye level from the right, Yang Jian grips a seat back. Scans the rows. Locks onto one row.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "旁白（画外）"
+      ],
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "scene_id": "LOC_CABIN",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "推",
+      "layer": "outer",
+      "audio_sec": 5.079048,
+      "planned_sec": 5.09,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.7,
+          "action_en": "At eye level from the right, Yang Jian grips a seat back."
+        },
+        {
+          "start": 1.7,
+          "end": 3.39,
+          "action_en": "Scans the rows."
+        },
+        {
+          "start": 3.39,
+          "end": 5.09,
+          "action_en": "Locks onto one row."
+        }
+      ]
+    },
+    {
+      "idx": 36,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "得先确定它的位置。王东，情况怎么样了？",
+          "offscreen": false
+        },
+        {
+          "speaker": "王东",
+          "text": "一切正常。那位女乘客的死，其他人还不知道。",
+          "offscreen": false
+        }
+      ],
+      "narration": "得先确定它的位置。王东，情况怎么样了？一切正常。那位女乘客的死，其他人还不知道。",
+      "duration_sec": 5.2,
+      "action": "杨间招手，王东靠近，摇头",
+      "action_end": "摇头",
+      "action_en": "Medium shot. At eye level from the aisle side, Yang Jian beckons from the left. Wang Dong steps closer on the right. Wang Dong shakes his head.",
+      "composition_en": "Yang Jian on the left, Wang Dong on the right.",
+      "characters": [
+        "杨间",
+        "王东"
+      ],
+      "extras": [],
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "scene_id": "LOC_CABIN",
+      "wardrobe_ids": [
+        "杨间",
+        "王东"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 7.204535,
+      "planned_sec": 7.21,
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.4,
+          "action_en": "At eye level from the aisle side, Yang Jian beckons from the left."
+        },
+        {
+          "start": 2.4,
+          "end": 4.81,
+          "action_en": "Wang Dong steps closer on the right."
+        },
+        {
+          "start": 4.81,
+          "end": 7.21,
+          "action_en": "Wang Dong shakes his head."
+        }
+      ]
+    },
+    {
+      "idx": 37,
+      "lines": [
+        {
+          "speaker": "王东",
+          "text": "尸体是在洗手间发现的，暂时没人恐慌。可这事瞒不了多久。",
+          "offscreen": false
+        },
+        {
+          "speaker": "杨间",
+          "text": "曝不曝光，无所谓。",
+          "offscreen": true
+        }
+      ],
+      "narration": "尸体是在洗手间发现的，暂时没人恐慌。可这事瞒不了多久。曝不曝光，无所谓。",
+      "duration_sec": 4.7,
+      "action": "回望机尾，凑近压低声音，回正",
+      "action_end": "回正",
+      "action_en": "Medium close-up. From a low angle facing aft, Wang Dong looks aft. Leans in to whisper. Straightens.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "王东"
+      ],
+      "extras": [
+        "杨间（画外）"
+      ],
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "scene_id": "LOC_CABIN",
+      "wardrobe_ids": [
+        "王东"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 7.849388,
+      "planned_sec": 7.86,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.62,
+          "action_en": "From a low angle facing aft, Wang Dong looks aft."
+        },
+        {
+          "start": 2.62,
+          "end": 5.24,
+          "action_en": "Leans in to whisper."
+        },
+        {
+          "start": 5.24,
+          "end": 7.86,
+          "action_en": "Straightens."
+        }
+      ]
+    },
+    {
+      "idx": 38,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "接下来无论发生什么事，你都得让所有人待在座位上。千万不能乱，一乱事情就复杂了。",
+          "offscreen": false
+        }
+      ],
+      "narration": "接下来无论发生什么事，你都得让所有人待在座位上。千万不能乱，一乱事情就复杂了。",
+      "duration_sec": 5.3,
+      "action": "指向座椅，手掌下压，横手拦住过道",
+      "action_end": "横手拦住过道",
+      "action_en": "Medium shot. At eye level from the right, Yang Jian points to the seats. Presses his palm down. Bars the aisle with his arm.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [],
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "scene_id": "LOC_CABIN",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "摇",
+      "layer": "outer",
+      "audio_sec": 5.096009,
+      "planned_sec": 5.11,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.7,
+          "action_en": "At eye level from the right, Yang Jian points to the seats."
+        },
+        {
+          "start": 1.7,
+          "end": 3.41,
+          "action_en": "Presses his palm down."
+        },
+        {
+          "start": 3.41,
+          "end": 5.11,
+          "action_en": "Bars the aisle with his arm."
+        }
+      ]
+    },
+    {
+      "idx": 39,
+      "lines": [
+        {
+          "speaker": "王东",
+          "text": "那要是再有人死呢？",
+          "offscreen": false
+        },
+        {
+          "speaker": "杨间",
+          "text": "乱起来就不会死人吗？飞机就这么大，那东西要杀人，你能跑到哪儿去？",
+          "offscreen": true
+        }
+      ],
+      "narration": "那要是再有人死呢？乱起来就不会死人吗？飞机就这么大，那东西要杀人，你能跑到哪儿去？",
+      "duration_sec": 5.5,
+      "action": "王东追问，扭头找出口，垂下肩膀",
+      "action_end": "垂下肩膀",
+      "action_en": "Medium close-up. At eye level from the aisle side, Wang Dong leans forward. Searches for an exit. Drops his shoulders.",
+      "composition_en": "Single subject centered, unobstructed face.",
+      "characters": [
+        "王东"
+      ],
+      "extras": [
+        "杨间（画外）"
+      ],
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "scene_id": "LOC_CABIN",
+      "wardrobe_ids": [
+        "王东"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "推",
+      "layer": "outer",
+      "audio_sec": 6.615646,
+      "planned_sec": 6.63,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.21,
+          "action_en": "At eye level from the aisle side, Wang Dong leans forward."
+        },
+        {
+          "start": 2.21,
+          "end": 4.42,
+          "action_en": "Searches for an exit."
+        },
+        {
+          "start": 4.42,
+          "end": 6.63,
+          "action_en": "Drops his shoulders."
+        }
+      ]
+    },
+    {
+      "idx": 40,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "只有维持正常的秩序，我才能尽快解决它。大家一慌，只会耽误我办事。跟我去转一转。",
+          "offscreen": false
+        }
+      ],
+      "narration": "只有维持正常的秩序，我才能尽快解决它。大家一慌，只会耽误我办事。跟我去转一转。",
+      "duration_sec": 5.2,
+      "action": "杨间放下手，招手迈步，王东跟上",
+      "action_end": "王东跟上",
+      "action_en": "Medium shot. From a low angle facing aft, Yang Jian lowers his arm on the left. Beckons and strides forward. Wang Dong follows on the right.",
+      "composition_en": "Yang Jian on the left, Wang Dong on the right.",
+      "characters": [
+        "杨间",
+        "王东"
+      ],
+      "extras": [],
+      "location": "飞机客舱",
+      "location_id": "LOC_CABIN",
+      "scene_id": "LOC_CABIN",
+      "wardrobe_ids": [
+        "杨间",
+        "王东"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "跟",
+      "layer": "outer",
+      "audio_sec": 5.192834,
+      "planned_sec": 5.2,
+      "visual_prompt": "",
+      "expected_person_count": 2,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 1.73,
+          "action_en": "From a low angle facing aft, Yang Jian lowers his arm on the left."
+        },
+        {
+          "start": 1.73,
+          "end": 3.47,
+          "action_en": "Beckons and strides forward."
+        },
+        {
+          "start": 3.47,
+          "end": 5.2,
+          "action_en": "Wang Dong follows on the right."
+        }
+      ]
+    }
+  ]
+}

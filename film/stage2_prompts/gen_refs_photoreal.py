@@ -31,6 +31,7 @@ PEOPLE = {
     "雷电法王": "a Chinese male doctor in his thirties, white coat, short black hair, tired eyes, hospital badge",
     "鬼婴": "a newborn-sized infant ghost, waxy grey-white skin, sunken black eye sockets with no pupils, dark purple lips, sparse thin black hair, emaciated curled body, stiff limbs, wrapped in a tattered dark cloth, no blood, no gore, cold white side light, horror atmosphere",
     "赵强": "an 18-year-old Chinese young man, round face, buzz cut, small single-lidded eyes, flat nose bridge, thick lips, wheat skin, blue and white school uniform, honest simple expression",
+    "王东": "tight head and shoulders portrait, textured skin, one Chinese man aged 36, squared jaw, deep set eyes, black buzz cut, clean shaven, plain solid midnight navy long sleeve buttoned cotton dress shirt, pointed collar, slim black tie, smooth uninterrupted dark fabric across chest and shoulders, minimal formal attire, sharply focused crisp fabric weave and skin texture, hard rim light",
 }
 
 client = ComfyUIClient("127.0.0.1:8188")
@@ -48,7 +49,7 @@ for name, desc in PEOPLE.items():
         unet_name="z_image_turbo_bf16.safetensors",
         clip_name="qwen_3_4b.safetensors",
         vae_name="Z-image-vae.safetensors",
-        width=1024, height=1024, seed=20261030, steps=8, cfg=1.0,
+        width=1024, height=1024, seed=20261041 if name == "王东" else 20261030, steps=8, cfg=1.0,
         filename_prefix="ref_v2",
     )
     try:
@@ -71,7 +72,3 @@ for name, desc in PEOPLE.items():
             print("[FAIL]", name)
     except Exception as e:
         print("[ERR]", name, str(e)[:120])
-
-
-
-

@@ -1,0 +1,28 @@
+# P0–P9 视觉回归表
+
+在工作区执行 python -m film selfcheck。标「静」的项目检查代码或当前 201 数据，其余需回放或人工对照。路径相对 film，编译器指 stage2_prompts/compile.py，渲染器指 stage3_video/render.py。
+
+现象 | 原因 | 处理 | 位置 | 回归用例
+---|---|---|---|---
+旁白漏句 | 拆镜截断 | 拼回原文核对 | stage2_prompts/storyboard.py | check 201
+镜号错位 | 开场一拆三 | 按现表编号 | continuity_bible.json | 静 S1–38
+首帧抢动作 | 自动拾取旧图 | 显式开关 | 渲染器 | 静 默认关
+首帧偏移 | 从一计数 | 从零开始 | 渲染器 | 静 index 0
+身份漂移或多疤 | 放大参考 | 默认 match | 渲染器 | 静 参数
+中文混入 | 动作回退 | 拦截非英文 | 编译器 validate | 静 全镜
+长提示漏检 | 两端阈值不同 | 共用 validate | stage4_finish/preflight.py、渲染器 | 静 边界
+参考为空 | 键名不同 | 同步双别名 | 编译器 | 静 refs
+角色消失 | 缺基准图 | 逐人核对路径 | stage2_prompts/assets.py | 静 双人镜
+图号悬空 | 删除定场图 | 核对编号和绑定 | 编译器 | 静 Picture
+重试换脸 | 缩减参考 | 仅缩帧 | 渲染器 | 静 三次 refs
+画面僵住 | 构图覆盖动作 | 保留分段动作 | 编译器 | 静 S1–3
+贴纸文字 | 随机伪影 | 评分换种 | stage4_finish/artifacts.py | P1_artifacts.md 样本
+误重试 | 推镜也有运动 | 运动单独复核 | 渲染器 choose_seed | 回放推镜
+多人入画 | 背景人误算 | 对照人数与豁免 | stage4_finish/people.py | S9 与 S6
+背景漂移 | 家具未锁 | 按景绑定 | stage4_finish/background.py、编译器 | 比对 S1、4
+桌子变色 | 缺外观 | 锁浅木薄金属腿 | continuity.py | 静 蓝桌冲突
+特写多物 | 全景锚点泄漏 | 按可见性过滤 | continuity.py | 静 S6
+手机换手 | 动作未指侧 | 锁右手右耳 | continuity.py | 静 左耳冲突
+书变色 | 逐镜独立描述 | 共用书 ID | continuity_bible.json | 对比 S20、31
+胸牌复现 | 卡片带字 | 标记复核 | asset_check.py | asset-check 三张新卡
+无法复盘 | 选种与工作流分离 | 镜号和 seed 联查 | common/records.py、渲染器 | 静 38 份记录

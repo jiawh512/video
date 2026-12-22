@@ -37,6 +37,7 @@ PLATES = {
     "LOC_DOCTOR_DOOR": "a residential apartment front door at night seen from inside, door chain, peephole, dim hallway light leaking under the door, worn paint, no people",
     "LOC_DOCTOR_LIVING": "a small Chinese apartment living room at night, sofa, coffee table, TV off, one ceiling light, closed bedroom door in the background, no people",
     "LOC_GHOST_DOMAIN": "a pitch-dark interior with no visible light source, barely visible wet cement walls and a grey concrete floor, thick shadow swallowing the edges, cold damp texture, faint wet reflection on the wall",
+    "LOC_AFT_LAV": "Vacant minimalist aircraft interior, straight on view of a single seamless blank ivory folding door with a simple silver handle on right, smooth pristine blank ivory curved walls, narrow navy carpet, soft overhead light, empty space",
 }
 
 client = ComfyUIClient("127.0.0.1:8188")

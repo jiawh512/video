@@ -85,6 +85,12 @@ def main(argv):
         print(__doc__)
         return 0
     cmd, rest = argv[0], argv[1:]
+    if cmd == "asset-check":
+        from . import asset_check
+        return asset_check.main(rest)
+    if cmd == "selfcheck":
+        from . import selfcheck
+        return selfcheck.main()
     if cmd == "check":
         return cmd_check(rest or ["all"])
     if cmd == "assets" or cmd == "refs":

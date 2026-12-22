@@ -80,6 +80,7 @@ LOCATION_ANCHORS = {
 }
 
 SCENE_EN = {
+    "LOC_AFT_LAV": "the aft aircraft lavatory vestibule",
     "LOC_ER_ROOM": "a hospital examination room",
     "LOC_CORRIDOR_HOSPITAL": "a hospital corridor",
     "LOC_AIRPORT": "an airport terminal hall",
@@ -148,7 +149,7 @@ def load_canon(path: str = CANON_PATH) -> dict:
 
 
 PROMPT_MIN, PROMPT_MAX = 300, 4000
-CAST_EN = {"杨间": "Yang Jian", "医生": "the doctor", "安检员": "the security officer", "万德路": "Wan Delu"}
+CAST_EN = {"王东": "Wang Dong", "杨间": "Yang Jian", "医生": "the doctor", "安检员": "the security officer", "万德路": "Wan Delu"}
 
 
 def _blocking(names, action):
@@ -185,6 +186,11 @@ def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bo
     if not plate:
         gaps.append(f"定场图未匹配（{plate_key}）")
 
+    annotated = "scene_id" in shot
+    if annotated:
+        from ..continuity import constraints, wardrobe
+        environment, props = constraints(shot, gaps)
+
     # 3) 角色正典（逐字）
     cast = [c for c in (shot.get("characters") or []) if assets.needs_ref(c)]
     refs, definitions, retention, names = [], [], [], []
@@ -198,6 +204,8 @@ def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bo
         names.append(key)
         i = len(refs)
         text = canon.get(key) or canon.get(name)
+        if annotated:
+            text = wardrobe(shot, key, text)
         if not text or not text.isascii():
             gaps.append(f"角色「{name}」缺英文正典外形")
             text = "the referenced person"
@@ -212,20 +220,22 @@ def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bo
         refs.append({"role": "plate", "path": plate})
         i = len(refs)
         definitions.append(f"<Subject {i}> is {scene} in <Picture {i}>.")
-        anchors = LOCATION_ANCHORS.get(shot.get("location_id"))
+        anchors = environment if annotated else LOCATION_ANCHORS.get(shot.get("location_id"))
         if anchors:
             setting = re.sub(r"^(a|an|the) ", "", scene)
             retention.append(
                 f"<Subject {i}> partially_preserved: The exact same {setting} as <Picture {i}>. "
                 f"Preserve {anchors}. Only camera position, framing and perspective may change. "
                 "Do not introduce new furniture, windows or wall decorations.")
-            for prop in PROP_ANCHORS.get(shot.get("location_id"), ()):
+            for prop in () if annotated else PROP_ANCHORS.get(shot.get("location_id"), ()):
                 retention[-1] += (
                     f" {prop['name'].capitalize()} continuity ({prop['when']} only): "
                     f"{prop['appearance']} {prop['forbidden']}")
         else:
             retention.append(f"<Subject {i}> partially_preserved: keep architecture, furnishings, palette and lighting. Camera position and composition may change.")
 
+    if annotated:
+        retention.extend(props)
     composition = (shot.get("composition_en") or "").strip()
     beats = [] if still else shot.get("motion_beats") or []
     action = (shot.get("action_en") or "").strip()
@@ -346,6 +356,8 @@ def validate(pack: dict, shot: dict) -> list[str]:
         if not any(line.startswith(f"<Subject {i}> is ") and f"<Picture {i}>" in line
                    for line in prompt.splitlines()):
             issues.append(f"参考图 {i} 未绑定")
+    if not prompt.isascii():
+        issues.append("prompt 非英文 ASCII")
     if not PROMPT_MIN <= len(prompt) <= PROMPT_MAX:
         issues.append(f"prompt 长度异常（{len(prompt)} 字符）")
     if "no anime" not in prompt:
