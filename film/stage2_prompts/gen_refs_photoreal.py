@@ -34,6 +34,7 @@ PEOPLE = {
     "王东": "tight head and shoulders portrait, textured skin, one Chinese man aged 36, squared jaw, deep set eyes, black buzz cut, clean shaven, plain solid midnight navy long sleeve buttoned cotton dress shirt, pointed collar, slim black tie, smooth uninterrupted dark fabric across chest and shoulders, minimal formal attire, sharply focused crisp fabric weave and skin texture, hard rim light",
 }
 
+PEOPLE.update({'墨镜女乘客': 'Chinese woman aged 29, angular cheekbones, blunt black bob, plain rust red knit sweater, dark sunglasses resting on top of her head, visible eyes, sharp focus, detailed skin pores, crisp fabric texture', '男乘客': 'Chinese man aged 42, broad round face, short wavy black hair, thick eyebrows, dark green polo shirt, sharp focus, detailed skin pores, crisp fabric texture'})
 client = ComfyUIClient("127.0.0.1:8188")
 if not client.is_server_running():
     print("[FAIL] ComfyUI 未运行")

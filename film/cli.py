@@ -85,6 +85,9 @@ def main(argv):
         print(__doc__)
         return 0
     cmd, rest = argv[0], argv[1:]
+    if cmd == "bible-merge":
+        from . import bible_merge
+        return bible_merge.main(rest)
     if cmd == "refvideo":
         from . import refvideo
         return refvideo.main(rest)
@@ -115,6 +118,9 @@ def main(argv):
     if cmd == "qc":
         from .stage4_finish import qc_auto
         return qc_auto.main(rest)
+    if cmd == "identity":
+        from .stage4_finish import identity
+        return identity.main(rest)
     if cmd == "archive":
         from .stage4_finish import archive
         return archive.main(rest)

@@ -107,4 +107,18 @@ def main():
         f.write_text("|S1|1|2|人数REVIEW|背景行人|2026-12-22|甲|人工豁免|\n"
                      "|S2|1|2|人数REVIEW|待复核|2026-12-22|甲|人工豁免|",encoding="utf8")
         check("逐项豁免拒绝占位", approvals(f) == {("S1","1","2","人数REVIEW")})
+    from .bible_merge import main as merge
+    with TemporaryDirectory() as tmp:
+        book, rows = Path(tmp)/"test.json", Path(tmp)/"rows.json"
+        original = b'{"props":{"phone":{"count":1,"lock":true}},"wardrobes":{},"scenes":{}}'
+        book.write_bytes(original)
+        rows.write_bytes(b'[{"chapter":201,"category":"prop","id":"phone","field":"count","value":2,"from_frames":["test"],"note":"test"}]')
+        args = ["201","--approvals",str(rows)]
+        merge(args,book)
+        dry = book.read_bytes() == original
+        merge(args+["--apply"],book)
+        import json as codec
+        prop = codec.loads(book.read_bytes())["props"]["phone"]
+        merge(["201","--undo",str(next(Path(tmp).glob("*.bak-*"))),"--apply"],book)
+        check("bible-merge", dry and prop["count"]==2 and prop["lock"] and prop["approved"]["count"]["approved"] and book.read_bytes()==original)
     return int(bool(failures))

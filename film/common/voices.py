@@ -17,6 +17,8 @@ VOICES = {
     "女声": os.path.join(BASE, "refs", "voice_09.wav"),   # 220Hz 空姐/地勤/安检
 }
 VOICES.update({"王东": os.path.join(BASE,"refs","voice_05.wav"), **{k: VOICES["女声"] for k in ("总部女声","空姐","女乘客")}})
+VOICES["男乘客"] = os.path.join(BASE,"refs","voice_12.wav")
+VOICES["墨镜女乘客"] = VOICES["女声"]
 DEFAULT = "旁白"
 
 

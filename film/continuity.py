@@ -13,6 +13,21 @@ CONFLICTS = {
 }
 
 
+def apply_states(chapter, shots):
+    states = BIBLE.get("shot_states", {}).get(str(chapter), {})
+    for shot in shots:
+        for key, entry in states.get(str(shot["idx"]), {}).items():
+            refs = shot.setdefault("prop_refs", [])
+            ref = next((r for r in refs if r["id"] == key), None)
+            if ref is None:
+                ref = dict(id=key, holder=BIBLE["props"][key]["owner"], visibility=False)
+                refs.append(ref)
+            pos = entry["state"]
+            ref.update(state="calling" if pos.endswith("ear") else "held",
+                       position=pos, hand="left" if "left" in pos else "right",
+                       approved=entry["approved"]["state"])
+
+
 def constraints(shot, gaps):
     scene = BIBLE["scenes"].get(shot["scene_id"])
     if not scene or shot["scene_id"] != shot.get("location_id"):
@@ -30,7 +45,7 @@ def constraints(shot, gaps):
             gaps.append(f"{key} 未登记、重复或状态非法")
             continue
         seen.add(key)
-        if key == "phone" and prop["lock"] and (
+        if key == "phone" and prop["lock"] and not ref.get("approved") and (
             ref["hand"] != "right" or ref["holder"] != prop["owner"]
             or (ref["state"] == "calling" and ref["position"] != "right ear")
         ):

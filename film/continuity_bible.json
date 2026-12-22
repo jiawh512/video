@@ -86,7 +86,8 @@
       "owner": "Wan Delu",
       "count": 1,
       "states": [
-        "drawing"
+        "drawing",
+        "lit"
       ],
       "lock": true,
       "visible_in": [
@@ -221,14 +222,24 @@
     },
     "sidearm": {
       "id": "sidearm",
-      "appearance": "matte black compact pistol",
+      "appearance": "compact pistol with a bright yellow body and black grip",
       "owner": "Yang Jian",
       "count": 1,
       "states": [
         "handover"
       ],
       "lock": true,
-      "visible_in": []
+      "visible_in": [],
+      "approved": {
+        "appearance": {
+          "approved": true,
+          "chapter": 202,
+          "from_frames": [
+            "ref_frames/22_c.jpg"
+          ],
+          "note": "P13 参考事实，制作上是写实改编、可微调。"
+        }
+      }
     },
     "gc_file": {
       "id": "gc_file",
@@ -240,6 +251,18 @@
       ],
       "lock": true,
       "visible_in": []
+    },
+    "shades": {
+      "id": "shades",
+      "appearance": "dark sunglasses",
+      "owner": "woman in red",
+      "count": 1,
+      "states": [
+        "lifted",
+        "resting"
+      ],
+      "visible_in": [],
+      "lock": true
     }
   },
   "wardrobes": {
@@ -269,9 +292,20 @@
     },
     "王东": {
       "identity": "Chinese aviation police officer in his mid thirties, square jaw, deep set eyes, short black buzz cut, clean shaven",
-      "outfit": "Plain midnight navy uniform shirt and black tie, no insignia, badge or lettering.",
+      "outfit": "Blue uniform shirt with shoulder epaulettes, navy tie and a peaked cap with a badge.",
       "shoes": null,
-      "lock": true
+      "lock": true,
+      "approved": {
+        "outfit": {
+          "approved": true,
+          "chapter": 202,
+          "from_frames": [
+            "ref_frames/12_b.jpg",
+            "ref_frames/22_c.jpg"
+          ],
+          "note": "P13 参考事实，制作上是写实改编、可微调。"
+        }
+      }
     }
   },
   "episode_props": {
@@ -318,6 +352,400 @@
         22
       ],
       "gc_file": []
+    },
+    "203": {
+      "phone": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "shades": [
+        3,
+        5,
+        9,
+        12,
+        39
+      ],
+      "wan_phone": [
+        29,
+        30
+      ],
+      "aft_door": [
+        31,
+        32
+      ]
+    }
+  },
+  "shot_states": {
+    "201": {
+      "8": {
+        "phone": {
+          "state": "left ear",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 201,
+              "from_frames": [
+                "ref_frames/08_b.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "9": {
+        "phone": {
+          "state": "left ear",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 201,
+              "from_frames": [
+                "ref_frames/09_b.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "12": {
+        "phone": {
+          "state": "left ear",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 201,
+              "from_frames": [
+                "ref_frames/12_c.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "13": {
+        "phone": {
+          "state": "left ear",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 201,
+              "from_frames": [
+                "ref_frames/13_b.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "14": {
+        "phone": {
+          "state": "left ear",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 201,
+              "from_frames": [
+                "ref_frames/14_b.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "15": {
+        "phone": {
+          "state": "left ear",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 201,
+              "from_frames": [
+                "ref_frames/15_b.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "16": {
+        "phone": {
+          "state": "right ear",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 201,
+              "from_frames": [
+                "ref_frames/16_c.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "37": {
+        "phone": {
+          "state": "right ear",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 201,
+              "from_frames": [
+                "ref_frames/37_b.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "38": {
+        "phone": {
+          "state": "right ear",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 201,
+              "from_frames": [
+                "ref_frames/38_b.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      }
+    },
+    "202": {
+      "9": {
+        "phone": {
+          "state": "right ear",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 202,
+              "from_frames": [
+                "ref_frames/09_a.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "10": {
+        "phone": {
+          "state": "right ear",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 202,
+              "from_frames": [
+                "ref_frames/10_b.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "17": {
+        "phone": {
+          "state": "left ear",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 202,
+              "from_frames": [
+                "ref_frames/17_b.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "18": {
+        "phone": {
+          "state": "left ear",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 202,
+              "from_frames": [
+                "ref_frames/18_b.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "19": {
+        "phone": {
+          "state": "left ear",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 202,
+              "from_frames": [
+                "ref_frames/19_a.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "24": {
+        "phone": {
+          "state": "raised left hand",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 202,
+              "from_frames": [
+                "ref_frames/24_b.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "25": {
+        "phone": {
+          "state": "raised left hand",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 202,
+              "from_frames": [
+                "ref_frames/25_b.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "26": {
+        "phone": {
+          "state": "raised left hand",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 202,
+              "from_frames": [
+                "ref_frames/26_b.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "27": {
+        "phone": {
+          "state": "raised left hand",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 202,
+              "from_frames": [
+                "ref_frames/27_b.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "28": {
+        "phone": {
+          "state": "raised left hand",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 202,
+              "from_frames": [
+                "ref_frames/28_b.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "29": {
+        "phone": {
+          "state": "raised left hand",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 202,
+              "from_frames": [
+                "ref_frames/29_b.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "30": {
+        "phone": {
+          "state": "raised left hand",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 202,
+              "from_frames": [
+                "ref_frames/30_b.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "31": {
+        "phone": {
+          "state": "raised left hand",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 202,
+              "from_frames": [
+                "ref_frames/31_b.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "32": {
+        "phone": {
+          "state": "raised left hand",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 202,
+              "from_frames": [
+                "ref_frames/32_b.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      },
+      "33": {
+        "phone": {
+          "state": "raised left hand",
+          "approved": {
+            "state": {
+              "approved": true,
+              "chapter": 202,
+              "from_frames": [
+                "ref_frames/33_b.jpg"
+              ],
+              "note": "P13 参考事实，制作上是写实改编、可微调。"
+            }
+          }
+        }
+      }
     }
   }
 }

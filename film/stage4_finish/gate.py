@@ -79,6 +79,16 @@ def main(argv):
         print("NOT READY 缺记录或格式错误", exc)
         return 1
     blocked, pending = [], []
+    id_rows, id_note = {}, None
+    id_path = root / "identity_latest.json"
+    if id_path.exists():
+        try:
+            ident = json.loads(id_path.read_text(encoding="utf8"))
+            id_rows = {int(s["idx"]): s for s in ident.get("shots", [])}
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            id_note = f"人物一致性记录格式错误 {exc}"
+    else:
+        id_note = f"人物一致性未测（python -m film identity {ch} --save）"
     for shot in shots:
         i = int(shot["idx"])
         try:
@@ -86,12 +96,21 @@ def main(argv):
             seed, fatal, review, info = evaluate(ch, root, shot, r)
             print(f"S{i} {info}")
             remaining = [x for x in review if (f"S{i}", seed, str(r["stamp"]), x) not in ok]
+            ist = id_rows.get(i, {}).get("status") if id_rows else None
+            if ist == "REVIEW":
+                issue = "人物一致性REVIEW"
+                if (f"S{i}", seed, str(r["stamp"]), issue) not in ok:
+                    detail = "；".join((id_rows[i].get("issues") or [])[:1])
+                    remaining.append(issue + ("（" + detail + "）" if detail else ""))
+                    print(f"S{i} 人物一致性 REVIEW {id_rows[i].get('per_char', {})}")
             if remaining:
                 pending.append(f"S{i} " + "、".join(remaining))
             if fatal:
                 blocked.append(f"S{i} " + "、".join(fatal))
         except (OSError, KeyError, TypeError, ValueError, AttributeError) as exc:
             blocked.append(f"S{i} 缺记录或格式错误 {exc}")
+    if id_note:
+        pending.append(id_note)
     print("硬阻断", *blocked, sep="\n")
     print("待复核清单", *pending, sep="\n")
     print("NOT READY" if blocked or pending else "READY",

@@ -149,7 +149,7 @@ def load_canon(path: str = CANON_PATH) -> dict:
 
 
 PROMPT_MIN, PROMPT_MAX = 300, 4000
-CAST_EN = {"王东": "Wang Dong", "杨间": "Yang Jian", "医生": "the doctor", "安检员": "the security officer", "万德路": "Wan Delu"}
+CAST_EN = {"墨镜女乘客":"the woman in red", "男乘客":"the man in green", "王东": "Wang Dong", "杨间": "Yang Jian", "医生": "the doctor", "安检员": "the security officer", "万德路": "Wan Delu"}
 
 
 def _blocking(names, action):
@@ -239,6 +239,12 @@ def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bo
     composition = (shot.get("composition_en") or "").strip()
     beats = [] if still else shot.get("motion_beats") or []
     action = (shot.get("action_en") or "").strip()
+    if any(r.get("id") == "phone" and r.get("approved") and
+           r["position"] == "raised left hand" for r in shot.get("prop_refs", [])):
+        # Keep the archived action intact while compiling the approved pose.
+        old, new = "Raises his phone to his right ear", "Raises his phone in his left hand"
+        action = action.replace(old, new)
+        beats = [dict(b, action_en=b.get("action_en", "").replace(old, new)) for b in beats]
     source = "action_en"
     if still and composition:
         action, source = composition, "composition_en"

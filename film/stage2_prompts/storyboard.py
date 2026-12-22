@@ -26,12 +26,15 @@ PERSON_NOUNS = ('胖子', '万德路', '乘客', '邻座', '安检员', '接机'
 REQUIRED_FIELDS = ["idx", "narration", "location", "characters", "layer", "visual_prompt"]
 
 
-def load(chapter: int):
+def load(chapter: int, *, overlays=True):
     p = paths.CHAPTER_STORY.get(chapter)
     if not p or not os.path.exists(p):
         raise FileNotFoundError(f"第 {chapter} 章分镜表不存在: {p}")
     with open(p, encoding="utf-8") as f:
         data = json.load(f)
+    from ..continuity import apply_states
+    if overlays:
+        apply_states(chapter, data["shots"])
     return data, p
 
 
@@ -65,7 +68,7 @@ def fix_durations(chapter: int, write: bool = False):
     落在 SHOT_MIN_SEC–SHOT_MAX_SEC 之外的**不改**：那是旁白需要再切分，
     不是改时长字段能修的；硬写只会让数据说谎。
     """
-    data, path = load(chapter)
+    data, path = load(chapter, overlays=False)
     todo, skipped = [], []
     for s in data.get("shots", []):
         chars = hanzi(s.get("narration", ""))
