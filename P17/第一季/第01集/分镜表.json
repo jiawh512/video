@@ -1,0 +1,2012 @@
+{
+  "chapter": 301,
+  "title": "第一季 第01集 敲门声",
+  "source": "BV1WTUrz8Ejq P1",
+  "shots": [
+    {
+      "idx": 1,
+      "lines": [
+        {
+          "speaker": "旁白",
+          "text": "五浊恶世，地狱已空。厉鬼复苏，人间如狱。",
+          "offscreen": true,
+          "audio_sec": 2.693
+        }
+      ],
+      "narration": "五浊恶世，地狱已空。厉鬼复苏，人间如狱。",
+      "duration_sec": 2.4,
+      "action": "踩过水面，停在灯下",
+      "action_end": "停在灯下",
+      "action_en": "Medium shot. Yang Jian takes one step splashing shallow water. Yang Jian plants both feet under the light and stands still.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "旁白（画外）"
+      ],
+      "location": "教学楼走廊",
+      "location_id": "LOC_S1_HALL",
+      "scene_id": "LOC_S1_HALL",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 2.823673,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Yang Jian takes one step splashing shallow water."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Yang Jian plants both feet under the light and stands still."
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "我叫杨间，生在这个令人绝望的灵异时代。",
+          "offscreen": true,
+          "audio_sec": 2.418
+        }
+      ],
+      "narration": "我叫杨间，生在这个令人绝望的灵异时代。",
+      "duration_sec": 2.6,
+      "action": "抬头，迎向冷光",
+      "action_end": "迎向冷光",
+      "action_en": "Medium close-up. Yang Jian lifts his chin. Yang Jian turns into the cold light.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "杨间（画外）"
+      ],
+      "location": "教学楼走廊",
+      "location_id": "LOC_S1_HALL",
+      "scene_id": "LOC_S1_HALL",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 2.548707,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Yang Jian lifts his chin."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Yang Jian turns into the cold light."
+        }
+      ]
+    },
+    {
+      "idx": 3,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "鬼已经出现了。可神，又在哪里？",
+          "offscreen": true,
+          "audio_sec": 2.029
+        }
+      ],
+      "narration": "鬼已经出现了。可神，又在哪里？",
+      "duration_sec": 1.8,
+      "action": "擦开水雾，贴近玻璃",
+      "action_end": "贴近玻璃",
+      "action_en": "Close-up. Yang Jian wipes fog off a wet glass pane with his right palm. Yang Jian lowers his hand and leans close to the clear patch.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "杨间（画外）"
+      ],
+      "location": "教学楼走廊",
+      "location_id": "LOC_S1_HALL",
+      "scene_id": "LOC_S1_HALL",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "特写",
+      "camera_move": "推",
+      "layer": "outer",
+      "audio_sec": 2.159864,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Yang Jian wipes fog off a wet glass pane with his right palm."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Yang Jian lowers his hand and leans close to the clear patch."
+        }
+      ]
+    },
+    {
+      "idx": 4,
+      "lines": [
+        {
+          "speaker": "旁白",
+          "text": "一次次撞上厉鬼，我掌握的力量越来越强。",
+          "offscreen": true,
+          "audio_sec": 2.593
+        }
+      ],
+      "narration": "一次次撞上厉鬼，我掌握的力量越来越强。",
+      "duration_sec": 2.6,
+      "action": "握紧手掌，抬起拳头",
+      "action_end": "抬起拳头",
+      "action_en": "Medium shot. Yang Jian curls his fingers. Yang Jian raises his fist.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "旁白（画外）"
+      ],
+      "location": "教学楼走廊",
+      "location_id": "LOC_S1_HALL",
+      "scene_id": "LOC_S1_HALL",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 2.723175,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Yang Jian curls his fingers."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Yang Jian raises his fist."
+        }
+      ]
+    },
+    {
+      "idx": 5,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "可我的路终有尽头，这世上还剩多少希望？",
+          "offscreen": true,
+          "audio_sec": 2.53
+        }
+      ],
+      "narration": "可我的路终有尽头，这世上还剩多少希望？",
+      "duration_sec": 2.6,
+      "action": "扶墙，垂下肩膀",
+      "action_end": "垂下肩膀",
+      "action_en": "Medium close-up. Yang Jian plants his right palm flat against the corridor wall beside him. Yang Jian keeps his hand on the wall and slumps his shoulders.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "杨间（画外）"
+      ],
+      "location": "教学楼走廊",
+      "location_id": "LOC_S1_HALL",
+      "scene_id": "LOC_S1_HALL",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 2.660181,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Yang Jian plants his right palm flat against the corridor wall beside him."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Yang Jian keeps his hand on the wall and slumps his shoulders."
+        }
+      ]
+    },
+    {
+      "idx": 6,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "既然世界无神，那我就造一位人间之神。",
+          "offscreen": true,
+          "audio_sec": 2.396
+        }
+      ],
+      "narration": "既然世界无神，那我就造一位人间之神。",
+      "duration_sec": 2.4,
+      "action": "直起身，抬眼",
+      "action_end": "抬眼",
+      "action_en": "Close-up. Yang Jian straightens his neck. Yang Jian raises his eyes.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "杨间（画外）"
+      ],
+      "location": "教学楼走廊",
+      "location_id": "LOC_S1_HALL",
+      "scene_id": "LOC_S1_HALL",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "特写",
+      "camera_move": "推",
+      "layer": "outer",
+      "audio_sec": 2.526122,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Yang Jian straightens his neck."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Yang Jian raises his eyes."
+        }
+      ]
+    },
+    {
+      "idx": 7,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "等黑水翻涌，众生在苦难中喊出你的名字，",
+          "offscreen": true,
+          "audio_sec": 2.517
+        }
+      ],
+      "narration": "等黑水翻涌，众生在苦难中喊出你的名字，",
+      "duration_sec": 2.6,
+      "action": "跨过倒影，伸手",
+      "action_end": "伸手",
+      "action_en": "Medium shot. Yang Jian steps over a dark reflection. Yang Jian extends his arm.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "杨间（画外）"
+      ],
+      "location": "教学楼走廊",
+      "location_id": "LOC_S1_HALL",
+      "scene_id": "LOC_S1_HALL",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 2.647211,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Yang Jian steps over a dark reflection."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Yang Jian extends his arm."
+        }
+      ]
+    },
+    {
+      "idx": 8,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "你就显化于世，驱鬼除恶，救人扬善。",
+          "offscreen": true,
+          "audio_sec": 2.51
+        }
+      ],
+      "narration": "你就显化于世，驱鬼除恶，救人扬善。",
+      "duration_sec": 2.1,
+      "action": "张开掌心，转向门口",
+      "action_end": "转向门口",
+      "action_en": "Medium close-up. Yang Jian opens his palm. Yang Jian turns toward the doorway.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "杨间（画外）"
+      ],
+      "location": "教学楼走廊",
+      "location_id": "LOC_S1_HALL",
+      "scene_id": "LOC_S1_HALL",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 2.640816,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Yang Jian opens his palm."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Yang Jian turns toward the doorway."
+        }
+      ]
+    },
+    {
+      "idx": 9,
+      "lines": [
+        {
+          "speaker": "班主任",
+          "text": "同学们，今晚的自习改上安全课。掌声欢迎周先生。",
+          "offscreen": true,
+          "audio_sec": 3.722
+        }
+      ],
+      "narration": "同学们，今晚的自习改上安全课。掌声欢迎周先生。",
+      "duration_sec": 3.0,
+      "action": "坐直，拍手",
+      "action_end": "拍手",
+      "action_en": "Medium shot. Yang Jian sits upright at his desk. Yang Jian claps twice.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "班主任（画外）"
+      ],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "推",
+      "layer": "outer",
+      "audio_sec": 3.852381,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Yang Jian sits upright at his desk."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Yang Jian claps twice."
+        }
+      ]
+    },
+    {
+      "idx": 10,
+      "lines": [
+        {
+          "speaker": "周正",
+          "text": "大家好，我叫周正，是大昌市的负责人。",
+          "offscreen": false,
+          "audio_sec": 3.538
+        }
+      ],
+      "narration": "大家好，我叫周正，是大昌市的负责人。",
+      "duration_sec": 2.3,
+      "action": "走上讲台，转身",
+      "action_end": "转身",
+      "action_en": "Medium shot. Zhou Zheng steps onto the platform. Zhou Zheng turns to face the class.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "周正（第一季）"
+      ],
+      "extras": [],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "周正（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 3.668571,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Zhou Zheng steps onto the platform."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Zhou Zheng turns to face the class."
+        }
+      ]
+    },
+    {
+      "idx": 11,
+      "lines": [
+        {
+          "speaker": "周正",
+          "text": "很高兴，今天还能活着站在这里，给你们讲课。",
+          "offscreen": false,
+          "audio_sec": 3.811
+        }
+      ],
+      "narration": "很高兴，今天还能活着站在这里，给你们讲课。",
+      "duration_sec": 2.7,
+      "action": "扶住桌沿，勉强抬头",
+      "action_end": "勉强抬头",
+      "action_en": "Medium close-up. Zhou Zheng grips the desk edge. Zhou Zheng lifts his weary head.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "周正（第一季）"
+      ],
+      "extras": [],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "周正（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 3.941769,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Zhou Zheng grips the desk edge."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Zhou Zheng lifts his weary head."
+        }
+      ]
+    },
+    {
+      "idx": 12,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "这人给我的感觉，比那张照片还要可怕。",
+          "offscreen": true,
+          "audio_sec": 2.069
+        }
+      ],
+      "narration": "这人给我的感觉，比那张照片还要可怕。",
+      "duration_sec": 2.4,
+      "action": "缩回下巴，眯眼",
+      "action_end": "眯眼",
+      "action_en": "Close-up. Yang Jian draws his chin back. Yang Jian narrows his eyes.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "杨间（画外）"
+      ],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "特写",
+      "camera_move": "推",
+      "layer": "outer",
+      "audio_sec": 2.200091,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Yang Jian draws his chin back."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Yang Jian narrows his eyes."
+        }
+      ]
+    },
+    {
+      "idx": 13,
+      "lines": [
+        {
+          "speaker": "旁白",
+          "text": "他眼里全是血丝，眼珠转起来，像两颗灰暗的玻璃珠。",
+          "offscreen": true,
+          "audio_sec": 3.151
+        }
+      ],
+      "narration": "他眼里全是血丝，眼珠转起来，像两颗灰暗的玻璃珠。",
+      "duration_sec": 3.2,
+      "action": "眼珠横移，缓慢眨眼",
+      "action_end": "缓慢眨眼",
+      "action_en": "Close-up. Zhou Zheng shifts his bloodshot eyes sideways. Zhou Zheng blinks slowly.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "周正（第一季）"
+      ],
+      "extras": [
+        "旁白（画外）"
+      ],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "周正（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "特写",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 3.281678,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Zhou Zheng shifts his bloodshot eyes sideways."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Zhou Zheng blinks slowly."
+        }
+      ]
+    },
+    {
+      "idx": 14,
+      "lines": [
+        {
+          "speaker": "周正",
+          "text": "各国都有鬼怪传说。今天我们只谈近几年的事。",
+          "offscreen": false,
+          "audio_sec": 4.402
+        }
+      ],
+      "narration": "各国都有鬼怪传说。今天我们只谈近几年的事。",
+      "duration_sec": 2.9,
+      "action": "向左迈步，摊掌",
+      "action_end": "摊掌",
+      "action_en": "Medium shot. Zhou Zheng steps left. Zhou Zheng opens one palm.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "周正（第一季）"
+      ],
+      "extras": [],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "周正（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 4.532925,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Zhou Zheng steps left."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Zhou Zheng opens one palm."
+        }
+      ]
+    },
+    {
+      "idx": 15,
+      "lines": [
+        {
+          "speaker": "周正",
+          "text": "灵异事件正在全球激增。再控制不住，就没有未来了。",
+          "offscreen": false,
+          "audio_sec": 4.76
+        }
+      ],
+      "narration": "灵异事件正在全球激增。再控制不住，就没有未来了。",
+      "duration_sec": 3.2,
+      "action": "向前探身，压下手掌",
+      "action_end": "压下手掌",
+      "action_en": "Medium close-up. Zhou Zheng leans forward. Zhou Zheng presses his palm down.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "周正（第一季）"
+      ],
+      "extras": [],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "周正（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "推",
+      "layer": "outer",
+      "audio_sec": 4.890658,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Zhou Zheng leans forward."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Zhou Zheng presses his palm down."
+        }
+      ]
+    },
+    {
+      "idx": 16,
+      "lines": [
+        {
+          "speaker": "同学",
+          "text": "安全课怎么讲起鬼故事来了？连世界末日都来了。",
+          "offscreen": true,
+          "audio_sec": 3.31
+        }
+      ],
+      "narration": "安全课怎么讲起鬼故事来了？连世界末日都来了。",
+      "duration_sec": 3.0,
+      "action": "捂嘴，扭头偷笑",
+      "action_end": "扭头偷笑",
+      "action_en": "Medium close-up. Su Lei covers his mouth. Su Lei turns aside with a smirk.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "苏磊（第一季）"
+      ],
+      "extras": [
+        "同学（画外）"
+      ],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "苏磊（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 3.441043,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Su Lei covers his mouth."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Su Lei turns aside with a smirk."
+        }
+      ]
+    },
+    {
+      "idx": 17,
+      "lines": [
+        {
+          "speaker": "周正",
+          "text": "下面这几句话，请各位记牢。将来能救你们的命。",
+          "offscreen": false,
+          "audio_sec": 4.192
+        }
+      ],
+      "narration": "下面这几句话，请各位记牢。将来能救你们的命。",
+      "duration_sec": 2.9,
+      "action": "抬手，指向前排",
+      "action_end": "指向前排",
+      "action_en": "Medium shot. Zhou Zheng raises his hand. Zhou Zheng points toward the front row.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "周正（第一季）"
+      ],
+      "extras": [],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "周正（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 4.322132,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Zhou Zheng raises his hand."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Zhou Zheng points toward the front row."
+        }
+      ]
+    },
+    {
+      "idx": 18,
+      "lines": [
+        {
+          "speaker": "周正",
+          "text": "第一，鬼无法被杀死。第二，能对付鬼的只有鬼。",
+          "offscreen": false,
+          "audio_sec": 4.224
+        }
+      ],
+      "narration": "第一，鬼无法被杀死。第二，能对付鬼的只有鬼。",
+      "duration_sec": 2.7,
+      "action": "竖起食指，再伸中指",
+      "action_end": "再伸中指",
+      "action_en": "Medium close-up. Zhou Zheng lifts one index finger. Zhou Zheng extends a second finger.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "周正（第一季）"
+      ],
+      "extras": [],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "周正（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "推",
+      "layer": "outer",
+      "audio_sec": 4.354603,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Zhou Zheng lifts one index finger."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Zhou Zheng extends a second finger."
+        }
+      ]
+    },
+    {
+      "idx": 19,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "杀不死，那现有的武器岂不都没用？只能用鬼对付鬼？",
+          "offscreen": true,
+          "audio_sec": 3.294
+        }
+      ],
+      "narration": "杀不死，那现有的武器岂不都没用？只能用鬼对付鬼？",
+      "duration_sec": 3.2,
+      "action": "低头看手，握拳",
+      "action_end": "握拳",
+      "action_en": "Medium close-up. Yang Jian studies his hands. Yang Jian clenches both fists.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "杨间（画外）"
+      ],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 3.424308,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Yang Jian studies his hands."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Yang Jian clenches both fists."
+        }
+      ]
+    },
+    {
+      "idx": 20,
+      "lines": [
+        {
+          "speaker": "周正",
+          "text": "你们当我是疯子也好，先记住。我希望你们永远用不上。",
+          "offscreen": false,
+          "audio_sec": 4.854
+        }
+      ],
+      "narration": "你们当我是疯子也好，先记住。我希望你们永远用不上。",
+      "duration_sec": 3.3,
+      "action": "摇头，放下手",
+      "action_end": "放下手",
+      "action_en": "Medium shot. Zhou Zheng shakes his head. Zhou Zheng lowers his hand.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "周正（第一季）"
+      ],
+      "extras": [],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "周正（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 4.98449,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Zhou Zheng shakes his head."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Zhou Zheng lowers his hand."
+        }
+      ]
+    },
+    {
+      "idx": 21,
+      "lines": [
+        {
+          "speaker": "苏磊",
+          "text": "杨间，他到底在说什么？我一句都没听懂。",
+          "offscreen": false,
+          "audio_sec": 2.235
+        }
+      ],
+      "narration": "杨间，他到底在说什么？我一句都没听懂。",
+      "duration_sec": 2.4,
+      "action": "侧身，凑近身侧",
+      "action_end": "凑近身侧",
+      "action_en": "Medium close-up. Su Lei twists in his seat. Su Lei leans toward the next desk.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "苏磊（第一季）"
+      ],
+      "extras": [],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "苏磊（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "推",
+      "layer": "outer",
+      "audio_sec": 2.365261,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Su Lei twists in his seat."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Su Lei leans toward the next desk."
+        }
+      ]
+    },
+    {
+      "idx": 22,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "我也不太懂。可越听，心里越不安。",
+          "offscreen": false,
+          "audio_sec": 2.068
+        }
+      ],
+      "narration": "我也不太懂。可越听，心里越不安。",
+      "duration_sec": 2.0,
+      "action": "摇头，搓动指尖",
+      "action_end": "搓动指尖",
+      "action_en": "Medium close-up. Yang Jian shakes his head. Yang Jian rubs his fingertips together.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 2.198821,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Yang Jian shakes his head."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Yang Jian rubs his fingertips together."
+        }
+      ]
+    },
+    {
+      "idx": 23,
+      "lines": [
+        {
+          "speaker": "苏磊",
+          "text": "难道地球变异了？那我是不是也能有超能力？",
+          "offscreen": false,
+          "audio_sec": 2.224
+        }
+      ],
+      "narration": "难道地球变异了？那我是不是也能有超能力？",
+      "duration_sec": 2.7,
+      "action": "挺胸，弯臂鼓劲",
+      "action_end": "弯臂鼓劲",
+      "action_en": "Medium shot. Su Lei puffs out his chest. Su Lei flexes his arm.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "苏磊（第一季）"
+      ],
+      "extras": [],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "苏磊（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 2.355057,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Su Lei puffs out his chest."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Su Lei flexes his arm."
+        }
+      ]
+    },
+    {
+      "idx": 24,
+      "lines": [
+        {
+          "speaker": "周正",
+          "text": "鬼杀不死，又有异乎寻常的能力。普通人被盯上怎么办？",
+          "offscreen": false,
+          "audio_sec": 4.791
+        }
+      ],
+      "narration": "鬼杀不死，又有异乎寻常的能力。普通人被盯上怎么办？",
+      "duration_sec": 3.3,
+      "action": "走下讲台，停在过道",
+      "action_end": "停在过道",
+      "action_en": "Medium shot. Zhou Zheng steps down. Zhou Zheng halts in the aisle.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "周正（第一季）"
+      ],
+      "extras": [],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "周正（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "推",
+      "layer": "outer",
+      "audio_sec": 4.921361,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Zhou Zheng steps down."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Zhou Zheng halts in the aisle."
+        }
+      ]
+    },
+    {
+      "idx": 25,
+      "lines": [
+        {
+          "speaker": "周正",
+          "text": "第三，洞察鬼的规律。鬼杀人的方式几乎是固定的。",
+          "offscreen": false,
+          "audio_sec": 4.685
+        }
+      ],
+      "narration": "第三，洞察鬼的规律。鬼杀人的方式几乎是固定的。",
+      "duration_sec": 3.0,
+      "action": "伸出三指，屈指",
+      "action_end": "屈指",
+      "action_en": "Medium close-up. Zhou Zheng raises three fingers. Zhou Zheng folds them back.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "周正（第一季）"
+      ],
+      "extras": [],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "周正（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 4.815918,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Zhou Zheng raises three fingers."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Zhou Zheng folds them back."
+        }
+      ]
+    },
+    {
+      "idx": 26,
+      "lines": [
+        {
+          "speaker": "周正",
+          "text": "克服恐惧，找出规律里的破绽。那是你唯一的活路。",
+          "offscreen": false,
+          "audio_sec": 4.678
+        }
+      ],
+      "narration": "克服恐惧，找出规律里的破绽。那是你唯一的活路。",
+      "duration_sec": 3.0,
+      "action": "低头逼近，咬紧下颌",
+      "action_end": "咬紧下颌",
+      "action_en": "Close-up. Zhou Zheng dips his head closer. Zhou Zheng tightens his jaw.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "周正（第一季）"
+      ],
+      "extras": [],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "周正（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "特写",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 4.808662,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Zhou Zheng dips his head closer."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Zhou Zheng tightens his jaw."
+        }
+      ]
+    },
+    {
+      "idx": 27,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "鬼杀不死，只有鬼能对付鬼。还得看出它的规律。",
+          "offscreen": true,
+          "audio_sec": 2.979
+        }
+      ],
+      "narration": "鬼杀不死，只有鬼能对付鬼。还得看出它的规律。",
+      "duration_sec": 2.9,
+      "action": "默数指节，抬眼",
+      "action_end": "抬眼",
+      "action_en": "Close-up. Yang Jian counts on his knuckles. Yang Jian looks up.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "杨间（画外）"
+      ],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "特写",
+      "camera_move": "推",
+      "layer": "outer",
+      "audio_sec": 3.110703,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Yang Jian counts on his knuckles."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Yang Jian looks up."
+        }
+      ]
+    },
+    {
+      "idx": 28,
+      "lines": [
+        {
+          "speaker": "周正",
+          "text": "身边碰到过什么怪事，现在可以问。没人问就下课。",
+          "offscreen": false,
+          "audio_sec": 4.674
+        }
+      ],
+      "narration": "身边碰到过什么怪事，现在可以问。没人问就下课。",
+      "duration_sec": 3.0,
+      "action": "环顾，向上摊手",
+      "action_end": "向上摊手",
+      "action_en": "Medium shot. Zhou Zheng scans the room. Zhou Zheng turns both palms upward.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "周正（第一季）"
+      ],
+      "extras": [],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "周正（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 4.804943,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Zhou Zheng scans the room."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Zhou Zheng turns both palms upward."
+        }
+      ]
+    },
+    {
+      "idx": 29,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "要不要问问他，照片里那老人到底是怎么回事？",
+          "offscreen": true,
+          "audio_sec": 2.727
+        }
+      ],
+      "narration": "要不要问问他，照片里那老人到底是怎么回事？",
+      "duration_sec": 2.9,
+      "action": "抬手半寸，突然停住",
+      "action_end": "突然停住",
+      "action_en": "Medium close-up. Yang Jian lifts his hand slightly. Yang Jian freezes halfway.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "杨间（画外）"
+      ],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 2.85805,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Yang Jian lifts his hand slightly."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Yang Jian freezes halfway."
+        }
+      ]
+    },
+    {
+      "idx": 30,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "外面怎么全黑了？是论坛里的老人！他怎么会在这里？",
+          "offscreen": true,
+          "audio_sec": 3.026
+        }
+      ],
+      "narration": "外面怎么全黑了？是论坛里的老人！他怎么会在这里？",
+      "duration_sec": 3.2,
+      "action": "猛转向窗，后仰",
+      "action_end": "后仰",
+      "action_en": "Medium close-up. Yang Jian snaps toward the black window. Yang Jian recoils in his seat.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "杨间（画外）"
+      ],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "推",
+      "layer": "outer",
+      "audio_sec": 3.156463,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Yang Jian snaps toward the black window."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Yang Jian recoils in his seat."
+        }
+      ]
+    },
+    {
+      "idx": 31,
+      "lines": [
+        {
+          "speaker": "同学",
+          "text": "好臭！苏磊，你桌上怎么有一坨屎？",
+          "offscreen": true,
+          "audio_sec": 2.447
+        }
+      ],
+      "narration": "好臭！苏磊，你桌上怎么有一坨屎？",
+      "duration_sec": 2.0,
+      "action": "低头看桌，掩鼻",
+      "action_end": "掩鼻",
+      "action_en": "Medium shot. Su Lei looks down at a brown stain on his desk. Su Lei pinches his nose.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "苏磊（第一季）"
+      ],
+      "extras": [
+        "同学（画外）"
+      ],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "苏磊（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 2.577143,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Su Lei looks down at a brown stain on his desk."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Su Lei pinches his nose."
+        }
+      ]
+    },
+    {
+      "idx": 32,
+      "lines": [
+        {
+          "speaker": "方静",
+          "text": "不可能！这个时候，学校怎么可能出现鬼域？",
+          "offscreen": false,
+          "audio_sec": 4.634
+        }
+      ],
+      "narration": "不可能！这个时候，学校怎么可能出现鬼域？",
+      "duration_sec": 2.6,
+      "action": "推桌站起，指窗",
+      "action_end": "指窗",
+      "action_en": "Medium shot. Fang Jing shoves his desk away and rises. Fang Jing points at the window.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "方静（第一季）"
+      ],
+      "extras": [],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "方静（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 4.764308,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Fang Jing shoves his desk away and rises."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Fang Jing points at the window."
+        }
+      ]
+    },
+    {
+      "idx": 33,
+      "lines": [
+        {
+          "speaker": "周正",
+          "text": "你知道鬼域？你懂得不少啊。你也是驭鬼者？",
+          "offscreen": false,
+          "audio_sec": 3.622
+        }
+      ],
+      "narration": "你知道鬼域？你懂得不少啊。你也是驭鬼者？",
+      "duration_sec": 2.6,
+      "action": "侧转身，挑眉",
+      "action_end": "挑眉",
+      "action_en": "Medium close-up. Zhou Zheng pivots toward the back row. Zhou Zheng raises his brows.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "周正（第一季）"
+      ],
+      "extras": [],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "周正（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "推",
+      "layer": "outer",
+      "audio_sec": 3.752562,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Zhou Zheng pivots toward the back row."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Zhou Zheng raises his brows."
+        }
+      ]
+    },
+    {
+      "idx": 34,
+      "lines": [
+        {
+          "speaker": "方静",
+          "text": "不用你管！杨间，未来变了，全是你害的！",
+          "offscreen": false,
+          "audio_sec": 3.646
+        }
+      ],
+      "narration": "不用你管！杨间，未来变了，全是你害的！",
+      "duration_sec": 2.3,
+      "action": "甩手，转指身侧",
+      "action_end": "转指身侧",
+      "action_en": "Medium close-up. Fang Jing swipes his arm aside. Fang Jing points at a nearby seat.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "方静（第一季）"
+      ],
+      "extras": [],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "方静（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 3.776145,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Fang Jing swipes his arm aside."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Fang Jing points at a nearby seat."
+        }
+      ]
+    },
+    {
+      "idx": 35,
+      "lines": [
+        {
+          "speaker": "方静",
+          "text": "将来的你，连鬼神都敢杀。这一世，我一定先杀了你！",
+          "offscreen": false,
+          "audio_sec": 5.208
+        }
+      ],
+      "narration": "将来的你，连鬼神都敢杀。这一世，我一定先杀了你！",
+      "duration_sec": 3.0,
+      "action": "探头，攥拳靠近下巴",
+      "action_end": "攥拳靠近下巴",
+      "action_en": "Close-up. Fang Jing thrusts his head forward. Fang Jing clenches a fist under his chin.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "方静（第一季）"
+      ],
+      "extras": [],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "方静（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "特写",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 5.338186,
+      "planned_sec": 5.35,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.67,
+          "action_en": "Fang Jing thrusts his head forward."
+        },
+        {
+          "start": 2.67,
+          "end": 5.35,
+          "action_en": "Fang Jing clenches a fist under his chin."
+        }
+      ]
+    },
+    {
+      "idx": 36,
+      "lines": [
+        {
+          "speaker": "苏磊",
+          "text": "方静，上一世？你该不会是从未来穿越回来的吧？",
+          "offscreen": false,
+          "audio_sec": 2.63
+        }
+      ],
+      "narration": "方静，上一世？你该不会是从未来穿越回来的吧？",
+      "duration_sec": 2.9,
+      "action": "转过肩膀，张嘴",
+      "action_end": "张嘴",
+      "action_en": "Medium close-up. Su Lei twists over his shoulder. Su Lei opens his mouth in disbelief.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "苏磊（第一季）"
+      ],
+      "extras": [],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "苏磊（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "推",
+      "layer": "outer",
+      "audio_sec": 2.760454,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Su Lei twists over his shoulder."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Su Lei opens his mouth in disbelief."
+        }
+      ]
+    },
+    {
+      "idx": 37,
+      "lines": [
+        {
+          "speaker": "同学",
+          "text": "那方静就是主角，杨间是大反派！以后别跟他玩了。",
+          "offscreen": true,
+          "audio_sec": 3.479
+        }
+      ],
+      "narration": "那方静就是主角，杨间是大反派！以后别跟他玩了。",
+      "duration_sec": 3.0,
+      "action": "收回手，怒视过道",
+      "action_end": "怒视过道",
+      "action_en": "Medium shot. Fang Jing retracts his hand. Fang Jing glares down the aisle.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "方静（第一季）"
+      ],
+      "extras": [
+        "同学（画外）"
+      ],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "方静（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 3.609887,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Fang Jing retracts his hand."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Fang Jing glares down the aisle."
+        }
+      ]
+    },
+    {
+      "idx": 38,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "今天怎么了？是我跟不上，还是世界变得太快？",
+          "offscreen": true,
+          "audio_sec": 2.723
+        }
+      ],
+      "narration": "今天怎么了？是我跟不上，还是世界变得太快？",
+      "duration_sec": 2.7,
+      "action": "按揉眉心，摇头",
+      "action_end": "摇头",
+      "action_en": "Medium close-up. Yang Jian rubs his brow. Yang Jian shakes his head.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "杨间（画外）"
+      ],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "近景",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 2.854059,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Yang Jian rubs his brow."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Yang Jian shakes his head."
+        }
+      ]
+    },
+    {
+      "idx": 39,
+      "lines": [
+        {
+          "speaker": "苏磊",
+          "text": "我的书！怎么也变成一坨屎了？",
+          "offscreen": false,
+          "audio_sec": 1.683
+        }
+      ],
+      "narration": "我的书！怎么也变成一坨屎了？",
+      "duration_sec": 1.8,
+      "action": "抽回双手，向后躲",
+      "action_end": "向后躲",
+      "action_en": "Medium shot. Su Lei jerks both hands away from a brown mess on the desk. Su Lei leans sharply back.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "苏磊（第一季）"
+      ],
+      "extras": [],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "苏磊（第一季）"
+      ],
+      "prop_refs": [],
+      "shot_size": "中景",
+      "camera_move": "推",
+      "layer": "outer",
+      "audio_sec": 1.813424,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Su Lei jerks both hands away from a brown mess on the desk."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Su Lei leans sharply back."
+        }
+      ]
+    },
+    {
+      "idx": 40,
+      "lines": [
+        {
+          "speaker": "杨间",
+          "text": "是那个敲门声……一模一样。",
+          "offscreen": true,
+          "audio_sec": 1.544
+        }
+      ],
+      "narration": "是那个敲门声……一模一样。",
+      "duration_sec": 1.5,
+      "sfx": {
+        "cue": "hollow door knock",
+        "start": 0,
+        "dialogue_delay": 1.2
+      },
+      "action": "闻声一颤，转头盯门",
+      "action_end": "转头盯门",
+      "action_en": "Close-up. Yang Jian flinches at a hollow knock. Yang Jian turns toward the closed door.",
+      "composition_en": "Single subject framed at eye level, face visible.",
+      "characters": [
+        "杨间"
+      ],
+      "extras": [
+        "杨间（画外）"
+      ],
+      "location": "晚自习教室",
+      "location_id": "LOC_S1_ROOM",
+      "scene_id": "LOC_S1_ROOM",
+      "wardrobe_ids": [
+        "杨间"
+      ],
+      "prop_refs": [],
+      "shot_size": "特写",
+      "camera_move": "固定",
+      "layer": "outer",
+      "audio_sec": 1.674966,
+      "planned_sec": 5,
+      "visual_prompt": "",
+      "expected_person_count": 1,
+      "allow_background_people": false,
+      "require_full_face": true,
+      "motion_beats": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "action_en": "Yang Jian flinches at a hollow knock."
+        },
+        {
+          "start": 2.5,
+          "end": 5.0,
+          "action_en": "Yang Jian turns toward the closed door."
+        }
+      ]
+    }
+  ]
+}
