@@ -1,6 +1,13 @@
 """film 命令行入口：检查、渲染、拼接。
 
 用法：
+    python -m film narrate 204          # 只配音
+    python -m film preflight 204 all
+    python -m film run 204 --check-only
+    python -m film qc 203 all
+    python -m film identity 203 --save
+    python -m film gate 203
+    python -m film archive 203
     python -m film check 1 2 3        # 校验分镜表（不渲染）
     python -m film check all
     python -m film refs               # 资产总览
@@ -127,6 +134,9 @@ def main(argv):
     if cmd == "guides":
         from .stage3_video import guides
         return guides.main(rest)
+    if cmd == "narrate":
+        from .stage3_video import narrate
+        return narrate.main(rest)
     if cmd == "render":
         from .stage3_video import render
         return render.main(rest)

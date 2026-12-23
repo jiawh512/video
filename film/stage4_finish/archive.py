@@ -192,8 +192,7 @@ def main(argv) -> int:
         p = os.path.join(d, f)
         print(f"     {f}  {os.path.getsize(p)/1024:.1f} KB")
     from .gate import main as gate
-    gate([str(ch)])
-    return 0
+    return gate([str(ch)])
 
 
 if __name__ == "__main__":

@@ -79,7 +79,7 @@ LOCATION_ANCHORS = {
     "LOC_CABIN": "airplane seats, cabin windows and overhead luggage bins",
 }
 
-SCENE_EN = {
+SCENE_EN = {"LOC_S1_ROOM":"a Chinese high school classroom at night","LOC_S1_HALL":"a school corridor at night",
     "LOC_AFT_LAV": "the aft aircraft lavatory vestibule",
     "LOC_ER_ROOM": "a hospital examination room",
     "LOC_CORRIDOR_HOSPITAL": "a hospital corridor",
@@ -149,7 +149,7 @@ def load_canon(path: str = CANON_PATH) -> dict:
 
 
 PROMPT_MIN, PROMPT_MAX = 300, 4000
-CAST_EN = {"墨镜女乘客":"the woman in red", "男乘客":"the man in green", "王东": "Wang Dong", "杨间": "Yang Jian", "医生": "the doctor", "安检员": "the security officer", "万德路": "Wan Delu"}
+CAST_EN = {"周正（第一季）":"Zhou Zheng","苏磊（第一季）":"Su Lei","方静（第一季）":"Fang Jing","墨镜女乘客":"the woman in red", "男乘客":"the man in green", "王东": "Wang Dong", "杨间": "Yang Jian", "医生": "the doctor", "安检员": "the security officer", "万德路": "Wan Delu"}
 
 
 def _blocking(names, action):
@@ -308,9 +308,16 @@ def compile_prompt(shot: dict, canon: dict, model: str = "minimax_h3", still: bo
         summary = f"{count} in {scene} during a conversation."
     elif action and not beats:
         summary = f"{count} in {scene}: " + re.split(r"(?<=[.!?])\s+", action)[-1].rstrip(".") + "."
+    hand_rule, negative = HAND_RULE, NEGATIVE
+    if any(r.get("id") == "dead_hand" and r.get("visibility") for r in shot.get("prop_refs", [])):
+        hand_rule = ("Each person has exactly two arms and two hands with five fingers each. "
+                     "Show exactly one separate pale hand prop with five fingers, "
+                     "distinct from the cast and without a visible wound or attached body.")
+        negative = negative.replace("no extra hands, ", "")
+        summary = f"{count} in {scene} during a supernatural attack."
     detail = [size_en, None if still else move_en, blocking, performance, action,
               STILL_ANCHOR if still else STYLE_ANCHOR, LAYER_STYLE.get(shot.get("layer")),
-              HAND_RULE if n else None, NEGATIVE, None if still else CAMERA_NEG.get(move_cn)]
+              hand_rule if n else None, negative, None if still else CAMERA_NEG.get(move_cn)]
     description = "[Shot 1] " + ". ".join(x.rstrip(".") for x in detail if x) + "."
     prompt = "\n\n".join([
         "subject_definitions:\n" + "\n".join(definitions),
@@ -409,3 +416,4 @@ def main(argv):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
+

@@ -43,7 +43,7 @@ def hanzi(s: str) -> int:
 
 
 # ---------- 时长口径（唯一一条） ----------
-# 一句话念多久，由字数决定：1.3 倍语速下 CHARS_PER_SEC = 4.8 字/秒。
+# 一句话念多久，由字数决定：1.3 倍语速下 CHARS_PER_SEC = 6.6 字/秒。
 # 分镜表里的 duration_sec 是这条规则的产物，不是手写的常量；
 # 渲染时以实测音频为准，并夹在 SHOT_MIN_SEC–SHOT_MAX_SEC 之间。
 DUR_TOL_SEC = 1.0

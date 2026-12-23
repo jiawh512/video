@@ -63,6 +63,7 @@ PLATE_MAP = [
 def normalize(name: str) -> str:
     """归一化：去【】标记、去括号备注、去「等」、别名映射。"""
     n = (name or "").strip()
+    if n.endswith("（第一季）"): return n
     n = re.sub(r"【[^】]*】", "", n)
     n = re.sub(r"[（(][^）)]*[）)]", "", n).strip()
     n = n.rstrip("等").strip()

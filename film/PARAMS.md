@@ -13,5 +13,11 @@ stage3_video/render.py 读取以下环境变量。复验时记录模型、工作
 
 * python -m film preflight 201 all 以实测旁白秒数优先，回退 duration_sec。超过 8 秒且至少两名角色、非旁白连续同人合并后至少三轮，或超过 6 秒且有效节拍不足两个，提示建议拆镜。节拍须有 action_en、非负起点、正时长且在镜内开始，重复时间段只计一次。超过 8 秒三等分全景→中景/过肩→近景，否则两等分中景/过肩→近景。实际剪点避开词中，不自动改表。
 * expected_zoom 按推 push_in [0.95,1.35]、拉 pull_out [0.74,1.05]、固定 none [0.92,1.08]、其他 any 不限。缺字段沿用 [0.90,1.15]。中心相关按 0.05 步长搜 0.65–1.45，推裁首帧，拉裁末帧。边界命中可能饱和。201 S4 推 1.35 符合，S8 旧估算 1.25 新估算 1.45，需复核。
-* python -m film qc 201 all 后运行 python -m film gate 201。局部 qc 不覆盖全章。archive 后显示 gate，发布自动化须单独检查 gate 退出码。缺测或过期、背景 SKIP、选中原片仍失败、成片伪影、人数 WOULD_FAIL、黑屏、冻结、音画差均不可豁免。早期原片无人数项显示历史未测，必须有本轮分段人数检测。
+* python -m film qc 201 all 后运行 python -m film identity 201 --save，再运行 python -m film gate 201。局部 qc 不覆盖全章。archive 生成诊断档案后返回 gate 退出码。缺测或过期、背景 SKIP、选中原片仍失败、成片伪影、人数 WOULD_FAIL、黑屏、冻结、音画差均不可豁免。早期原片无人数项显示历史未测，必须有本轮分段人数检测。
 * 在 CHAPTER_OUT 下豁免记录.md 按表头逐项填写，保留镜号、seed、版本及项目，填写实际理由、ISO 日期、决定人，决定改为人工豁免。原片人数和分段人数分列。待复核、未署名或版本不符无效。新告警按 gate 清单和 qc_latest.json 的 stamp 增行。详见 QC_VALIDATION.md。
+
+## P16 入口
+
+* 只配音用 python -m film narrate 204。已有 MP3 默认跳过，改词用 --shots 1,2 --force。
+* run 全章依次执行 check、preflight、配音、渲染、全章 QC、identity --save、gate、archive.build。门禁未过仍保存诊断档案，退出非零。局部 run 和 --no-qc 不出发布结论。--check-only 在预检后停止。
+* FILM_PERSON_QC 默认 shadow，显式设为 enforce 才让 WOULD_FAIL 参与换种。P15 使用 enforce。gate 对人数的判定独立于该开关。

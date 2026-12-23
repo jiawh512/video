@@ -23,6 +23,14 @@
     "LOC_AFT_LAV": {
       "environment": "curved ivory walls and dark navy floor",
       "furniture": []
+    },
+    "LOC_S1_HALL": {
+      "environment": "pale tiled school corridor with dark windows, cool overhead tubes and a wet floor at night",
+      "furniture": []
+    },
+    "LOC_S1_ROOM": {
+      "environment": "rows of wooden school desks, bare white walls, fluorescent ceiling tubes and pitch black windows",
+      "furniture": []
     }
   },
   "props": {
@@ -263,6 +271,19 @@
       ],
       "visible_in": [],
       "lock": true
+    },
+    "dead_hand": {
+      "id": "dead_hand",
+      "appearance": "pale waxy human hand with gray nails",
+      "owner": "first victim",
+      "count": 1,
+      "states": [
+        "gripping",
+        "emerging",
+        "removed"
+      ],
+      "lock": true,
+      "visible_in": []
     }
   },
   "wardrobes": {
@@ -292,10 +313,10 @@
     },
     "王东": {
       "identity": "Chinese aviation police officer in his mid thirties, square jaw, deep set eyes, short black buzz cut, clean shaven",
-      "outfit": "Blue uniform shirt with shoulder epaulettes, navy tie and a peaked cap with a badge.",
+      "outfit": "Plain dark navy shirt and black tie, bareheaded, no badge or epaulettes.",
       "shoes": null,
       "lock": true,
-      "approved": {
+      "previous_approval": {
         "outfit": {
           "approved": true,
           "chapter": 202,
@@ -305,7 +326,26 @@
           ],
           "note": "P13 参考事实，制作上是写实改编、可微调。"
         }
-      }
+      },
+      "note": "P16 按卡回退，旧批准仅作历史记录。"
+    },
+    "周正（第一季）": {
+      "identity": "Gaunt middle aged Chinese man, hollow cheeks, tired bloodshot eyes, short receding black hair",
+      "outfit": "Plain white open collar cotton shirt.",
+      "shoes": null,
+      "lock": true
+    },
+    "苏磊（第一季）": {
+      "identity": "Chinese high school boy, round cheeks, wide brown eyes, fluffy short black fringe",
+      "outfit": "Plain light blue crew neck sweatshirt.",
+      "shoes": null,
+      "lock": true
+    },
+    "方静（第一季）": {
+      "identity": "Chinese high school boy, angular face, heavy brows, close black crew cut",
+      "outfit": "Plain forest green pullover.",
+      "shoes": null,
+      "lock": true
     }
   },
   "episode_props": {
@@ -379,6 +419,59 @@
       "aft_door": [
         31,
         32
+      ]
+    },
+    "204": {
+      "sidearm": [
+        2,
+        3
+      ],
+      "phone": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        33
+      ],
+      "bag": [
+        4,
+        5,
+        39
+      ],
+      "shades": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        35,
+        37,
+        38
+      ],
+      "dead_hand": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        35
+      ],
+      "aft_door": [
+        39,
+        40
       ]
     }
   },

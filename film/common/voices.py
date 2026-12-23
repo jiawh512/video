@@ -47,3 +47,4 @@ if __name__ == "__main__":
     import sys
 
     sys.exit(main(sys.argv[1:]))
+VOICES.update({k:os.path.join(BASE,"refs","voice_"+v+".wav") for k,v in {"周正":"12","苏磊":"07","方静":"05","同学":"09","班主任":"09"}.items()})

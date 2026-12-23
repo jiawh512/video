@@ -81,3 +81,5 @@ for _n in range(1, 51):
 def is_episode(key: int) -> bool:
     return key >= 100
 
+CHAPTER_STORY[301] = os.path.abspath(os.path.join(os.path.dirname(__file__), "..","..","P17","第一季","第01集","分镜表.json"))
+CHAPTER_OUT[301] = os.path.join(ASSET_ROOT,"70_神秘复苏_第01集")

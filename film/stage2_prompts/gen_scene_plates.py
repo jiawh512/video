@@ -47,6 +47,7 @@ if not client.is_server_running():
 
 os.makedirs(OUT_ROOT, exist_ok=True)
 
+PLATES.update(LOC_S1_ROOM="vacant Chinese classroom at night seen from front facing rear blank white wall, rows of plain empty wooden desks, fluorescent tubes, black windows, pristine unmarked walls, no text",LOC_S1_HALL="empty Chinese school corridor at night with pale tiled walls, wet floor, black windows, sparse overhead fluorescent tubes, blank walls, no signage or writing")
 only = sys.argv[1:]
 for i, (key, desc) in enumerate(PLATES.items()):
     if only and key not in only:
@@ -78,5 +79,6 @@ for i, (key, desc) in enumerate(PLATES.items()):
         print(("[OK] " if got else "[FAIL] ") + key)
     except Exception as e:
         print("[ERR]", key, str(e)[:100])
+
 
 

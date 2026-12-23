@@ -1,4 +1,4 @@
-"""一条命令跑完一章/一集：check → preflight → 旁白 → 渲染 → 体检 → 档案。
+"""一条命令跑完一章/一集：check → preflight → 旁白 → 渲染 → 全章 QC → 身份 → 门禁 → 档案。
 
     python -m film run 201                 一次跑完
     python -m film run 201 --check-only    只干跑校验，不渲染
@@ -6,7 +6,7 @@
     python -m film run 201 --force-tts     重配旁白
     python -m film run 201 --no-qc         跳过体检
 
-任一步失败立即停，不往下走。
+局部或 --no-qc 只做生产。全章门禁失败仍留档并返回非零。
 """
 import os
 import subprocess
@@ -96,21 +96,22 @@ def main(argv) -> int:
         print("[STOP] 渲染阶段失败")
         return 1
 
-    # ⑤ 体检
-    if not no_qc:
-        _banner("5/6", "体检 qc")
-        qc_auto.main([str(chapter), csv])
-
-    # ⑥ 档案
-    _banner("6/6", "档案 archive")
-    try:
-        d = archive.build(chapter)
-        print(f"  已生成 {d}")
-    except Exception as e:  # noqa: BLE001
-        print(f"  [WARN] 档案失败: {str(e)[:100]}")
-
-    _banner("DONE", f"第 {chapter} 章 {sel}")
-    return 0
+    if no_qc:
+        print("未做 QC、身份、门禁及归档")
+        return 0
+    _banner("5/6", "体检 qc")
+    rc = qc_auto.main([str(chapter), sel if sel == "all" else csv])
+    if rc or sel != "all":
+        print("未进入全章身份、门禁及归档")
+        return rc
+    from . import identity, gate
+    _banner("6/6", "身份、门禁及归档")
+    rc = identity.main([str(chapter), "--save"])
+    if rc:
+        return rc
+    rc = gate.main([str(chapter)])
+    print("档案", archive.build(chapter))
+    return rc
 
 
 if __name__ == "__main__":

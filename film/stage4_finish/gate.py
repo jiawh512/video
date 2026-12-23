@@ -84,7 +84,11 @@ def main(argv):
     if id_path.exists():
         try:
             ident = json.loads(id_path.read_text(encoding="utf8"))
-            id_rows = {int(s["idx"]): s for s in ident.get("shots", [])}
+            id_rows = {int(s["idx"]): s for s in ident["shots"]}
+            if (ident["chapter"] != ch or ident["missing"] != []
+                    or len(id_rows) != len(ident["shots"])
+                    or set(id_rows) != {int(s["idx"]) for s in shots}):
+                raise ValueError("章号、参考卡或镜号覆盖异常")
         except (OSError, ValueError, TypeError, KeyError) as exc:
             id_note = f"人物一致性记录格式错误 {exc}"
     else:
@@ -97,6 +101,13 @@ def main(argv):
             print(f"S{i} {info}")
             remaining = [x for x in review if (f"S{i}", seed, str(r["stamp"]), x) not in ok]
             ist = id_rows.get(i, {}).get("status") if id_rows else None
+            if not id_note:
+                item = id_rows[i]
+                if ist not in ("PASS", "SKIP", "REVIEW"):
+                    remaining.append("身份状态无效或无视频")
+                if (item["stamp"] != r["stamp"] if "stamp" in item
+                        else id_path.stat().st_mtime_ns < r["stamp"]):
+                    remaining.append("身份记录过期")
             if ist == "REVIEW":
                 issue = "人物一致性REVIEW"
                 if (f"S{i}", seed, str(r["stamp"]), issue) not in ok:

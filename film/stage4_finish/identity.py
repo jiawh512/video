@@ -211,7 +211,9 @@ def check_chapter(chapter, only=None):
         if not v.exists():
             out['shots'].append(dict(idx=idx, status='NO_VIDEO'))
             continue
+        stamp = v.stat().st_mtime_ns
         r = inspect_shot(v, s, net, det, refs)
+        r['stamp'] = stamp
         r['idx'] = idx
         r['chars'] = list(s.get('characters') or [])
         low = [c for c, d in r['per_char'].items()
@@ -230,11 +232,13 @@ def main(argv=None):
     ap.add_argument('--save', action='store_true', help='写 <集目录>/identity_latest.json 供 gate 用')
     a = ap.parse_args(argv)
     only = {int(x) for x in a.shots.split(',') if x.strip().isdigit()} or None
+    if a.save and only:
+        ap.error('局部检查不能覆盖全章身份报告，请去掉 --save')
     res = check_chapter(a.chapter, only)
     if a.save:
         from ..common import paths
         slim = dict(chapter=res['chapter'], missing=res['missing'], shots=[
-            dict(idx=s['idx'], status=s.get('status'), per_char=s.get('per_char'), issues=s.get('issues', []),
+            dict(idx=s['idx'], stamp=s.get('stamp'), status=s.get('status'), per_char=s.get('per_char'), issues=s.get('issues', []),
                  chars=s.get('chars', []))
             for s in res['shots']])
         p = Path(paths.CHAPTER_OUT[a.chapter]) / 'identity_latest.json'
