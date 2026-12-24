@@ -23,7 +23,7 @@
       "duration_sec": 4,
       "action": "探出座位，指向过道，手僵在半空",
       "action_end": "手僵在半空",
-      "action_en": "Medium shot from the aisle at seated eye level. The man in green leans out of his seat. He points down the aisle. His finger stops in midair.",
+      "action_en": "Medium shot from the aisle at seated eye level. Seated behind a dark blue airplane seat back, the man in green leans sideways into the aisle, hips staying on the cushion. Still seated he points angrily down the aisle with one index finger. His accusing finger freezes in midair above the seat back.",
       "composition_en": "Single subject centered.",
       "characters": [
         "男乘客"
@@ -51,17 +51,17 @@
         {
           "start": 0.0,
           "end": 1.667,
-          "action_en": "Medium shot from the aisle at seated eye level. The man in green leans out of his seat."
+          "action_en": "Seated behind a dark blue airplane seat back, the man in green leans sideways into the aisle, hips staying on the cushion."
         },
         {
           "start": 1.667,
           "end": 3.333,
-          "action_en": "He points down the aisle."
+          "action_en": "Still seated he points angrily down the aisle with one index finger."
         },
         {
           "start": 3.333,
           "end": 5.0,
-          "action_en": "His finger stops in midair."
+          "action_en": "His accusing finger freezes in midair above the seat back."
         }
       ]
     },
@@ -85,7 +85,7 @@
       "duration_sec": 4,
       "action": "横过枪柄，递到座前，男人举掌退缩",
       "action_end": "男人举掌退缩",
-      "action_en": "Medium shot at standing eye level along the aisle. Yang Jian turns the grip toward the seat. He offers the pistol grip first. The man in green pulls back with open palms.",
+      "action_en": "Medium shot at standing eye level along the aisle. On the left Yang Jian rotates a single pistol in his hand, grip facing the man in green on the right. Yang offers the grip halfway across the gap while the man in green recoils in alarm. The man in green steps back shaking his head, both empty palms raised beside his ears in refusal. The pistol stays with Yang.",
       "composition_en": "Yang Jian on the left, the man in green on the right.",
       "characters": [
         "杨间",
@@ -122,17 +122,17 @@
         {
           "start": 0.0,
           "end": 1.702,
-          "action_en": "Medium shot at standing eye level along the aisle. Yang Jian turns the grip toward the seat."
+          "action_en": "On the left Yang Jian rotates a single pistol in his hand, grip facing the man in green on the right."
         },
         {
           "start": 1.702,
           "end": 3.403,
-          "action_en": "He offers the pistol grip first."
+          "action_en": "Yang offers the grip halfway across the gap while the man in green recoils in alarm."
         },
         {
           "start": 3.403,
           "end": 5.105,
-          "action_en": "The man in green pulls back with open palms."
+          "action_en": "The man in green steps back shaking his head, both empty palms raised beside his ears in refusal. The pistol stays with Yang."
         }
       ]
     },
@@ -276,7 +276,7 @@
       "duration_sec": 4,
       "action": "沿过道迈步，按住椅背，指向座位",
       "action_end": "指向座位",
-      "action_en": "Medium shot at standing eye level along the aisle. Yang Jian steps down the aisle. He braces against a seat back. He points down at the seat.",
+      "action_en": "Medium shot at standing eye level along the aisle. Yang Jian takes a step along the aisle toward an empty blue seat. His left hand grips the seat back as he looks down at the cushion. He emphatically points straight down at the empty cushion with his extended right index finger and holds the gesture.",
       "composition_en": "Single subject centered.",
       "characters": [
         "杨间"
@@ -311,17 +311,17 @@
         {
           "start": 0.0,
           "end": 1.667,
-          "action_en": "Medium shot at standing eye level along the aisle. Yang Jian steps down the aisle."
+          "action_en": "Yang Jian takes a step along the aisle toward an empty blue seat."
         },
         {
           "start": 1.667,
           "end": 3.333,
-          "action_en": "He braces against a seat back."
+          "action_en": "His left hand grips the seat back as he looks down at the cushion."
         },
         {
           "start": 3.333,
           "end": 5.0,
-          "action_en": "He points down at the seat."
+          "action_en": "He emphatically points straight down at the empty cushion with his extended right index finger and holds the gesture."
         }
       ]
     },

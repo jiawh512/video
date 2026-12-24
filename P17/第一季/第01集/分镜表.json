@@ -374,7 +374,7 @@
       "duration_sec": 2.1,
       "action": "张开掌心，转向门口",
       "action_end": "转向门口",
-      "action_en": "Medium close-up. Yang Jian opens his palm. Yang Jian turns toward the doorway.",
+      "action_en": "Medium close-up. In a fixed medium close-up, Yang Jian wears his plain charcoal-gray zip jacket open over a white crew-neck shirt. He opens one palm near his chest. The clear corridor edge shows only bare plaster and a flush wooden door. Still wearing the same plain charcoal-gray jacket, he relaxes his hand and turns his head toward the adjacent wooden door. The hallway is empty.",
       "composition_en": "Single subject framed at eye level, face visible.",
       "characters": [
         "杨间"
@@ -402,12 +402,12 @@
         {
           "start": 0.0,
           "end": 2.5,
-          "action_en": "Yang Jian opens his palm."
+          "action_en": "In a fixed medium close-up, Yang Jian wears his plain charcoal-gray zip jacket open over a white crew-neck shirt. He opens one palm near his chest. The clear corridor edge shows only bare plaster and a flush wooden door."
         },
         {
           "start": 2.5,
           "end": 5.0,
-          "action_en": "Yang Jian turns toward the doorway."
+          "action_en": "Still wearing the same plain charcoal-gray jacket, he relaxes his hand and turns his head toward the adjacent wooden door. The hallway is empty."
         }
       ]
     },
@@ -874,7 +874,7 @@
       "duration_sec": 2.7,
       "action": "竖起食指，再伸中指",
       "action_end": "再伸中指",
-      "action_en": "Medium close-up. Zhou Zheng lifts one index finger. Zhou Zheng extends a second finger.",
+      "action_en": "Medium close-up. Zhou Zheng holds up only his right hand next to his shoulder, with his index finger straight and the other fingers folded. His left hand stays below the frame. Keeping that same right hand still, he straightens his middle finger beside the index finger and holds the two-finger sign. The thumb, ring and little finger remain folded.",
       "composition_en": "Single subject framed at eye level, face visible.",
       "characters": [
         "周正（第一季）"
@@ -900,12 +900,12 @@
         {
           "start": 0.0,
           "end": 2.5,
-          "action_en": "Zhou Zheng lifts one index finger."
+          "action_en": "Zhou Zheng holds up only his right hand next to his shoulder, with his index finger straight and the other fingers folded. His left hand stays below the frame."
         },
         {
           "start": 2.5,
           "end": 5.0,
-          "action_en": "Zhou Zheng extends a second finger."
+          "action_en": "Keeping that same right hand still, he straightens his middle finger beside the index finger and holds the two-finger sign. The thumb, ring and little finger remain folded."
         }
       ]
     },
@@ -974,7 +974,7 @@
       "duration_sec": 3.3,
       "action": "摇头，放下手",
       "action_end": "放下手",
-      "action_en": "Medium shot. Zhou Zheng shakes his head. Zhou Zheng lowers his hand.",
+      "action_en": "Medium shot. Zhou Zheng slowly shakes his head while briefly holding one relaxed hand at chest level under neutral cool-white fluorescent light. The back of his hand faces the camera, with his natural skin tone matching his face. He lowers that hand to the desk and keeps it down.",
       "composition_en": "Single subject framed at eye level, face visible.",
       "characters": [
         "周正（第一季）"
@@ -1000,12 +1000,12 @@
         {
           "start": 0.0,
           "end": 2.5,
-          "action_en": "Zhou Zheng shakes his head."
+          "action_en": "Zhou Zheng slowly shakes his head while briefly holding one relaxed hand at chest level under neutral cool-white fluorescent light. The back of his hand faces the camera, with his natural skin tone matching his face."
         },
         {
           "start": 2.5,
           "end": 5.0,
-          "action_en": "Zhou Zheng lowers his hand."
+          "action_en": "He lowers that hand to the desk and keeps it down."
         }
       ]
     },
@@ -1417,7 +1417,7 @@
       "duration_sec": 2.9,
       "action": "抬手半寸，突然停住",
       "action_end": "突然停住",
-      "action_en": "Medium close-up. Yang Jian lifts his hand slightly. Yang Jian freezes halfway.",
+      "action_en": "Medium close-up. In a locked medium close-up, Yang Jian raises his right hand from the desk as high as his right ear on the left side of the picture. On the opposite side of the picture, a small permanent black damp stain is clearly visible on bare plaster to the right of the center window. He holds his raised hand and hesitates. The permanent black damp stain remains plainly visible to the right of the center window, well away from his hand and silhouette, from the same fixed camera.",
       "composition_en": "Single subject framed at eye level, face visible.",
       "characters": [
         "杨间"
@@ -1445,12 +1445,12 @@
         {
           "start": 0.0,
           "end": 2.5,
-          "action_en": "Yang Jian lifts his hand slightly."
+          "action_en": "In a locked medium close-up, Yang Jian raises his right hand from the desk as high as his right ear on the left side of the picture. On the opposite side of the picture, a small permanent black damp stain is clearly visible on bare plaster to the right of the center window."
         },
         {
           "start": 2.5,
           "end": 5.0,
-          "action_en": "Yang Jian freezes halfway."
+          "action_en": "He holds his raised hand and hesitates. The permanent black damp stain remains plainly visible to the right of the center window, well away from his hand and silhouette, from the same fixed camera."
         }
       ]
     },
@@ -1570,7 +1570,7 @@
       "duration_sec": 2.6,
       "action": "推桌站起，指窗",
       "action_end": "指窗",
-      "action_en": "Medium shot. Fang Jing shoves his desk away and rises. Fang Jing points at the window.",
+      "action_en": "Medium shot. Fixed eye-level medium-wide framing with ample headroom for Fang Jing standing up. He stands up from his desk with his left hand planted on the desktop throughout. In the same framing he points a single straight right arm toward the window. His left palm stays flat on the desktop below his waist throughout the shot; his entire head and both shoulders remain in frame.",
       "composition_en": "Single subject framed at eye level, face visible.",
       "characters": [
         "方静（第一季）"
@@ -1596,12 +1596,12 @@
         {
           "start": 0.0,
           "end": 2.5,
-          "action_en": "Fang Jing shoves his desk away and rises."
+          "action_en": "Fixed eye-level medium-wide framing with ample headroom for Fang Jing standing up. He stands up from his desk with his left hand planted on the desktop throughout."
         },
         {
           "start": 2.5,
           "end": 5.0,
-          "action_en": "Fang Jing points at the window."
+          "action_en": "In the same framing he points a single straight right arm toward the window. His left palm stays flat on the desktop below his waist throughout the shot; his entire head and both shoulders remain in frame."
         }
       ]
     },
@@ -1668,7 +1668,7 @@
       "duration_sec": 2.3,
       "action": "甩手，转指身侧",
       "action_end": "转指身侧",
-      "action_en": "Medium close-up. Fang Jing swipes his arm aside. Fang Jing points at a nearby seat.",
+      "action_en": "Medium close-up. Fang Jing dismissively flicks his right hand a short distance outward just above the desktop. The left edge of the composition shows only distant empty desks and pale classroom wall. His bare hands have the same natural skin tone as his face. Keeping his right hand low by the desk edge, he turns his wrist and angles one index finger down toward the nearby empty chair. Keep the lighting constant and natural across his face and hands.",
       "composition_en": "Single subject framed at eye level, face visible.",
       "characters": [
         "方静（第一季）"
@@ -1694,12 +1694,12 @@
         {
           "start": 0.0,
           "end": 2.5,
-          "action_en": "Fang Jing swipes his arm aside."
+          "action_en": "Fang Jing dismissively flicks his right hand a short distance outward just above the desktop. The left edge of the composition shows only distant empty desks and pale classroom wall. His bare hands have the same natural skin tone as his face."
         },
         {
           "start": 2.5,
           "end": 5.0,
-          "action_en": "Fang Jing points at a nearby seat."
+          "action_en": "Keeping his right hand low by the desk edge, he turns his wrist and angles one index finger down toward the nearby empty chair. Keep the lighting constant and natural across his face and hands."
         }
       ]
     },
@@ -1971,7 +1971,7 @@
       },
       "action": "闻声一颤，转头盯门",
       "action_end": "转头盯门",
-      "action_en": "Close-up. Yang Jian flinches at a hollow knock. Yang Jian turns toward the closed door.",
+      "action_en": "Close-up. Static three-quarter portrait of Yang Jian sitting at a desk at the back of the classroom. Both his hands stay low on the desktop. At frame right, two meters behind the desk, a single opaque brown wooden rear door with a brass knob sits shut inside its wall frame. Yang Jian's shoulders jump involuntarily and his eyes widen. Yang Jian whips his head to screen right and stares straight at the brass knob of the closed rear door. He remains seated at the desk with both hands flat on the desktop. The closed door stays two meters away, fully within its wall frame and still.",
       "composition_en": "Single subject framed at eye level, face visible.",
       "characters": [
         "杨间"
@@ -1998,13 +1998,13 @@
       "motion_beats": [
         {
           "start": 0.0,
-          "end": 2.5,
-          "action_en": "Yang Jian flinches at a hollow knock."
+          "end": 1.1,
+          "action_en": "Static three-quarter portrait of Yang Jian sitting at a desk at the back of the classroom. Both his hands stay low on the desktop. At frame right, two meters behind the desk, a single opaque brown wooden rear door with a brass knob sits shut inside its wall frame. Yang Jian's shoulders jump involuntarily and his eyes widen."
         },
         {
-          "start": 2.5,
+          "start": 1.1,
           "end": 5.0,
-          "action_en": "Yang Jian turns toward the closed door."
+          "action_en": "Yang Jian whips his head to screen right and stares straight at the brass knob of the closed rear door. He remains seated at the desk with both hands flat on the desktop. The closed door stays two meters away, fully within its wall frame and still."
         }
       ]
     }

@@ -38,7 +38,8 @@ def evaluate(ch, root, shot, r):
             or not record["artifact_attempts"] or raw["seed"] != record["seed"]):
         fatal.append("生成失败或记录不一致")
     if (r["shot"] != shot or r["miss"] or any(
-        Path(paths.shot_temp(ch, i, ext)).stat().st_mtime_ns != r[key]
+        (p.stat().st_mtime_ns if (p := Path(paths.shot_temp(ch, i, ext))).exists()
+         else None) != r[key]
         for ext, key in ((".mp4", "stamp"), (".mp3", "audio_stamp"))
     )):
         fatal.append("QC已过期")

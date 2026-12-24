@@ -6,6 +6,7 @@
 YuNet 使用 CPU。
 """
 import os, json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -17,16 +18,29 @@ from ..common import paths
 from .artifacts import detect
 from ..stage2_prompts import storyboard
 
-PROBE = ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "default=nw=1:nk=1"]
-
-
-def dur(p):
+def stream_timing(video):
+    """Return (start, duration) for the first muxed video and audio streams."""
     try:
-        o = subprocess.run(PROBE + [p], capture_output=True, text=True, timeout=30)
-        return float(o.stdout.strip())
-    except Exception:  # noqa: BLE001
-        return 0.0
+        result = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries",
+             "stream=codec_type,start_time,duration", "-of", "json", video],
+            capture_output=True, text=True, check=True, timeout=30,
+        )
+        streams = json.loads(result.stdout)["streams"]
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+        streams = []
+    timing = {}
+    for stream in streams:
+        kind = stream.get("codec_type")
+        if kind not in ("video", "audio") or kind in timing:
+            continue
+        try:
+            start, duration = float(stream["start_time"]), float(stream["duration"])
+            if math.isfinite(start) and math.isfinite(duration) and duration > 0:
+                timing[kind] = (start, duration)
+        except (KeyError, TypeError, ValueError):
+            pass
+    return timing.get("video", (None, 0.0)), timing.get("audio", (None, 0.0))
 
 
 def grab(video, t, size=(480, 274)):
@@ -92,11 +106,11 @@ def hist_corr(a, b):
 
 
 def main(argv) -> int:
-    if len(argv) < 2:
+    if not argv:
         print("用法: python -m film qc <章节> <all|1-4|1,3>")
         return 2
     chapter = int(argv[0])
-    sel = argv[1]
+    sel = argv[1] if len(argv) > 1 else "all"
     data, _ = storyboard.load(chapter)
     shots = {int(s["idx"]): s for s in data["shots"]}
     if sel == "all":
@@ -121,10 +135,10 @@ def main(argv) -> int:
         if not os.path.exists(v):
             rows.append({"idx": i, "miss": True})
             continue
-        vd, ad = dur(v), dur(a) if os.path.exists(a) else 0.0
+        (vs, vd), (ats, ad) = stream_timing(v)
         f0 = grab(v, 0.25)
         fl = grab(v, max(0.2, vd - 0.30))
-        r = {"idx": i, "dur": vd, "adur": ad, "miss": False}
+        r = {"idx": i, "dur": vd, "adur": ad, "vstart": vs, "astart": ats, "miss": False}
         if f0 is not None:
             r["luma"] = float(f0.mean())
         r["motion"] = motion_mean(v)
@@ -185,7 +199,7 @@ def main(argv) -> int:
 
     # 输出
     print(f"\n=== 第 {chapter} 章 · 体检（{len(rows)} 镜）===")
-    print(f"{'镜':<4}{'时长':>6}{'旁白':>6}{'Δ':>7}{'亮度':>6}{'动':>6}{'构图':>7}{'推拉':>7}{'像似':>7}  判定")
+    print(f"{'镜':<4}{'时长':>6}{'音轨':>6}{'Δ':>7}{'亮度':>6}{'动':>6}{'构图':>7}{'推拉':>7}{'像似':>7}  判定")
     bad = 0
     for r in rows:
         if r.get("miss"):
@@ -222,15 +236,18 @@ def main(argv) -> int:
                 flags.append(f"意外推拉{z:.2f}")
         elif z is not None and (z < 0.90 or z > 1.15):
             flags.append(f"推拉{z:.2f}")
-        if r["adur"] and abs(r["dur"] - r["adur"]) > 0.06:
-            flags.append("音画差")
+        if r["dur"] and r["adur"]:
+            start_delta = r["vstart"] - r["astart"]
+            end_delta = start_delta + r["dur"] - r["adur"]
+            if max(abs(start_delta), abs(end_delta), abs(r["dur"] - r["adur"])) > 0.06:
+                flags.append("音画差")
         if r.get("id_sim") is not None and r["id_sim"] < 0.75:
             flags.append(f"人像变{r['id_sim']:.2f}")
         if r.get("people") != "PASS":
             flags.append("人数" + r.get("people","缺记录"))
         if r.get("background") != "PASS":
             flags.append("背景" + r.get("background","缺记录"))
-        if r.get("id_error") or not r["adur"] or z is None or not r["motion"]:
+        if r.get("id_error") or not r["adur"] or not r["dur"] or z is None or not r["motion"]:
             flags.append("硬失败")
         r["flags"] = flags
         if flags:
