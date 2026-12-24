@@ -31,6 +31,50 @@
     "LOC_S1_ROOM": {
       "environment": "rows of wooden school desks, bare white walls, fluorescent ceiling tubes and pitch black windows",
       "furniture": []
+    },
+    "LOC_S1_V3_ROOM": {
+      "environment": "Night classroom with a broad green chalkboard, rows of wooden desks and teal green chairs, cool fluorescent light",
+      "furniture": []
+    },
+    "LOC_S1_V3_HALL": {
+      "environment": "Night school corridor with cream walls, dark green lower panels, brown doors and flickering fluorescent lamps",
+      "furniture": []
+    },
+    "LOC_S1_V3_TREE": {
+      "environment": "Twisted black trees and scarlet threads above pools of dark red water",
+      "furniture": []
+    },
+    "LOC_S1_V3_WEAPON": {
+      "environment": "Smoky crimson void with an antique gold spear and drifting crimson light",
+      "furniture": []
+    },
+    "LOC_S1_V3_RED": {
+      "environment": "Blood-red mist, drifting debris and luminous rings in a dark supernatural void",
+      "furniture": []
+    },
+    "LOC_S1_V3_GREEN": {
+      "environment": "A dim bare concrete floor with one narrow green ripple",
+      "furniture": []
+    },
+    "LOC_S1_V3_DARK": {
+      "environment": "Dark charcoal stone and neutral gray cloud, with faint burgundy mist",
+      "furniture": []
+    },
+    "LOC_S1_V3_STREET": {
+      "environment": "Empty old courtyard lane with closed timber doors, green lanterns and dark cobbles",
+      "furniture": []
+    },
+    "LOC_S1_V3_WINDOW": {
+      "environment": "Dark double-paned classroom window with forest-green trim and faint reflected cold lights",
+      "furniture": []
+    },
+    "LOC_S1_V3_DOOR": {
+      "environment": "Closed gray double classroom door with two opaque panes, cream wall, blue panels and wooden desks",
+      "furniture": []
+    },
+    "LOC_S1_V3_TREE_SOFT": {
+      "environment": "An outdoor grove of twisted black trees under blue-gray twilight, burgundy thread and dark red water",
+      "furniture": []
     }
   },
   "props": {
@@ -330,20 +374,38 @@
       "note": "P16 按卡回退，旧批准仅作历史记录。"
     },
     "周正（第一季）": {
-      "identity": "Gaunt middle aged Chinese man, hollow cheeks, tired bloodshot eyes, short receding black hair",
-      "outfit": "Plain white open collar cotton shirt.",
+      "identity": "Gaunt middle-aged Chinese man with swept-back silver-gray hair and tired bloodshot eyes",
+      "outfit": "Dark charcoal suit, white shirt and plain dark tie",
       "shoes": null,
       "lock": true
     },
     "苏磊（第一季）": {
-      "identity": "Chinese high school boy, round cheeks, wide brown eyes, fluffy short black fringe",
-      "outfit": "Plain light blue crew neck sweatshirt.",
+      "identity": "Young Chinese woman with shoulder-length light brown hair and bangs",
+      "outfit": "Tan beret, plain beige cardigan and muted violet neck ribbon",
       "shoes": null,
       "lock": true
     },
     "方静（第一季）": {
-      "identity": "Chinese high school boy, angular face, heavy brows, close black crew cut",
-      "outfit": "Plain forest green pullover.",
+      "identity": "Young Chinese man with tousled chestnut hair and dark sunglasses perched atop his head",
+      "outfit": "Teal-blue jacket over a light V-neck layer",
+      "shoes": null,
+      "lock": true
+    },
+    "杨间（第一季）": {
+      "identity": "Lean young Chinese man with messy layered black hair, sharp features and amber-red irises",
+      "outfit": "Plain black sleeveless tank top and pale blue jeans",
+      "shoes": null,
+      "lock": true
+    },
+    "棕发男生（第一季）": {
+      "identity": "Young Chinese man with wavy medium brown hair",
+      "outfit": "Plain white hoodie",
+      "shoes": null,
+      "lock": true
+    },
+    "黑发男生（第一季）": {
+      "identity": "Young Chinese man with straight ear-length black hair",
+      "outfit": "Plain light gray crew-neck shirt",
       "shoes": null,
       "lock": true
     }
