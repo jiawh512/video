@@ -21,3 +21,9 @@ stage3_video/render.py 读取以下环境变量。复验时记录模型、工作
 * 只配音用 python -m film narrate 204。已有 MP3 默认跳过，改词用 --shots 1,2 --force。
 * run 全章依次执行 check、preflight、配音、渲染、全章 QC、identity --save、gate、archive.build。门禁未过仍保存诊断档案，退出非零。局部 run 和 --no-qc 不出发布结论。--check-only 在预检后停止。
 * FILM_PERSON_QC 默认 shadow，显式设为 enforce 才让 WOULD_FAIL 参与换种。P15 使用 enforce。gate 对人数的判定独立于该开关。
+
+## 长合集剧集线 · 跳过片头曲
+
+* 划分分镜前，结合源片画面和台词确认开头的片头曲（OP）边界。OP 内的画面、旁白和歌曲均跳过，不改编、不重做。从正片第一句所在的剪点开始，保留该句完整音画。
+* 在分镜表顶层用 `opening_op.ref_end` 记录原参考时间轴上的 OP 结束秒数。各镜保留原 `ref_start` 和 `ref_end`，成片的 `edit_start` 从零计。preflight 会提示开头是 OP，并报告仍落在 OP 范围的分镜。
+* 301 的正片从 v3 S14 班主任画外音「同学们，今天的晚自习改为安全防范知识宣传课。」开始。v3 分镜及剪辑边界为 78.000 秒，v4 从这里起剪。

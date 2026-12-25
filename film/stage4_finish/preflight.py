@@ -84,6 +84,15 @@ def main(argv) -> int:
                 idxs.append(int(part))
 
     print(f"\n=== 第 {chapter} 章 · 干跑检查 ===")
+    op_shots = set()
+    if (opening_op := data.get("opening_op")) is not None:
+        op_end = float(opening_op["ref_end"])
+        print(f"开头是 OP 段（参考时间轴 0–{op_end:.3f}s），正片分镜应从该边界起。")
+        op_shots = {i for i, s in shots.items()
+                    if s.get("ref_start") is None or float(s["ref_start"]) < op_end}
+        if op_shots:
+            print("FAIL 仍涉及 OP 或缺参考起点的分镜：" +
+                  "、".join(f"S{i}" for i in sorted(op_shots)))
     print(f"{'镜':<4}{'景别':<5}{'运镜':<4}{'字数':>4}{'旁白':>6}{'参考':>4}{'提示':>5}{'帧数':>6}  结果")
     bad = 0
     for i in idxs:
@@ -147,7 +156,7 @@ def main(argv) -> int:
         print(f"S{i:<3}{s.get('shot_size',''):<5}{s.get('camera_move',''):<4}{n_chars:>4}"
               f"{adur:>6.1f}{len(refs):>4}{len(prompt):>5}{(length if length else 0):>6}  {ok}")
     print(f"\n不合规 {bad} / {len(idxs)} 镜")
-    return 0 if bad == 0 else 1
+    return int(bool(bad or op_shots))
 
 
 if __name__ == "__main__":
